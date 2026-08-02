@@ -1,0 +1,62 @@
+"use strict";
+
+const { test } = require("node:test");
+const assert = require("node:assert");
+const path = require("path");
+const { execFileSync } = require("node:child_process");
+
+const CLI = path.join(__dirname, "..", "bin", "vibeguardgate.js");
+const DIRTY = path.join(__dirname, "..", "..", "tests", "fixtures", "dirty");
+const CLEAN = path.join(__dirname, "..", "..", "tests", "fixtures", "clean");
+
+function run(args, opts = {}) {
+  try {
+    const stdout = execFileSync(process.execPath, [CLI, ...args], { encoding: "utf8", ...opts });
+    return { code: 0, stdout };
+  } catch (err) {
+    return { code: err.status ?? 1, stdout: err.stdout || "" };
+  }
+}
+
+test("dirty fixture blocks (exit 1) with known vectors", () => {
+  const { code, stdout } = run(["scan", DIRTY]);
+  assert.strictEqual(code, 1);
+  for (const v of [11, 38, 69, 13, 82, 21]) {
+    assert.ok(new RegExp(`V\\s*${v}\\b`).test(stdout), `expected vector ${v} in output:\n${stdout}`);
+  }
+});
+
+test("clean fixture allows (exit 0)", () => {
+  const { code } = run(["scan", CLEAN]);
+  assert.strictEqual(code, 0);
+});
+
+test("--json emits a parseable report", () => {
+  const { code, stdout } = run(["scan", DIRTY, "--json"]);
+  assert.strictEqual(code, 1);
+  const report = JSON.parse(stdout);
+  assert.strictEqual(report.decision, "BLOCK");
+  assert.ok(report.isolated_findings.length >= 8);
+  assert.ok(report.code_health_score <= 60);
+});
+
+test("min-score threshold can flip a borderline scan", () => {
+  const { code } = run(["scan", DIRTY, "--min-score", "5"]);
+  assert.strictEqual(code, 1); // still BLOCK: CRITICALs present
+});
+
+test("version flag prints semver", () => {
+  const { code, stdout } = run(["--version"]);
+  assert.strictEqual(code, 0);
+  assert.match(stdout.trim(), /^\d+\.\d+\.\d+$/);
+});
+
+test("unknown option is a usage error (exit 2)", () => {
+  const { code } = run(["scan", "--bogus"]);
+  assert.strictEqual(code, 2);
+});
+
+test("nonexistent path is a usage error (exit 2)", () => {
+  const { code } = run(["scan", "/nonexistent"]);
+  assert.strictEqual(code, 2);
+});

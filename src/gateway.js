@@ -1,0 +1,51 @@
+"use strict";
+
+/** Remote gateway scan (Pro tier): POST /v1/gateway/scan with the user's key. */
+
+const fs = require("fs");
+const path = require("path");
+const { walk, readFile } = require("./scan.js");
+
+const MAX_FILES = 200;
+const MAX_BYTES_TOTAL = 3 * 1024 * 1024;
+
+function collectFiles(root) {
+  const rels = walk(root).slice(0, MAX_FILES);
+  const files = {};
+  let total = 0;
+  for (const rel of rels) {
+    const content = readFile(root, rel);
+    if (content === null) continue;
+    total += Buffer.byteLength(content);
+    if (total > MAX_BYTES_TOTAL) break;
+    files[rel] = content;
+  }
+  return files;
+}
+
+async function gatewayScan({ root, apiKey, server, minScore, userEmail, channel }) {
+  const base = (server || process.env.VGG_SERVER || "http://localhost:8000").replace(/\/+$/, "");
+  const files = collectFiles(root);
+  const resp = await fetch(`${base}/v1/gateway/scan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-VibeGuard-Key": apiKey },
+    body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail }),
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw new Error(`gateway error ${resp.status}: ${data.detail || JSON.stringify(data)}`);
+  }
+  return {
+    code_health_score: data.health_score,
+    decision: data.gate_decision,
+    min_score: minScore,
+    isolated_findings: (data.report && data.report.isolated_findings) || [],
+    summary: {
+      total_findings: ((data.report && data.report.summary && data.report.summary.total_findings) || 0),
+      mode: "gateway-3-phase",
+      llm_used: data.llm_used || false,
+    },
+  };
+}
+
+module.exports = { gatewayScan };
