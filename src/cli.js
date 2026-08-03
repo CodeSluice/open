@@ -73,6 +73,36 @@ exec npx --yes vibeguardgate gate "$PWD" --json >/dev/null 2>&1 || { echo "🚨 
   }
 }
 
+const TEMPLATE_FILES = {
+  ".guardrails/engine.sh": "engine.sh",
+  ".guardrails/rules.json": "rules.json",
+  ".github/workflows/vibe-guardrails.yml": "vibe-guardrails.yml",
+  ".pre-commit-config.yaml": "pre-commit-config.yaml",
+  ".vscode/tasks.json": "vscode-tasks.json",
+};
+
+function initGuardrails(targetDir) {
+  const templates = path.join(__dirname, "..", "templates", "guardrails");
+  if (!fs.existsSync(templates)) {
+    console.error("✗ guardrails templates not found in this package.");
+    return false;
+  }
+  let count = 0;
+  for (const [rel, tpl] of Object.entries(TEMPLATE_FILES)) {
+    const dest = path.join(targetDir, rel.split("/").join(path.sep));
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(templates, tpl), dest);
+    console.log(`✓ wrote ${rel}`);
+    count++;
+  }
+  console.log(`\nVibeGuardGate guardrails installed (${count} files).`);
+  console.log("Next steps:");
+  console.log("  git add .guardrails .github .pre-commit-config.yaml .vscode");
+  console.log("  npx vibeguardgate gate --install-hook   # optional local pre-commit gate");
+  console.log("  # push — the GitHub Action gate runs on every PR/push");
+  return true;
+}
+
 async function runScan(opts, command) {
   const root = path.resolve(opts.positional[0] || ".");
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
@@ -126,6 +156,7 @@ async function main(argv) {
 Usage:
   vibeguardgate scan [path] [options]   Scan a project (local quick scan by default)
   vibeguardgate gate  [path] [options]  Same as scan — use in pre-commit hooks
+  vibeguardgate init [path]            Install the guardrails pack (.github, .guardrails, pre-commit, .vscode)
   vibeguardgate vectors                 List vectors covered by the local quick scan
   vibeguardgate --version | --help
 
@@ -142,14 +173,20 @@ Exit codes: 0 = ALLOW, 1 = BLOCK, 2 = usage error.`);
   }
 
   const { opts } = parsed;
-  const command = opts.positional[0] === "scan" || opts.positional[0] === "gate" ? opts.positional.shift() : "scan";
+  const first = opts.positional[0];
+  const command = first === "scan" || first === "gate" ? opts.positional.shift() : "scan";
 
   if (opts.installHook) {
     const ok = installPreCommitHook(path.resolve(opts.positional[0] || "."));
     process.exitCode = ok ? 0 : 2;
     return;
   }
-  if (opts.positional[0] === "vectors") {
+  if (first === "init") {
+    const ok = initGuardrails(path.resolve(opts.positional[1] || "."));
+    process.exitCode = ok ? 0 : 2;
+    return;
+  }
+  if (first === "vectors") {
     printVectors();
     return;
   }

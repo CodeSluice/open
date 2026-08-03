@@ -60,3 +60,24 @@ test("nonexistent path is a usage error (exit 2)", () => {
   const { code } = run(["scan", "/nonexistent"]);
   assert.strictEqual(code, 2);
 });
+
+test("init installs the guardrails pack into a target dir", () => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const target = fs.mkdtempSync(path.join(os.tmpdir(), "vgg-init-"));
+  const { code, stdout } = run(["init", target]);
+  assert.strictEqual(code, 0);
+  for (const rel of [
+    ".guardrails/engine.sh",
+    ".guardrails/rules.json",
+    ".github/workflows/vibe-guardrails.yml",
+    ".pre-commit-config.yaml",
+    ".vscode/tasks.json",
+  ]) {
+    assert.ok(fs.existsSync(path.join(target, rel)), `missing ${rel}`);
+  }
+  const rules = JSON.parse(fs.readFileSync(path.join(target, ".guardrails/rules.json"), "utf8"));
+  assert.strictEqual(rules.length, 100); // full vector catalog ships with the pack
+  assert.ok(stdout.includes("guardrails installed"));
+  fs.rmSync(target, { recursive: true, force: true });
+});

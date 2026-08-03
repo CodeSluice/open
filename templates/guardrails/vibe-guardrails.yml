@@ -1,0 +1,31 @@
+name: Vibe-Coding Quality & Security Guardrails
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+
+jobs:
+  vibeguardgate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Free tier: local quick scan (13 vectors, zero cost).
+      # Pro tier: uncomment the gateway line and set VGG_API_KEY/VGG_SERVER
+      # as repository secrets for the full 100-vector 3-phase scan.
+      - name: Run VibeGuardGate gate
+        run: npx --yes vibeguardgate scan . --json
+        # run: npx --yes vibeguardgate scan . --key "${{ secrets.VGG_API_KEY }}" --server "${{ secrets.VGG_SERVER }}"
+
+      - name: Block on findings
+        if: failure()
+        run: |
+          echo "🚨 VibeGuardGate BLOCKED this change. Fix the findings and push again."
+          exit 1

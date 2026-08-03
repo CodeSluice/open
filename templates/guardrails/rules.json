@@ -1,0 +1,1363 @@
+[
+  {
+    "id": 1,
+    "name": "Phantom Architecture",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend",
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "No intentional system design or structural patterns; components wired arbitrarily."
+  },
+  {
+    "id": 2,
+    "name": "Stochastic Spaghetti",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Codebase built on non-deterministic AI outputs with zero structural cohesion."
+  },
+  {
+    "id": 3,
+    "name": "Silent Logic Drifts",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Subtle mutations in application logic introduced across multi-prompt sessions."
+  },
+  {
+    "id": 4,
+    "name": "Infinite Boilerplate",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Massive redundant file outputs instead of dry, reusable abstraction layers."
+  },
+  {
+    "id": 5,
+    "name": "Hallucinated Libraries",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Imports of non-existent npm/PyPI/Ruby packages that fail at deploy time."
+  },
+  {
+    "id": 6,
+    "name": "Dead Code Accumulation",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Deprecated or unreachable logic retained out of fear of breaking things."
+  },
+  {
+    "id": 7,
+    "name": "Inconsistent Syntax",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Wild shifts between programming paradigms (async/promises mixed randomly)."
+  },
+  {
+    "id": 8,
+    "name": "Hardcoded Fragility",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "System variables, environment keys, and URLs baked into logic strings."
+  },
+  {
+    "id": 9,
+    "name": "Race Conditions",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Async operations fired without proper await mappings or locks."
+  },
+  {
+    "id": 10,
+    "name": "Type Safety Collapse",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Heavy reliance on `any`/untyped structures bypassing compiler guards.",
+    "static_patterns": "TS/TSX: `: any` type annotations and `as any` casts."
+  },
+  {
+    "id": 11,
+    "name": "Leaked API Keys",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend",
+      "frontend",
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Active credentials embedded in committed source trees.",
+    "static_patterns": "Known secret prefixes: sk-ant-, sk-, AKIA, AIza, ghp_, xoxb-, plus `api_key = literal`."
+  },
+  {
+    "id": 12,
+    "name": "Stale Vulnerabilities",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Copying outdated code blocks containing known, CVE-documented flaws."
+  },
+  {
+    "id": 13,
+    "name": "Injection Blindspots",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Prompt-generated SQL/NoSQL queries missing strict input sanitization.",
+    "static_patterns": "SQL keywords in f-strings/format/`%`-interpolations or string concatenation with variables."
+  },
+  {
+    "id": 14,
+    "name": "Broken Access Control",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Routes relying on client-side routing to hide sensitive panels; no server auth.",
+    "static_patterns": "FastAPI routes without a `Depends(...)` auth dependency (module-level finding when auth is absent everywhere)."
+  },
+  {
+    "id": 15,
+    "name": "Insecure Direct Object References",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Raw database IDs exposed inside unauthenticated endpoints."
+  },
+  {
+    "id": 16,
+    "name": "Cryptographic Decay",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Deprecated MD5/SHA-1 hashing used for modern auth layers."
+  },
+  {
+    "id": 17,
+    "name": "Dependency Blindness",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Blind installation of nested external packages without supply-chain audit."
+  },
+  {
+    "id": 18,
+    "name": "CORS Misconfigurations",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": false,
+    "description": "Wildcard access headers allowed on production builds."
+  },
+  {
+    "id": 19,
+    "name": "PII Leakage",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "No data anonymization pathways within system log exports."
+  },
+  {
+    "id": 20,
+    "name": "Compliance Drift",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Non-conformance with GDPR/HIPAA/SOC2 regulatory pillars."
+  },
+  {
+    "id": 21,
+    "name": "N+1 Query Explosion",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "backend",
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Database calls executed inside iterative loops, paralyzing backends.",
+    "static_patterns": "DB/HTTP call (`execute|query|fetch|post|get|save|commit`) inside for/while body."
+  },
+  {
+    "id": 22,
+    "name": "Memory Leaks",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Unmanaged event listeners and global variables draining runtime memory."
+  },
+  {
+    "id": 23,
+    "name": "Missing Indexing",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Schemas generated with zero indexing on high-frequency query fields.",
+    "static_patterns": "`REFERENCES`/FOREIGN KEY columns with no matching `CREATE INDEX`."
+  },
+  {
+    "id": 24,
+    "name": "Payload Bloat",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Massive uncompressed JSON delivered where small key-value pairs suffice."
+  },
+  {
+    "id": 25,
+    "name": "Unbounded Compute Loops",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Recursive/logic blocks lacking break parameters or safety limits.",
+    "static_patterns": "`while True:` loops without a `break` in the body."
+  },
+  {
+    "id": 26,
+    "name": "Blocking Event Loops",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Synchronous heavy work freezing single-threaded environments like Node.js.",
+    "static_patterns": "`time.sleep` or blocking `requests.*` inside `async def`."
+  },
+  {
+    "id": 27,
+    "name": "Zero Caching Frameworks",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Identical resource-heavy calculations executed fresh on every hit."
+  },
+  {
+    "id": 28,
+    "name": "Connection Pool Exhaustion",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "New database links per request without pooling systems."
+  },
+  {
+    "id": 29,
+    "name": "Asset Pipeline Neglect",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Unminified massive assets tanking Core Web Vitals."
+  },
+  {
+    "id": 30,
+    "name": "Over-Provisioning Waste",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Masking poor performance by spinning up expensive cloud tiers."
+  },
+  {
+    "id": 31,
+    "name": "Untraceable Side-Effects",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "One change breaks three unrelated, undocumented features."
+  },
+  {
+    "id": 32,
+    "name": "Context Window Wall",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "App size exceeding AI memory limits, preventing full rewrites."
+  },
+  {
+    "id": 33,
+    "name": "Error Log Illiteracy",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Creators unable to interpret raw console stacks in production."
+  },
+  {
+    "id": 34,
+    "name": "Git Merge Nightmares",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Blindly overwriting upstream branches due to weak versioning skills."
+  },
+  {
+    "id": 35,
+    "name": "Brittle Deployment Pipelines",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "No CI/CD; manual copy-paste deployments to servers."
+  },
+  {
+    "id": 36,
+    "name": "Zero Unit Testing",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": false,
+    "description": "No automated test suites validating code health pre-deployment."
+  },
+  {
+    "id": 37,
+    "name": "State Desynchronization",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Mismatches between frontend view state and backend data baseline."
+  },
+  {
+    "id": 38,
+    "name": "Logging Black Hole",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Empty `except: pass` blocks swallowing errors with zero logs.",
+    "static_patterns": "Bare `except:` or `except ...: pass` handlers."
+  },
+  {
+    "id": 39,
+    "name": "Environment Disparity",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "backend",
+      "frontend",
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "App works locally but crashes under production constraints."
+  },
+  {
+    "id": 40,
+    "name": "Undocumented Configurations",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Hidden dependencies requiring manual, unrecorded server tweaks."
+  },
+  {
+    "id": 41,
+    "name": "Feature Creep Bloat",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Hundreds of half-baked features while core retention funnels are ignored."
+  },
+  {
+    "id": 42,
+    "name": "The Illusion of Done",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "UI looks functional but buttons trigger quiet backend drops."
+  },
+  {
+    "id": 43,
+    "name": "Edge Case Blindness",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Apps that freeze when bad inputs arrive."
+  },
+  {
+    "id": 44,
+    "name": "Race-to-Bottom Cloning",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Mirrors existing apps without unique, defensible value."
+  },
+  {
+    "id": 45,
+    "name": "Brittle Payment Integrations",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Webhooks processing checkout logic without validating payload signatures."
+  },
+  {
+    "id": 46,
+    "name": "Inconsistent UI States",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Mixed design languages from distinct CSS frameworks per prompt."
+  },
+  {
+    "id": 47,
+    "name": "Missing State Flags",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "No loading indicators; users click buttons repeatedly."
+  },
+  {
+    "id": 48,
+    "name": "Brittle Localization",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "UI ruptures when handling multi-byte or long strings."
+  },
+  {
+    "id": 49,
+    "name": "Broken Error Messaging",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Raw system errors displayed directly to non-technical users."
+  },
+  {
+    "id": 50,
+    "name": "Analytical Deafness",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "domains": [
+      "frontend",
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Deployed with zero tracking metrics to gauge user behavior."
+  },
+  {
+    "id": 51,
+    "name": "The Knowledge Void",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Zero baseline understanding of why the app functions."
+  },
+  {
+    "id": 52,
+    "name": "Prompt Desperation",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Loops of asking AI to fix code it just broke, compounding errors."
+  },
+  {
+    "id": 53,
+    "name": "Vendor Lock-In",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Extreme reliance on specific proprietary LLM APIs for runtime logic."
+  },
+  {
+    "id": 54,
+    "name": "Sinking Refactoring Costs",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Point where a total rewrite is cheaper than fixing issues."
+  },
+  {
+    "id": 55,
+    "name": "No Continuity",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Incoming developers refuse to touch the chaotic codebase."
+  },
+  {
+    "id": 56,
+    "name": "False Cost Savings",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Saving on engineers up front, paying 10x later to consultants."
+  },
+  {
+    "id": 57,
+    "name": "Algorithmic Decay",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "LOW",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Code patterns degrading as LLM provider weights shift silently."
+  },
+  {
+    "id": 58,
+    "name": "Intellectual Property Mist",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Unclear ownership of code generated from public scraped data."
+  },
+  {
+    "id": 59,
+    "name": "Scalability Paralyzation",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Inability to raise capital due to failed technical due diligence."
+  },
+  {
+    "id": 60,
+    "name": "The Vibe Collapse",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Abandonment of projects once initial prototyping dopamine fades."
+  },
+  {
+    "id": 61,
+    "name": "No Referential Integrity",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Foreign keys skipped, causing orphaned rows and corrupted datasets.",
+    "static_patterns": "Tables with `*_id` columns and no `REFERENCES` in a schema that uses FK elsewhere."
+  },
+  {
+    "id": 62,
+    "name": "Schema Inconsistency",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Mixing structural definitions in NoSQL paradigms without strict schemas."
+  },
+  {
+    "id": 63,
+    "name": "Race Condition Overwrites",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database",
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Simultaneous document updates overwriting valid transactional records."
+  },
+  {
+    "id": 64,
+    "name": "Missing Backup Protocols",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database",
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Production databases running without automated snapshots."
+  },
+  {
+    "id": 65,
+    "name": "Unprotected Storage Buckets",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "User media uploaded to public, unauthenticated cloud storage."
+  },
+  {
+    "id": 66,
+    "name": "Inefficient Object Mapping",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Loading entire DB records into RAM when one key was queried."
+  },
+  {
+    "id": 67,
+    "name": "Hard Deletes by Default",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Removing data completely without soft-delete safety layers.",
+    "static_patterns": "`DELETE FROM` statements without a soft-delete column (deleted_at/is_deleted) in the schema."
+  },
+  {
+    "id": 68,
+    "name": "Bad Migration Pathing",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Modifying schemas without structured migration tracking.",
+    "static_patterns": "Repo uses SQL/ORM but ships no migrations directory/file (repo-level check)."
+  },
+  {
+    "id": 69,
+    "name": "Exhaustive Data Polling",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Frontend pinging servers every second instead of using WebSockets.",
+    "static_patterns": "`setInterval`/`setTimeout` bodies containing `fetch`/`axios` calls."
+  },
+  {
+    "id": 70,
+    "name": "Unbounded Text Fields",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "domains": [
+      "database",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Massive unvalidated inputs stored, triggering memory crashes."
+  },
+  {
+    "id": 71,
+    "name": "Missing Rate Limiters",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Public API endpoints exposed to scraping, DDoS, and bill run-ups.",
+    "static_patterns": "Route decorators present but no rate-limiter usage in the module."
+  },
+  {
+    "id": 72,
+    "name": "No Timeout Handling",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Third-party API delays stalling app resources indefinitely."
+  },
+  {
+    "id": 73,
+    "name": "Unchecked Webhook Payloads",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Executing critical DB actions on unverified incoming API pings."
+  },
+  {
+    "id": 74,
+    "name": "Inflexible API Versions",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Hardcoding endpoints to volatile external API versions."
+  },
+  {
+    "id": 75,
+    "name": "Brittle JSON Parsing",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Crashing if an integrated API modifies a response key slightly.",
+    "static_patterns": "`response.json()[...]` direct subscript instead of defensive `.get()`."
+  },
+  {
+    "id": 76,
+    "name": "Chatty API Workflows",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Sequential micro-queries instead of grouped batch payloads."
+  },
+  {
+    "id": 77,
+    "name": "Poor Error Backoff",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Hammering failing external services until the app gets blocked."
+  },
+  {
+    "id": 78,
+    "name": "Missing Fallback States",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Whole app fails if a minor secondary widget API goes offline."
+  },
+  {
+    "id": 79,
+    "name": "Token Exposure",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Backend OAuth client secrets shipped into client browser builds."
+  },
+  {
+    "id": 80,
+    "name": "Lack of Request Idempotency",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Double-clicking buttons causing double charges or double creation."
+  },
+  {
+    "id": 81,
+    "name": "Client-Side Authentication",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Securing routes via UI visibility toggles instead of token checks."
+  },
+  {
+    "id": 82,
+    "name": "JWT Secrets Extracted",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Default, weak, or publicly exposed strings signing JSON Web Tokens.",
+    "static_patterns": "Variables named *secret*/*jwt*/*token*/*key* assigned a string literal (not os.getenv)."
+  },
+  {
+    "id": 83,
+    "name": "Infinite Session Lifespans",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Authorization tokens that never expire, risking long-term hijacking."
+  },
+  {
+    "id": 84,
+    "name": "Missing Multi-Factor Auth",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Modern SaaS launched without basic MFA protection."
+  },
+  {
+    "id": 85,
+    "name": "Improper Session Invalidation",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Logout from UI without destroying the token server-side."
+  },
+  {
+    "id": 86,
+    "name": "Weak Password Policies",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Single-character passwords allowed without complexity rules."
+  },
+  {
+    "id": 87,
+    "name": "User Enumeration Flaws",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Auth responses confirming if an email exists."
+  },
+  {
+    "id": 88,
+    "name": "Broken Reset Flows",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Predictable, non-expiring password reset tokens in URLs."
+  },
+  {
+    "id": 89,
+    "name": "Missing Brute-Force Shields",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Infinite login attempts without rate blockades.",
+    "static_patterns": "Login route/function without a rate-limit decorator."
+  },
+  {
+    "id": 90,
+    "name": "Cross-Site Request Forgery",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "domains": [
+      "backend",
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": false,
+    "description": "Auth cookies passed without strict SameSite flags."
+  },
+  {
+    "id": 91,
+    "name": "Exploding Serverless Bills",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Unoptimized recursive logic driving cloud functions into thousands of dollars."
+  },
+  {
+    "id": 92,
+    "name": "No Cost Alerts",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Scaling architectures without budget caps or notification triggers."
+  },
+  {
+    "id": 93,
+    "name": "Single Point of Failure",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Entire SaaS hosted on a single unmonitored cloud instance."
+  },
+  {
+    "id": 94,
+    "name": "Docker Container Bloat",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Multi-gigabyte images for minor microservice tasks."
+  },
+  {
+    "id": 95,
+    "name": "Monolithic Cloud Locks",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Logic deeply intertwined with one cloud vendor's ecosystem."
+  },
+  {
+    "id": 96,
+    "name": "Orphaned Cloud Resources",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Expensive databases left active after testing."
+  },
+  {
+    "id": 97,
+    "name": "Manual Server Patching",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Relying on manual OS updates rather than infrastructure-as-code."
+  },
+  {
+    "id": 98,
+    "name": "No Health Probes",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Load balancers routing users to crashed instances."
+  },
+  {
+    "id": 99,
+    "name": "Log Storage Overflow",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Verbose logs flooding disks until storage hits 100%."
+  },
+  {
+    "id": 100,
+    "name": "Lack of Disaster Recovery",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "No plans or scripts to rebuild infrastructure after a region outage."
+  }
+]

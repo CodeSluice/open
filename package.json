@@ -10,7 +10,8 @@
   "files": [
     "bin/",
     "src/",
-    "python/"
+    "python/",
+    "templates/"
   ],
   "engines": {
     "node": ">=18"
