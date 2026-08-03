@@ -1,0 +1,30 @@
+{
+  "name": "vibeguardgate-mcp",
+  "version": "0.1.0",
+  "description": "VibeGuardGate MCP server — lets Claude/Cursor/Windsurf call the vibe-coding gate before writing code.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "vibeguardgate-mcp": "bin/vibeguardgate-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "vibeguardgate": "^0.1.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vibe-coding",
+    "security",
+    "guardrails"
+  ]
+}
