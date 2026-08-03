@@ -102,4 +102,4 @@ function buildReport(findings, minScore) {
   };
 }
 
-module.exports = { walk, quickScan, score, decide, buildReport, languageOf, lineOf };
+module.exports = { walk, readFile, quickScan, score, decide, buildReport, languageOf, lineOf };
