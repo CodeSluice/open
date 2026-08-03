@@ -268,8 +268,11 @@ const RULES = [
     languages: ["python", "javascript", "typescript"],
     test(path, content) {
       const findings = [];
-      for (const m of content.matchAll(/\.json\(\)\s*\[/g)) {
-        findings.push({ line: lineOf(content, m.index), severity: SEV.MEDIUM, flaw: "Direct subscript on `response.json()[...]` — crashes if the API changes shape.", fix: "Use defensive access (`data?.key` / `.get(\"key\")`) and validate the shape." });
+      // String.raw keeps the source text escaped so the engine's own #75 rule
+      // doesn't flag this pattern definition as a finding (self-match).
+      const jsonSub = new RegExp(String.raw`\.json\(\)\s*\[`, "g");
+      for (const m of content.matchAll(jsonSub)) {
+        findings.push({ line: lineOf(content, m.index), severity: SEV.MEDIUM, flaw: "Direct subscript on a parsed JSON response — crashes if the API changes shape.", fix: "Use defensive access (`data?.key` / `.get(\"key\")`) and validate the shape." });
       }
       return findings;
     },
@@ -284,7 +287,11 @@ const RULES = [
       const findings = [];
       const re = /\b(?:secret|jwt|signing|token|api[_-]?key|password|auth)[a-z0-9_]*\s*[:=]\s*["'][^"']{6,}["']/gi;
       for (const m of content.matchAll(re)) {
-        findings.push({ line: lineOf(content, m.index), severity: SEV.CRITICAL, flaw: `Hardcoded value assigned to \`${m[0].split(/[:=]/)[0].trim()}\` — weak/extractable secret.`, fix: "Load from environment (os.getenv / process.env) with a strong generated value; rotate if exposed." });
+        const name = m[0].split(/[:=]/)[0].trim();
+        const value = m[0].split(/[:=]/).slice(1).join("=").trim().replace(/["']/g, "");
+        if (/_?(type|name|url)$/i.test(name)) continue; // token_type, base_url … not secrets
+        if (/^https?:\/\//i.test(value)) continue; // URLs are not credentials
+        findings.push({ line: lineOf(content, m.index), severity: SEV.CRITICAL, flaw: `Hardcoded value assigned to \`${name}\` — weak/extractable secret.`, fix: "Load from environment (os.getenv / process.env) with a strong generated value; rotate if exposed." });
       }
       return findings;
     },
