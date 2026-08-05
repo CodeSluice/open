@@ -13,8 +13,8 @@
 
 const fs = require("fs");
 const path = require("path");
-const { quickScan, buildReport } = require("./scan.js");
-const { gatewayScan } = require("./gateway.js");
+const { quickScan, quickScanFile, buildReport } = require("./scan.js");
+const { gatewayScan, gatewayScanFiles } = require("./gateway.js");
 const { printReport, printVectors } = require("./format.js");
 
 const VERSION = require("../package.json").version;
@@ -105,25 +105,38 @@ function initGuardrails(targetDir) {
 
 async function runScan(opts, command) {
   const root = path.resolve(opts.positional[0] || ".");
-  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+  if (!fs.existsSync(root)) {
     console.error(`error: not a directory: ${root}`);
     process.exitCode = 2;
     return;
   }
+  const isFile = fs.statSync(root).isFile();
 
   let report;
   try {
     if (opts.apiKey) {
-      report = await gatewayScan({
-        root,
-        apiKey: opts.apiKey,
-        server: opts.server,
-        minScore: opts.minScore,
-        userEmail: opts.userEmail,
-        channel: command,
-      });
+      // R5 — single-file agent-loop guard also works in gateway mode.
+      report = isFile
+        ? await gatewayScanFiles({
+            files: { [path.basename(root)]: fs.readFileSync(root, "utf8") },
+            apiKey: opts.apiKey,
+            server: opts.server,
+            userEmail: opts.userEmail,
+            channel: command,
+          })
+        : await gatewayScan({
+            root,
+            apiKey: opts.apiKey,
+            server: opts.server,
+            minScore: opts.minScore,
+            userEmail: opts.userEmail,
+            channel: command,
+          });
     } else {
-      report = buildReport(quickScan(root).findings, opts.minScore);
+      report = buildReport(
+        isFile ? quickScanFile(root).findings : quickScan(root).findings,
+        opts.minScore
+      );
     }
   } catch (err) {
     if (opts.apiKey) {

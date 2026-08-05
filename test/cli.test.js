@@ -71,6 +71,20 @@ test("gateway unreachable in --key mode fails CLOSED (exit 1, BLOCK, vector 60)"
   assert.ok(vectors.has(60)); // fail-closed vector-60 finding
 });
 
+test("single-file scan works (R5 agent-loop guard)", () => {
+  const dirtyFile = path.join(DIRTY, "backend", "api.py");
+  const { code, stdout } = run(["scan", dirtyFile, "--json"]);
+  assert.strictEqual(code, 1);
+  const report = JSON.parse(stdout);
+  assert.strictEqual(report.decision, "BLOCK");
+  assert.ok(report.isolated_findings.length >= 3);
+
+  const cleanFile = path.join(CLEAN, "backend", "llm_ok.py");
+  const clean = run(["scan", cleanFile, "--json"]);
+  assert.strictEqual(clean.code, 0);
+  assert.strictEqual(JSON.parse(clean.stdout).code_health_score, 100);
+});
+
 test("init installs the guardrails pack into a target dir", () => {
   const fs = require("node:fs");
   const os = require("node:os");

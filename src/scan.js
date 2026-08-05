@@ -46,6 +46,25 @@ function languageOf(rel) {
   return LANGS.get(ext) || null;
 }
 
+function scanContent(rel, content, language, { limitVectors } = {}) {
+  const findings = [];
+  for (const rule of RULES) {
+    if (rule.languages.includes(language)) {
+      if (limitVectors && !limitVectors.has(rule.vector)) continue;
+      let hits = [];
+      try {
+        hits = rule.test(rel, content, language);
+      } catch {
+        continue; // a rule must never crash the scan
+      }
+      for (const hit of hits) {
+        findings.push({ vector: rule.vector, name: rule.name, file: rel, line: hit.line, severity: hit.severity, flaw: hit.flaw, fix: hit.fix });
+      }
+    }
+  }
+  return findings;
+}
+
 function quickScan(root, { limitVectors } = {}) {
   const files = walk(root);
   const findings = [];
@@ -56,24 +75,26 @@ function quickScan(root, { limitVectors } = {}) {
     if (!language) continue;
     const content = readFile(root, rel);
     if (content === null) continue;
-    for (const rule of RULES) {
-      if (rule.languages.includes(language)) {
-        if (limitVectors && !limitVectors.has(rule.vector)) continue;
-        let hits = [];
-        try {
-          hits = rule.test(rel, content, language);
-        } catch {
-          continue; // a rule must never crash the scan
-        }
-        for (const hit of hits) {
-          const finding = { vector: rule.vector, name: rule.name, file: rel, line: hit.line, severity: hit.severity, flaw: hit.flaw, fix: hit.fix };
-          findings.push(finding);
-          (byFile[rel] ||= []).push(finding);
-        }
-      }
+    for (const finding of scanContent(rel, content, language, { limitVectors })) {
+      findings.push(finding);
+      (byFile[rel] ||= []).push(finding);
     }
   }
   return { findings, byFile };
+}
+
+// R5 — agent-loop guard: scan a single file the agent just wrote (no dir walk).
+function quickScanFile(filePath, { limitVectors } = {}) {
+  let content;
+  try {
+    content = fs.readFileSync(filePath, "utf8");
+  } catch {
+    return { findings: [], byFile: {} };
+  }
+  const rel = path.basename(filePath);
+  const language = languageOf(rel);
+  const findings = language ? scanContent(rel, content, language, { limitVectors }) : [];
+  return { findings, byFile: { [rel]: findings } };
 }
 
 function score(findings) {
@@ -102,4 +123,4 @@ function buildReport(findings, minScore) {
   };
 }
 
-module.exports = { walk, readFile, quickScan, score, decide, buildReport, languageOf, lineOf };
+module.exports = { walk, readFile, quickScan, quickScanFile, score, decide, buildReport, languageOf, lineOf };
