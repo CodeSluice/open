@@ -1359,5 +1359,197 @@
     "detection_strategy": "manual",
     "implemented": false,
     "description": "No plans or scripts to rebuild infrastructure after a region outage."
+  },
+  {
+    "id": 101,
+    "name": "Prompt Injection (LLM01)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "User or external content is spliced into the system prompt with no taint separation \u2014 indirect injection hijacks the model.",
+    "static_patterns": "System/instruction prompt built by f-string/concat/% with a request/web/file variable; LLM output into eval/exec."
+  },
+  {
+    "id": 102,
+    "name": "Sensitive Information Disclosure (LLM02)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Secrets/PII reach model context or logs unredacted; model output returned without an output filter."
+  },
+  {
+    "id": 103,
+    "name": "LLM Supply Chain (LLM03)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Unpinned model/adapter loads, unsafe weight deserialization (pickle/torch.load), or runtime package installs.",
+    "static_patterns": "from_pretrained/hub.load without revision=; torch.load/pickle.load without weights_only; pip install in runtime code."
+  },
+  {
+    "id": 104,
+    "name": "Data & Model Poisoning (LLM04)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Untrusted user content written into vector stores or fine-tuning pipelines without validation."
+  },
+  {
+    "id": 105,
+    "name": "Improper Output Handling (LLM05)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "frontend",
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "LLM output fed to eval/exec/shell, unescaped innerHTML/v-html, unparameterized SQL, or unsafe yaml.load.",
+    "static_patterns": "eval/exec/compile/os.system/subprocess(shell=True) on model output; innerHTML/v-html/dangerouslySetInnerHTML; yaml.load (non-safe)."
+  },
+  {
+    "id": 106,
+    "name": "Excessive Agency (LLM06)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "The model can call destructive tools (shell, delete, mail, writes) with no approval gate or permission scoping."
+  },
+  {
+    "id": 107,
+    "name": "System Prompt Leakage (LLM07)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Credentials or auth rules embedded in system prompt text; prompt language used as the only security control.",
+    "static_patterns": "Credential literals or role/limit prose inside system prompt strings ('you are admin', 'limit is $5000')."
+  },
+  {
+    "id": 108,
+    "name": "Vector & Embedding Weaknesses (LLM08)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "RAG retrieval without per-tenant filters or ingested-content validation \u2014 cross-tenant leaks and poisoning."
+  },
+  {
+    "id": 109,
+    "name": "Misinformation (LLM09)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "MEDIUM",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Ungrounded, high-stakes model output returned without citations, fact-checking, or human review."
+  },
+  {
+    "id": 110,
+    "name": "Unbounded Consumption (LLM10)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "LLM calls without max_tokens/timeout caps, unbounded retry loops \u2014 denial-of-wallet and model DoS.",
+    "static_patterns": "OpenAI/Anthropic client calls without max_tokens or timeout kwargs."
+  },
+  {
+    "id": 111,
+    "name": "Over-Privileged Agent Grants",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "hybrid",
+    "implemented": false,
+    "description": "Harness configs auto-approving Bash(*)/Write/Edit or granting repo secrets to agents with no approval gates."
+  },
+  {
+    "id": 112,
+    "name": "Invisible Instruction Smuggling",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "frontend",
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "CRITICAL",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Unicode TAG/zero-width characters hide instructions that survive human review and reach the model.",
+    "static_patterns": "Unicode TAG block (U+E0000-E007F) or zero-width chars (U+200B-200D) in any scanned file."
+  },
+  {
+    "id": 113,
+    "name": "Agent Config & Instruction Drift",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "Agents rewriting their own instruction files (AGENTS.md/CLAUDE.md/.cursor/SKILL.md) or escalating tool grants."
+  },
+  {
+    "id": 114,
+    "name": "Runaway Agent Spend",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Agent retry/subagent loops without budget caps, max-steps, or session cost tracking \u2014 nondeterministic bill shock."
   }
 ]
