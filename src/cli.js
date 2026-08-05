@@ -126,9 +126,33 @@ async function runScan(opts, command) {
       report = buildReport(quickScan(root).findings, opts.minScore);
     }
   } catch (err) {
-    console.error(`error: ${err.message}`);
-    process.exitCode = 2;
-    return;
+    if (opts.apiKey) {
+      // Gateway unreachable in --key mode: FAIL CLOSED (vector 60), matching the
+      // backend's provider-failure policy — a gate that can't be reached must
+      // block, not pass. Exit 1 (BLOCK), never 2 (usage error).
+      report = {
+        status: "completed",
+        code_health_score: 0,
+        decision: "BLOCK",
+        min_score: opts.minScore,
+        isolated_findings: [
+          {
+            vector: 60,
+            name: "The Vibe Collapse",
+            file: "<gateway>",
+            line: null,
+            severity: "CRITICAL",
+            flaw: `Gateway unreachable — fail-closed BLOCK: ${err.message}`,
+            fix: "Check VGG_SERVER / your X-VibeGuard-Key, then re-run the scan.",
+          },
+        ],
+        summary: { total_findings: 1, by_severity: { CRITICAL: 1 }, mode: "gateway-fail-closed" },
+      };
+    } else {
+      console.error(`error: ${err.message}`);
+      process.exitCode = 2;
+      return;
+    }
   }
 
   if (opts.json) {

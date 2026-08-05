@@ -61,6 +61,16 @@ test("nonexistent path is a usage error (exit 2)", () => {
   assert.strictEqual(code, 2);
 });
 
+test("gateway unreachable in --key mode fails CLOSED (exit 1, BLOCK, vector 60)", () => {
+  const { code, stdout } = run(["scan", CLEAN, "--key", "vg_test_key", "--server", "http://127.0.0.1:1", "--json"]);
+  assert.strictEqual(code, 1); // BLOCK, not usage error
+  const report = JSON.parse(stdout);
+  assert.strictEqual(report.decision, "BLOCK");
+  assert.strictEqual(report.code_health_score, 0);
+  const vectors = new Set(report.isolated_findings.map((f) => f.vector));
+  assert.ok(vectors.has(60)); // fail-closed vector-60 finding
+});
+
 test("init installs the guardrails pack into a target dir", () => {
   const fs = require("node:fs");
   const os = require("node:os");
