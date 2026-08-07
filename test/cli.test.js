@@ -101,7 +101,7 @@ test("init installs the guardrails pack into a target dir", () => {
     assert.ok(fs.existsSync(path.join(target, rel)), `missing ${rel}`);
   }
   const rules = JSON.parse(fs.readFileSync(path.join(target, ".guardrails/rules.json"), "utf8"));
-  assert.strictEqual(rules.length, 114); // full vector catalog (100 classic + 14 LLM/agentic) ships with the pack
+  assert.strictEqual(rules.length, 118); // full vector catalog (100 + 18 LLM/agentic incl. ASI07-ASI10) ships with the pack
   assert.ok(stdout.includes("guardrails installed"));
   fs.rmSync(target, { recursive: true, force: true });
 });

@@ -1427,7 +1427,7 @@
     "detection_strategy": "static",
     "implemented": true,
     "description": "LLM output fed to eval/exec/shell, unescaped innerHTML/v-html, unparameterized SQL, or unsafe yaml.load.",
-    "static_patterns": "eval/exec/compile/os.system/subprocess(shell=True) on model output; innerHTML/v-html/dangerouslySetInnerHTML; yaml.load (non-safe)."
+    "static_patterns": "eval/exec/compile/os.system/subprocess(shell=True) on model output; innerHTML/v-html/dangerouslySetInnerHTML; unsafe yaml parsing (non-safe loader)."
   },
   {
     "id": 106,
@@ -1551,5 +1551,60 @@
     "detection_strategy": "llm",
     "implemented": false,
     "description": "Agent retry/subagent loops without budget caps, max-steps, or session cost tracking \u2014 nondeterministic bill shock."
+  },
+  {
+    "id": 115,
+    "name": "Insecure Inter-Agent Communication (ASI07)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "Messages between agents/tools are unauthenticated, unencrypted, or replayable \u2014 a channel for impersonation, replay, and injection.",
+    "static_patterns": "HTTP calls to agent/inter-service URLs without an Authorization/api-key header in the call (ASI07)."
+  },
+  {
+    "id": 116,
+    "name": "Cascading Agent Failures (ASI08)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "static",
+    "implemented": true,
+    "description": "An error or compromise in one agent fans out via uncapped retries and unbounded fan-out \u2014 faster than humans can contain it.",
+    "static_patterns": "`while True` retry loops with sleep but no attempt cap / retry counter comparison (ASI08)."
+  },
+  {
+    "id": 117,
+    "name": "Human-Agent Trust Exploitation (ASI09)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "frontend"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "llm",
+    "implemented": false,
+    "description": "Agent outputs that are confident, plausible, or impersonating a trusted source induce harmful human actions (approvals, payments, disclosures)."
+  },
+  {
+    "id": 118,
+    "name": "Rogue Agents (ASI10)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ],
+    "default_severity": "HIGH",
+    "detection_strategy": "manual",
+    "implemented": false,
+    "description": "An agent operates outside policy \u2014 by design failure, drift, or compromise \u2014 as an internal adversary; requires telemetry, baselines, and kill switches."
   }
 ]
