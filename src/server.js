@@ -142,7 +142,7 @@ function main() {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on("line", (line) => {
     if (!line.trim()) return;
-    dispatch(line, rl).catch(() => {});
+    dispatch(line, rl).catch((err) => console.error("MCP dispatch error:", err));
   });
   process.stdin.on("end", () => process.exit(0));
 }
