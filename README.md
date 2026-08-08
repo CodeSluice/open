@@ -1,6 +1,6 @@
 # VibeGuardGate — VS Code / Cursor Extension
 
-Scan your vibe-coded workspace against the 100 Vibe-Coding Failure Vectors
+Scan your vibe-coded workspace against the 126 Vibe-Coding Failure Vectors (100 classic + LLM/agentic + AI-code smells)
 (security holes, N+1 loops, hardcoded secrets, missing auth, serverless bill-shocks)
 directly in the editor.
 
@@ -12,7 +12,7 @@ directly in the editor.
   one click to copy and paste into Cursor/Claude.
 - **Two modes:**
   - *Free*: local quick scan (13 vectors, zero cost, no key).
-  - *Pro (BYOK)*: set `vibeguardgate.apiKey` (+ `apiUrl`) for the full 100-vector
+  - *Pro (BYOK)*: set `vibeguardgate.apiKey` (+ `apiUrl`) for the full 126-vector
     3-phase scan through your self-hosted gateway, billed to your own AI key.
 
 ## Settings
