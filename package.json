@@ -12,9 +12,14 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Linters", "Security"],
+  "categories": [
+    "Linters",
+    "Security"
+  ],
   "main": "./out/extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "commands": [
       {
@@ -64,7 +69,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "vibeguardgate": "^0.1.0"
+    "vibeguardgate": "file:../cli/vibeguardgate-0.1.0.tgz"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
