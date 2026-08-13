@@ -1,6 +1,6 @@
 {
   "name": "vibeguardgate-vscode",
-  "displayName": "VibeGuardGate — AI Architecture Shield",
+  "displayName": "VibeGuardGate \u2014 AI Architecture Shield",
   "description": "Scans your vibe-coded workspace across 100 architecture and FinOps vectors using your own AI API keys (BYOK).",
   "version": "0.1.0",
   "publisher": "vibeguardgate",
@@ -69,7 +69,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "vibeguardgate": "file:../cli/vibeguardgate-0.1.0.tgz"
+    "vibeguardgate": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
