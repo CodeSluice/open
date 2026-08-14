@@ -26,6 +26,7 @@ declare module "vibeguardgate/src/gateway.js" {
     root: string;
     apiKey: string;
     server: string;
+    minScore?: number;
     userEmail?: string;
     channel?: string;
   }): Promise<{

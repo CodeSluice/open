@@ -35,6 +35,7 @@ export async function scanWorkspace(root: string, opts: ScanOpts): Promise<ScanR
       root,
       apiKey: opts.apiKey,
       server: opts.server || "http://localhost:8000",
+      minScore: opts.minScore,
       userEmail: undefined,
       channel: "vscode",
     });
