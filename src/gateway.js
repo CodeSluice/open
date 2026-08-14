@@ -23,12 +23,12 @@ function collectFiles(root) {
   return files;
 }
 
-async function gatewayScanFiles({ files, apiKey, server, userEmail, channel }) {
+async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, minScore }) {
   const base = (server || process.env.VGG_SERVER || "http://localhost:8000").replace(/\/+$/, "");
   const resp = await fetch(`${base}/v1/gateway/scan`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-VibeGuard-Key": apiKey },
-    body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail }),
+    body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail, min_score: minScore }),
   });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
@@ -52,6 +52,7 @@ async function gatewayScan({ root, apiKey, server, minScore, userEmail, channel 
     files: collectFiles(root),
     apiKey,
     server,
+    minScore,
     userEmail,
     channel,
   });

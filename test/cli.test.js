@@ -105,3 +105,33 @@ test("init installs the guardrails pack into a target dir", () => {
   assert.ok(stdout.includes("guardrails installed"));
   fs.rmSync(target, { recursive: true, force: true });
 });
+
+test("gateway scan forwards min_score in the payload", async () => {
+  const http = require("node:http");
+  let captured = null;
+  const server = http.createServer((req, res) => {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      captured = JSON.parse(body);
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({
+        health_score: 80, gate_decision: "BLOCK",
+        report: { min_score: 75, isolated_findings: [], summary: { total_findings: 1 } },
+        llm_used: false,
+      }));
+    });
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const port = server.address().port;
+  try {
+    const { gatewayScanFiles } = require("../src/gateway.js");
+    const report = await gatewayScanFiles({
+      files: { "a.py": "x = 1" }, apiKey: "k", server: `http://127.0.0.1:${port}`, minScore: 75,
+    });
+    assert.strictEqual(captured.min_score, 75);
+    assert.strictEqual(report.min_score, 75);
+  } finally {
+    server.close();
+  }
+});
