@@ -26,12 +26,13 @@ const TOOL = {
     type: "object",
     properties: {
       files: { type: "object", description: "Map of file paths to content strings." },
+      min_score: { type: "integer", description: "Optional gate threshold 0-100 (defaults to the server's configured minimum)." },
     },
     required: ["files"],
   },
 };
 
-function scanFiles(files) {
+function scanFiles(files, minScore) {
   if (!files || typeof files !== "object" || Array.isArray(files)) {
     throw new Error("arguments.files must be a non-empty object mapping paths to content");
   }
@@ -42,6 +43,7 @@ function scanFiles(files) {
       files,
       apiKey,
       server: process.env.VGG_SERVER,
+      minScore,
       userEmail: process.env.VGG_EMAIL,
       channel: "mcp",
     });
@@ -101,7 +103,7 @@ async function callTool(params) {
     return { __error: { code: -32602, message: `unknown tool: ${name}` } };
   }
   try {
-    const report = await scanFiles(args && args.files);
+    const report = await scanFiles(args && args.files, args && args.min_score);
     return {
       content: [{ type: "text", text: JSON.stringify(report, null, 2) }],
       isError: report.decision === "BLOCK",
