@@ -79,6 +79,7 @@ test("scanWorkspace gateway mode calls the gateway with the key", async () => {
     assert.strictEqual(captured[0].url, "/v1/gateway/scan");
     assert.strictEqual(captured[0].headers["x-vibeguard-key"], "vg_test_key");
     assert.strictEqual(captured[0].body.channel, "vscode");
+    assert.strictEqual(captured[0].body.min_score, 60); // gate threshold forwarded
   } finally {
     httpServer.close();
   }
