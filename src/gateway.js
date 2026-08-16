@@ -32,7 +32,10 @@ async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, min
   });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
-    throw new Error(`gateway error ${resp.status}: ${data.detail || JSON.stringify(data)}`);
+    const msg = (data.detail && data.detail.message) || data.detail || JSON.stringify(data);
+    const checkout = data.detail && data.detail.checkout_url;
+    const hint = checkout ? ` — upgrade: ${checkout}` : "";
+    throw new Error(`gateway error ${resp.status}: ${msg}${hint}`);
   }
   return {
     code_health_score: data.health_score,
