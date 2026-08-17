@@ -52,11 +52,14 @@ function scanFiles(files, minScore) {
   return Promise.resolve(buildReport(quickScanFromFiles(files).findings, 60));
 }
 
+const MAX_LOCAL_FILE_CHARS = 200_000; // bound the free-tier regex work per file
+
 // Local path: reuse the CLI rules against an in-memory file map (no disk walk).
 function quickScanFromFiles(files) {
   const { RULES, LANGS, lineOf } = require("vibeguardgate/src/rules.js");
   const findings = [];
   for (const [rel, content] of Object.entries(files)) {
+    if (content.length > MAX_LOCAL_FILE_CHARS) continue; // hostile/oversized input — skip
     const base = rel.split("/").pop();
     const ext = "." + base.split(".").pop();
     const language = LANGS.get(ext);
@@ -116,7 +119,7 @@ async function callTool(params) {
   }
 }
 
-async function dispatch(line, rl) {
+async function dispatch(line) {
   let msg;
   try {
     msg = JSON.parse(line);
@@ -144,7 +147,7 @@ function main() {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on("line", (line) => {
     if (!line.trim()) return;
-    dispatch(line, rl).catch((err) => console.error("MCP dispatch error:", err));
+    dispatch(line).catch((err) => console.error("MCP dispatch error:", err));
   });
   process.stdin.on("end", () => process.exit(0));
 }
