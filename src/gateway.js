@@ -10,7 +10,11 @@ const MAX_FILES = 200;
 const MAX_BYTES_TOTAL = 3 * 1024 * 1024;
 
 function collectFiles(root) {
-  const rels = walk(root).slice(0, MAX_FILES);
+  const all = walk(root);
+  if (all.length > MAX_FILES) {
+    console.warn(`[vibeguardgate] truncated corpus: ${all.length} files found, scanning the first ${MAX_FILES} (gate reflects only the scanned subset)`);
+  }
+  const rels = all.slice(0, MAX_FILES);
   const files = {};
   let total = 0;
   for (const rel of rels) {
