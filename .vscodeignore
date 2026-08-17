@@ -1,0 +1,8 @@
+.vscode/**
+node_modules/**
+src/**
+test/**
+scripts/**
+.vscodeignore
+package-lock.json
+**/*.map
