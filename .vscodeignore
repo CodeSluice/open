@@ -5,4 +5,5 @@ test/**
 scripts/**
 .vscodeignore
 package-lock.json
+publish.sh
 **/*.map
