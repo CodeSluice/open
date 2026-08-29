@@ -18,7 +18,7 @@
     "vibeguardgate": "^0.1.0"
   },
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "keywords": [
     "mcp",
