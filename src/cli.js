@@ -61,7 +61,7 @@ function installPreCommitHook(targetDir) {
   const hookPath = path.join(hooksDir, "pre-commit");
   const content = `#!/bin/sh
 # VibeGuardGate pre-commit gate (installed by vibeguardgate gate --install-hook)
-exec npx --yes vibeguardgate gate "$PWD" --json >/dev/null 2>&1 || { echo "🚨 [VibeGuardGate] BLOCKED: vibe-coding vectors found. Run: npx vibeguardgate gate"; exit 1; }
+exec npx --yes vibeguardgate gate "$PWD" --json >/dev/null 2>&1 || { echo "[VibeGuardGate] BLOCKED: vibe-coding vectors found. Run: npx vibeguardgate gate"; exit 1; }
 `;
   try {
     fs.writeFileSync(hookPath, content, { mode: 0o755 });

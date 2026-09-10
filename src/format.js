@@ -31,7 +31,7 @@ function printReport(report) {
   }
   for (const f of findings) {
     const loc = `${f.file}${f.line ? `:${f.line}` : ""}`;
-    console.log(color(` 🚨 [${f.severity.padEnd(8)}] V${String(f.vector).padStart(3)} ${loc}`, SEV_COLOR[f.severity] || C.reset));
+    console.log(color(`  [${f.severity.padEnd(8)}] V${String(f.vector).padStart(3)} ${loc}`, SEV_COLOR[f.severity] || C.reset));
     console.log(`     ${f.flaw}`);
     if (f.fix) console.log(`     fix: ${f.fix}`);
   }
@@ -40,7 +40,7 @@ function printReport(report) {
   if (mode === "local-quick-scan") {
     console.log(
       color(
-        " ⚠️  Local quick scan covers a lightweight rule subset. Run with --key <apiKey> --server <url> for the full 3-phase gateway scan.",
+        " ⚠  Local quick scan covers a lightweight rule subset. Run with --key <apiKey> --server <url> for the full 3-phase gateway scan.",
         C.yellow
       )
     );
