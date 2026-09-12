@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dist/
+out/
+*.vsix
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.DS_Store
+*.log
+
+# Test output
+coverage/
+.vscode-test/

@@ -1,0 +1,10 @@
+# .pre-commit-config.yaml — gate commits before they leave your machine.
+# Install: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: vibeguardgate
+        name: VibeGuardGate gate
+        entry: npx --yes vibeguardgate gate
+        language: system
+        pass_filenames: false
