@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
 const guides = [
   {
@@ -56,6 +57,6 @@ const guides = [
         </ol>
       </section>
     ))}
-    <p><a href="/docs">Full documentation →</a></p>
+    <p><a href={`${base}/docs`}>Full documentation →</a></p>
   </div>
 </BaseLayout>

@@ -1,14 +1,15 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const links = [
-  { href: "/docs", label: "Docs" },
-  { href: "/tutorials", label: "Tutorials" },
-  { href: "/changelog", label: "Changelog" },
+  { href: `${base}/docs`, label: "Docs" },
+  { href: `${base}/tutorials`, label: "Tutorials" },
+  { href: `${base}/changelog`, label: "Changelog" },
 ];
 const path = Astro.url.pathname;
 ---
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/">VibeGuardGate</a>
+    <a class="brand" href={`${base}/`}>VibeGuardGate</a>
     <nav>
       {links.map((l) => (
         <a href={l.href} class={path.startsWith(l.href) ? "active" : ""}>{l.label}</a>

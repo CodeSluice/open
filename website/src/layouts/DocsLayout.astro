@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const { title, entries = [], current = "" } = Astro.props;
 ---
 <BaseLayout title={`${title} — VibeGuardGate docs`}>
@@ -8,7 +9,7 @@ const { title, entries = [], current = "" } = Astro.props;
     <div class="layout">
       <aside class="sidebar">
         {entries.map((e) => (
-          <a href={`/docs/${e.id}`} class={e.id === current ? "active" : ""}>{e.title}</a>
+          <a href={`${base}/docs/${e.id}`} class={e.id === current ? "active" : ""}>{e.title}</a>
         ))}
       </aside>
       <article>

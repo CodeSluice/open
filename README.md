@@ -53,3 +53,10 @@ See [SECURITY.md](SECURITY.md).
 ## License
 
 [MIT](LICENSE) © VibeGuardGate
+
+## Documentation
+
+Developer docs (CLI, MCP, VS Code extension, gateway API) live under
+[`website/`](website) and are published to GitHub Pages:
+
+**https://vibeguardgate.github.io/open/**
