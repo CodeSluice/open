@@ -1,0 +1,80 @@
+{
+  "name": "vibeguardgate-vscode",
+  "displayName": "VibeGuardGate \u2014 AI Architecture Shield",
+  "description": "Scans your vibe-coded workspace across 100 architecture and FinOps vectors using your own AI API keys (BYOK).",
+  "version": "0.1.0",
+  "publisher": "vibeguardgate",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vibeguardgate/vibeguardgate"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Security"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vibeguardgate.scanWorkspace",
+        "title": "VibeGuardGate: Scan workspace for AI flaws",
+        "category": "Security"
+      },
+      {
+        "command": "vibeguardgate.showFixes",
+        "title": "VibeGuardGate: Show prompt-ready fixes",
+        "category": "Security"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "vibeguardgate.scanWorkspace",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && editorLangId != 'markdown'"
+      }
+    ],
+    "configuration": {
+      "title": "VibeGuardGate",
+      "properties": {
+        "vibeguardgate.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your X-VibeGuard-Key from the dashboard. Empty = free local quick scan."
+        },
+        "vibeguardgate.apiUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Your self-hosted gateway URL (e.g. https://your-caprover-domain.com). Defaults to http://localhost:8000."
+        },
+        "vibeguardgate.minScore": {
+          "type": "number",
+          "default": 60,
+          "description": "BLOCK threshold (0-100)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "vibeguardgate": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}
