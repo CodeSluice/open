@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: vibeguardgate
+        name: VibeGuardGate — vibe-coding guardrails
+        entry: npx --yes vibeguardgate gate
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

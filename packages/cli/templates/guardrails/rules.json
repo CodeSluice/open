@@ -1,0 +1,1316 @@
+[
+  {
+    "id": 1,
+    "name": "Phantom Architecture",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend",
+      "database"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Stochastic Spaghetti",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Silent Logic Drifts",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Infinite Boilerplate",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Hallucinated Libraries",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Dead Code Accumulation",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "LOW",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Inconsistent Syntax",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "LOW",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Hardcoded Fragility",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Race Conditions",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Type Safety Collapse",
+    "category": 1,
+    "category_name": "Code Quality & Architecture Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Leaked API Keys",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend",
+      "frontend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Stale Vulnerabilities",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Injection Blindspots",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Broken Access Control",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Insecure Direct Object References",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Cryptographic Decay",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Dependency Blindness",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "CORS Misconfigurations",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "PII Leakage",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Compliance Drift",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "N+1 Query Explosion",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "database"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Memory Leaks",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Missing Indexing",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "database"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Payload Bloat",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Unbounded Compute Loops",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Blocking Event Loops",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Zero Caching Frameworks",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Connection Pool Exhaustion",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Asset Pipeline Neglect",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Over-Provisioning Waste",
+    "category": 3,
+    "category_name": "Scalability, Performance & Resource Depletion",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Untraceable Side-Effects",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Context Window Wall",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "LOW",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Error Log Illiteracy",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "LOW",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Git Merge Nightmares",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Brittle Deployment Pipelines",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Zero Unit Testing",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "State Desynchronization",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Logging Black Hole",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Environment Disparity",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Undocumented Configurations",
+    "category": 4,
+    "category_name": "Maintenance, Debugging & DevOps Hell",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Feature Creep Bloat",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "The Illusion of Done",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Edge Case Blindness",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Race-to-Bottom Cloning",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Brittle Payment Integrations",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Inconsistent UI States",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "LOW",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Missing State Flags",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Brittle Localization",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Broken Error Messaging",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Analytical Deafness",
+    "category": 5,
+    "category_name": "Product, UX & Business Logic Integrity",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "The Knowledge Void",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Prompt Desperation",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Vendor Lock-In",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Sinking Refactoring Costs",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "No Continuity",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "False Cost Savings",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Algorithmic Decay",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "LOW",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Intellectual Property Mist",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Scalability Paralyzation",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "The Vibe Collapse",
+    "category": 6,
+    "category_name": "The 'Vibe Developer' Ceiling & Technical Debt",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "No Referential Integrity",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "HIGH",
+    "domains": [
+      "database"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Schema Inconsistency",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "HIGH",
+    "domains": [
+      "database"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Race Condition Overwrites",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "HIGH",
+    "domains": [
+      "database",
+      "backend"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Missing Backup Protocols",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "CRITICAL",
+    "domains": [
+      "database",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Unprotected Storage Buckets",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Inefficient Object Mapping",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Hard Deletes by Default",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "HIGH",
+    "domains": [
+      "database"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Bad Migration Pathing",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "HIGH",
+    "domains": [
+      "database"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Exhaustive Data Polling",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Unbounded Text Fields",
+    "category": 7,
+    "category_name": "Data Management & Storage Faults",
+    "severity": "MEDIUM",
+    "domains": [
+      "database",
+      "backend"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Missing Rate Limiters",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "No Timeout Handling",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Unchecked Webhook Payloads",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Inflexible API Versions",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Brittle JSON Parsing",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Chatty API Workflows",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Poor Error Backoff",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Missing Fallback States",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Token Exposure",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Lack of Request Idempotency",
+    "category": 8,
+    "category_name": "API & Third-Party Integration Fragility",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Client-Side Authentication",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "JWT Secrets Extracted",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Infinite Session Lifespans",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Missing Multi-Factor Auth",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Improper Session Invalidation",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Weak Password Policies",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "User Enumeration Flaws",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Broken Reset Flows",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Missing Brute-Force Shields",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Cross-Site Request Forgery",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Exploding Serverless Bills",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "No Cost Alerts",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Single Point of Failure",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Docker Container Bloat",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Monolithic Cloud Locks",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Orphaned Cloud Resources",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Manual Server Patching",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "No Health Probes",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Log Storage Overflow",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Lack of Disaster Recovery",
+    "category": 10,
+    "category_name": "Operational, FinOps & Infrastructure Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Prompt Injection (LLM01)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Sensitive Information Disclosure (LLM02)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "LLM Supply Chain (LLM03)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Data & Model Poisoning (LLM04)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Improper Output Handling (LLM05)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Excessive Agency (LLM06)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "System Prompt Leakage (LLM07)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Vector & Embedding Weaknesses (LLM08)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Misinformation (LLM09)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Unbounded Consumption (LLM10)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Over-Privileged Agent Grants",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Invisible Instruction Smuggling",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend",
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Agent Config & Instruction Drift",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Runaway Agent Spend",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Insecure Inter-Agent Communication (ASI07)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 116,
+    "name": "Cascading Agent Failures (ASI08)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "Human-Agent Trust Exploitation (ASI09)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "frontend"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "Rogue Agents (ASI10)",
+    "category": 11,
+    "category_name": "LLM & Agentic Application Security",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Weak Equality / Type-Juggling",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "Path Traversal",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "AI Artifact Markers",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "LOW",
+    "domains": [
+      "frontend",
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 122,
+    "name": "Structural Bloat (Long Method / Deep Nesting)",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "Silent Exception Stubbing",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "Asymmetric Role Checks",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "Magic Numbers & Hardcoded Elisions",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "Knowledge-Conflicting Hallucinations (KCH)",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "HIGH",
+    "domains": [
+      "backend",
+      "frontend"
+    ]
+  }
+]
