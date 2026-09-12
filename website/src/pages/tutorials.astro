@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const guides = [
+  {
+    title: "Scan any project in 5 minutes",
+    steps: [
+      { t: "Run the free local scan", c: "npx vibeguardgate scan ." },
+      { t: "View the finding", c: "Exit code 1 = BLOCK, 0 = ALLOW. Use --json in CI." },
+      { t: "Go deeper (Pro)", c: "npx vibeguardgate scan . --key <K> --server <url>" },
+      { t: "Get a fix", c: "Open the dashboard report and copy the prompt-ready fix for Cursor / Claude." },
+    ],
+  },
+  {
+    title: "Add the guardrails pack to a repo (CI + pre-commit)",
+    steps: [
+      { t: "Initialize", c: "npx vibeguardgate init   # adds .github/workflows, .guardrails/engine.sh, rules.json" },
+      { t: "Enable the pre-commit hook", c: "npx vibeguardgate gate --install-hook" },
+      { t: "Commit a dirty file", c: "Push the fixture branch — the CI gate fails the check (exit 1)." },
+    ],
+  },
+  {
+    title: "Connect Claude / Cursor via MCP",
+    steps: [
+      { t: "Run the server", c: "npx vibeguardgate-mcp   # free local mode" },
+      { t: "Gateway mode", c: "VGG_API_KEY=... VGG_SERVER=... npx vibeguardgate-mcp" },
+      { t: "Configure the client", c: 'claude_desktop_config.json -> mcpServers -> vibeguardgate -> command "npx", args ["-y","vibeguardgate-mcp"]' },
+      { t: "Use it", c: "The model calls vibeguard_gate_scan before writing; a BLOCK is returned as an error." },
+    ],
+  },
+  {
+    title: "Self-host on Docker / CapRover",
+    steps: [
+      { t: "Set secrets", c: "export VGG_JWT_SECRET_KEY=... VGG_ENCRYPTION_KEY=... VGG_DB_PASSWORD=... VGG_PADDLE_WEBHOOK_SECRET=..." },
+      { t: "Start the stack", c: "docker compose -f docker-compose.prod.yml up -d --build" },
+      { t: "Verify", c: 'curl http://localhost:8081/v1/health   # ok' },
+      { t: "Deploy to CapRover", c: "caprover deploy -i vibeguardgate-backend -a vgg-backend   # then enable HTTPS" },
+    ],
+  },
+];
+---
+<BaseLayout title="Tutorials — VibeGuardGate docs">
+  <div class="wrap">
+    <h1>Tutorials</h1>
+    <p>Step-by-step guides to scan, gate, connect and self-host.</p>
+    {guides.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        <ol>
+          {g.steps.map((s) => (
+            <li>
+              <strong>{s.t}</strong>
+              <pre><code>{s.c}</code></pre>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p><a href="/docs">Full documentation →</a></p>
+  </div>
+</BaseLayout>

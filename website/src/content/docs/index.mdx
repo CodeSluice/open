@@ -1,0 +1,16 @@
+---
+title: Getting started
+description: What VibeGuardGate is and how to run your first scan.
+order: 1
+---
+VibeGuardGate audits AI-generated ("vibe-coded") code against 140 failure vectors — security holes, hardcoded secrets, N+1 loops, missing auth, bill-shock loops and LLM/agentic risks — and **blocks unsafe code before it ships**. It runs as a self-hostable gateway with thin clients (CLI, MCP, VS Code, GitHub gate, generic webhook) and a web dashboard.
+
+## Three steps to your first scan
+
+1. **Install nothing:** `npx vibeguardgate scan .` — free, local, no account.
+2. **Create an account** — the Register page shows your `X-VibeGuard-Key` exactly once. Store it (it's hashed server-side).
+3. **Run the full 3-phase scan through your gateway:** `npx vibeguardgate scan . --key <K> --server <url>`.
+
+## The 3 phases
+
+Isolated domain scans (frontend · backend · database & migrations) → cross-domain recheck (cascading risks) → a consolidated report with a health score (0–100), a prioritized matrix and prompt-ready fixes for Cursor/Claude.

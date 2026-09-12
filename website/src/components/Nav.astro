@@ -1,0 +1,19 @@
+---
+const links = [
+  { href: "/docs", label: "Docs" },
+  { href: "/tutorials", label: "Tutorials" },
+  { href: "/changelog", label: "Changelog" },
+];
+const path = Astro.url.pathname;
+---
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">VibeGuardGate</a>
+    <nav>
+      {links.map((l) => (
+        <a href={l.href} class={path.startsWith(l.href) ? "active" : ""}>{l.label}</a>
+      ))}
+      <a href="https://github.com/VibeGuardGate/open">GitHub</a>
+    </nav>
+  </div>
+</header>

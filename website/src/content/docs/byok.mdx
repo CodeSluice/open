@@ -1,0 +1,8 @@
+---
+title: Bring Your Own Key (BYOK)
+description: Run the deep audit over your own provider key.
+order: 6
+---
+The deep LLM audit runs over **your own** provider key: Anthropic, OpenAI, or any OpenAI-compatible endpoint (Mistral, DeepSeek, OpenRouter, Groq, local vLLM/Ollama — via a base URL). Keys are **Fernet-encrypted at rest**, decrypted only in-memory for the scan, and never appear in logs. You pay the token cost to your provider — we charge a flat gate fee, never a token markup.
+
+Store your key once in **Settings → BYOK**; we match on the provider and use it for the deep audit. If the provider errors, the scan **fails closed** (BLOCK) rather than silently passing.

@@ -1,0 +1,14 @@
+---
+title: CLI
+description: Commands, flags and exit codes.
+order: 2
+---
+- `scan [path]` — local quick scan (free, no server needed).
+- `scan [path] --key <K> --server <url>` — full gateway scan (Pro): 3 phases over your own BYOK key.
+- `--min-score <n>` — BLOCK threshold (default `60`).
+- `--json` — machine-readable output for CI.
+- `init` — drop the guardrails pack into a repo (CI gate + pre-commit + IDE task).
+- `gate --install-hook` — fail-closed pre-commit hook.
+- `vectors --list` / `vectors --implemented` — inspect the catalog.
+
+Exit codes: `0` = ALLOW, `1` = BLOCK, `2` = usage error. The gate is **fail-closed**: if the CLI or the gateway can't be reached, the scan blocks rather than silently passing. CI/CD treats exit 1 as a failed check.

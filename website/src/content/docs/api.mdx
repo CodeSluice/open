@@ -1,0 +1,14 @@
+---
+title: Gateway API
+description: HTTP routes exposed by the gateway.
+order: 3
+---
+Clients talk to the gateway over HTTP. All routes are under `/v1`.
+
+- `POST /v1/gateway/scan` — full scan; header `X-VibeGuard-Key`.
+- `POST /v1/mcp/rpc` — MCP JSON-RPC over HTTP (gateway mode).
+- `POST /v1/gate/generic` — universal webhook gate (n8n / Make / Zapier / Replit / Supabase) — fault-tolerant on messy payloads.
+- `GET /v1/health` — readiness (DB connectivity).
+- `GET /v1/billing/pricing` · `/plan` · `/checkout` · `/catalog` — billing + Paddle.js config.
+
+Auth: gateway scans use `X-VibeGuard-Key`; dashboard routes use a JWT bearer token (HttpOnly cookie). Key/default headers are never logged. Rate limits: scan 60/min, register 10/min, login 5/min, public billing 120/min; the free tier caps at 5 gateway scans/day (Pro = unlimited).

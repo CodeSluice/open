@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vibeguardgate.github.io/sitemap-index.xml
