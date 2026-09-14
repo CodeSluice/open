@@ -29,21 +29,12 @@ const guides = [
       { t: "Use it", c: "The model calls vibeguard_gate_scan before writing; a BLOCK is returned as an error." },
     ],
   },
-  {
-    title: "Self-host on Docker / CapRover",
-    steps: [
-      { t: "Set secrets", c: "export VGG_JWT_SECRET_KEY=... VGG_ENCRYPTION_KEY=... VGG_DB_PASSWORD=... VGG_PADDLE_WEBHOOK_SECRET=..." },
-      { t: "Start the stack", c: "docker compose -f docker-compose.prod.yml up -d --build" },
-      { t: "Verify", c: 'curl http://localhost:8081/v1/health   # ok' },
-      { t: "Deploy to CapRover", c: "caprover deploy -i vibeguardgate-backend -a vgg-backend   # then enable HTTPS" },
-    ],
-  },
 ];
 ---
 <BaseLayout title="Tutorials — VibeGuardGate docs">
   <div class="wrap">
     <h1>Tutorials</h1>
-    <p>Step-by-step guides to scan, gate, connect and self-host.</p>
+    <p>Step-by-step guides to scan, gate, connect and integrate.</p>
     {guides.map((g) => (
       <section>
         <h2>{g.title}</h2>
