@@ -1312,5 +1312,150 @@
       "backend",
       "frontend"
     ]
+  },
+  {
+    "id": 127,
+    "name": "Unintended Emoji / Non-ASCII Characters",
+    "category": 12,
+    "category_name": "AI Code Smells & Silent Failures",
+    "severity": "LOW",
+    "domains": [
+      "frontend",
+      "backend",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": 128,
+    "name": "Cross-Site Scripting (XSS)",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 129,
+    "name": "OS / Shell Command Injection",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 130,
+    "name": "Server-Side Template Injection (SSTI)",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 131,
+    "name": "Eval / Dynamic Code Injection",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "CRITICAL",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 132,
+    "name": "Server-Side Request Forgery (SSRF)",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "Insecure Deserialization",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "Unrestricted File Upload",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 135,
+    "name": "XML External Entity (XXE)",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "JWT / Token Algorithm Confusion",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 137,
+    "name": "Open Redirect",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 138,
+    "name": "Session Fixation",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 139,
+    "name": "Mass Assignment (Over-Posting)",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 140,
+    "name": "Insecure File Permissions",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
   }
 ]

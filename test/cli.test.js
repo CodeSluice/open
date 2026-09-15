@@ -6,8 +6,10 @@ const path = require("path");
 const { execFileSync } = require("node:child_process");
 
 const CLI = path.join(__dirname, "..", "bin", "vibeguardgate.js");
-const DIRTY = path.join(__dirname, "..", "..", "tests", "fixtures", "dirty");
-const CLEAN = path.join(__dirname, "..", "..", "tests", "fixtures", "clean");
+// Fixtures live INSIDE the package (outside test/, so `node --test` ignores them)
+// so the subtree split keeps them for the open repo.
+const DIRTY = path.join(__dirname, "..", "test-fixtures", "dirty");
+const CLEAN = path.join(__dirname, "..", "test-fixtures", "clean");
 
 function run(args, opts = {}) {
   try {
@@ -101,7 +103,7 @@ test("init installs the guardrails pack into a target dir", () => {
     assert.ok(fs.existsSync(path.join(target, rel)), `missing ${rel}`);
   }
   const rules = JSON.parse(fs.readFileSync(path.join(target, ".guardrails/rules.json"), "utf8"));
-  assert.strictEqual(rules.length, 126); // full vector catalog (100 classic + 18 LLM/agentic + 8 AI-code smells) ships with the pack
+  assert.strictEqual(rules.length, 140); // full vector catalog — matches engine/src/engine/vectors/vectors.json
   assert.ok(stdout.includes("guardrails installed"));
   fs.rmSync(target, { recursive: true, force: true });
 });
