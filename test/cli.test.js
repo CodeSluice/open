@@ -6,10 +6,11 @@ const path = require("path");
 const { execFileSync } = require("node:child_process");
 
 const CLI = path.join(__dirname, "..", "bin", "vibeguardgate.js");
-// Fixtures live INSIDE the package (outside test/, so `node --test` ignores them)
-// so the subtree split keeps them for the open repo.
-const DIRTY = path.join(__dirname, "..", "test-fixtures", "dirty");
-const CLEAN = path.join(__dirname, "..", "test-fixtures", "clean");
+// Fixtures live INSIDE the package (under tests/, which `node --test` ignores)
+// so the subtree split keeps them for the open repo. The `tests/` prefix also
+// keeps our own engine from scanning intentionally-dirty fixtures (dogfood).
+const DIRTY = path.join(__dirname, "..", "tests", "fixtures", "dirty");
+const CLEAN = path.join(__dirname, "..", "tests", "fixtures", "clean");
 
 function run(args, opts = {}) {
   try {
