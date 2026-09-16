@@ -33,5 +33,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm install --no-audit --no-fund
+      # The mcp package depends on the CLI, which is not published to npm yet:
+      # install it from the checkout instead of the registry.
+      - name: Install the local CLI (dependency of mcp)
+        if: matrix.pkg == 'mcp'
+        run: npm install --no-audit --no-fund ../cli
+      # The CLI itself has zero dependencies.
+      - name: Install dependencies
+        if: matrix.pkg == 'cli'
+        run: npm install --no-audit --no-fund
       - run: npm test
