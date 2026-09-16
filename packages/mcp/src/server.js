@@ -21,7 +21,7 @@ const PROTOCOL_VERSION = "2024-11-05";
 const TOOL = {
   name: "vibeguard_gate_scan",
   description:
-    "Scan code against 126 vibe-coding failure vectors (security, N+1 loops, hardcoded secrets, missing auth, bill-shock loops, LLM/agentic risks) BEFORE applying changes. Pass files as a map of path -> content. Returns a report with code_health_score, decision (ALLOW/BLOCK) and findings with fixes.",
+    "Scan code against 140 vibe-coding failure vectors (security, N+1 loops, hardcoded secrets, missing auth, bill-shock loops, LLM/agentic risks) BEFORE applying changes. Pass files as a map of path -> content. Returns a report with code_health_score, decision (ALLOW/BLOCK) and findings with fixes.",
   inputSchema: {
     type: "object",
     properties: {

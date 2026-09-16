@@ -1,6 +1,6 @@
 # VibeGuardGate — VS Code / Cursor Extension
 
-Scan your vibe-coded workspace against the 126 Vibe-Coding Failure Vectors (100 classic + LLM/agentic + AI-code smells)
+Scan your vibe-coded workspace against the 140 Vibe-Coding Failure Vectors (100 classic + 27 LLM/agentic & AI-code-smell + 13 classic web-app security)
 (security holes, N+1 loops, hardcoded secrets, missing auth, serverless bill-shocks)
 directly in the editor.
 
