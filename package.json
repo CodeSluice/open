@@ -1,7 +1,7 @@
 {
   "name": "vibeguardgate",
   "version": "0.1.0",
-  "description": "VibeGuardGate CLI — scan AI-generated ('vibe-coded') code against 100 failure vectors. Zero dependencies.",
+  "description": "VibeGuardGate CLI — scan AI-generated ('vibe-coded') code against 140 failure vectors. Zero dependencies.",
   "license": "MIT",
   "type": "commonjs",
   "bin": {
