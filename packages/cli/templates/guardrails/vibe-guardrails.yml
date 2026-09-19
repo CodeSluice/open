@@ -19,7 +19,7 @@ jobs:
 
       # Free tier: local quick scan (13 vectors, zero cost).
       # Pro tier: uncomment the gateway line and set VGG_API_KEY/VGG_SERVER
-      # as repository secrets for the full 100-vector 3-phase scan.
+      # as repository secrets for the full 140-vector 3-phase scan.
       - name: Run VibeGuardGate gate
         run: npx --yes vibeguardgate scan . --json
         # run: npx --yes vibeguardgate scan . --key "${{ secrets.VGG_API_KEY }}" --server "${{ secrets.VGG_SERVER }}"
