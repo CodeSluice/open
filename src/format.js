@@ -52,7 +52,7 @@ function printVectors() {
   const ids = [10, 11, 13, 14, 21, 25, 38, 61, 67, 69, 71, 75, 82];
   console.log("Local quick-scan vectors (free tier):");
   for (const id of ids) console.log(`  V${String(id).padStart(3)}`);
-  console.log("\nFull 126-vector catalog: vibeguardgate.com (or your self-hosted gateway).");
+  console.log("\nFull 140-vector catalog: vibeguardgate.com (or your self-hosted gateway).");
 }
 
 module.exports = { printReport, printVectors, color };
