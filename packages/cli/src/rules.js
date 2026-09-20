@@ -4,7 +4,7 @@
  * Local quick-scan rules — the FREE tier of VibeGuardGate.
  *
  * IMPORTANT (honesty note): this is a lightweight regex approximation of the
- * full 126-vector engine (engine/ in the repo). It covers the same vector ids
+ * full 140-vector engine (engine/ in the repo). It covers the same vector ids
  * with cheap checks so local results stay consistent, but it is NOT the full
  * deterministic engine. Use `vibeguardgate scan --key <key> --server <url>` to
  * run the complete 3-phase scan through your gateway.
