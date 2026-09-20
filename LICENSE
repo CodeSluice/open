@@ -26,4 +26,4 @@ NOTE: The open-source parts of this repository (the scan `engine/` and the
 `cli/` package) are released under the MIT license above. The commercial
 platform components (`backend/`, `dashboard/`, `mcp/`, `vscode/`) are
 self-hosted SaaS software; their licensing will be finalized before public
-release (see docs/adr/).
+release (see docs/internal/adr/).
