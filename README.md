@@ -12,7 +12,7 @@ directly in the editor.
   one click to copy and paste into Cursor/Claude.
 - **Two modes:**
   - *Free*: local quick scan (13 vectors, zero cost, no key).
-  - *Pro (BYOK)*: set `vibeguardgate.apiKey` (+ `apiUrl`) for the full 126-vector
+  - *Pro (BYOK)*: set `vibeguardgate.apiKey` (+ `apiUrl`) for the full 140-vector
     3-phase scan through your self-hosted gateway, billed to your own AI key.
 
 ## Settings
