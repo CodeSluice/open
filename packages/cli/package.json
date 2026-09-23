@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "VibeGuardGate CLI — scan AI-generated ('vibe-coded') code against 140 failure vectors. Zero dependencies.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VibeGuardGate/open.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://vibeguardgate.github.io/open/",
+  "bugs": {
+    "url": "https://github.com/VibeGuardGate/open/issues"
+  },
   "type": "commonjs",
   "bin": {
     "vibeguardgate": "bin/vibeguardgate.js"
