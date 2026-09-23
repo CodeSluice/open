@@ -43,3 +43,42 @@ jobs:
         if: matrix.pkg == 'cli'
         run: npm install --no-audit --no-fund
       - run: npm test
+
+  vscode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The extension depends on the CLI package, which is not on npm yet — pack it
+      # from the checkout and install the tarball (same flow as the private repo).
+      - name: Pack the CLI dependency
+        working-directory: packages/cli
+        run: |
+          npm install --no-audit --no-fund
+          npm pack --silent
+      - name: Install extension deps + local CLI tgz
+        working-directory: packages/vscode
+        run: |
+          npm install --no-audit --no-fund --package-lock=false ../cli/vibeguardgate-0.1.0.tgz
+          npm install --no-audit --no-fund
+      - name: Compile (tsc) + unit tests
+        working-directory: packages/vscode
+        run: |
+          npm run compile
+          npm test
+
+  python-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The SDK exists in two places: the copy the CLI ships (`packages/cli/python/`) and
+      # this repo's installable package. They are mirrors — fail loudly if they drift.
+      - name: Guard — SDK mirrors must stay identical
+        run: |
+          diff -u packages/cli/python/vibeguardgate_sdk.py packages/python-sdk/vibeguardgate_sdk.py
+      - name: Install the package
+        run: pip install ./packages/python-sdk
+      - name: Import smoke test
+        run: python -c "import vibeguardgate_sdk; print('ok:', vibeguardgate_sdk.__name__)"
