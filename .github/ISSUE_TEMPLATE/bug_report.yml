@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the CLI, MCP server, VS Code extension, SDK or docs is wrong.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste secrets, tokens or customer code.**
+        For a security vulnerability, use the private channel in
+        [SECURITY.md](../blob/main/SECURITY.md) instead of an issue.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Which package?
+      options:
+        - packages/cli (npx vibeguardgate)
+        - packages/mcp (vibeguardgate-mcp)
+        - packages/vscode (extension)
+        - packages/python-sdk
+        - website (docs)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package version (e.g. 0.1.0), plus Node and/or VS Code version.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The observed behaviour and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The exact command(s) you ran, and a small code sample if relevant.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the command output (JSON report or error). Redact secrets.
+      render: shell

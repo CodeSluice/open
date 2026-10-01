@@ -4,6 +4,10 @@
 
 Please report security issues **privately** — do not open a public issue.
 
+**How:** use GitHub's private vulnerability reporting →
+<https://github.com/VibeGuardGate/open/security/advisories/new>. If that channel is
+unavailable to you, write to `contact@vibeguardgate.de` with `SECURITY` in the subject.
+
 Include:
 
 - the affected package and version,

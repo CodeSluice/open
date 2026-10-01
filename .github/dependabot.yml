@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # The workflows in .github/workflows/ (actions/checkout, setup-node, Pages, …).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # The docs site (Astro).
+  - package-ecosystem: "npm"
+    directory: "/website"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # The published packages. The CLI and MCP have no runtime dependencies on purpose,
+  # so only their dev tooling can move; the extension has devDependencies.
+  - package-ecosystem: "npm"
+    directory: "/packages/cli"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/packages/mcp"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/packages/vscode"
+    schedule:
+      interval: "weekly"
+
+  # The Python SDK ships from this repo (no runtime dependencies either).
+  - package-ecosystem: "pip"
+    directory: "/packages/python-sdk"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to the CLI, MCP server, extension, SDK or docs.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: the detection **engine**, the catalog internals (per-vector descriptions,
+        detection strategies, the detectors) and the platform backend are proprietary
+        and are not part of this repository — requests that depend on them belong in the
+        product, not here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: The use case, not just the proposed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
