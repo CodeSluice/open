@@ -5,6 +5,18 @@ out/
 *.vsix
 *.tsbuildinfo
 
+# The packages are dependency-free by design (CLI, MCP server, SDK), so their lockfiles
+# are just whatever the last `npm install` produced — every CI job here uses
+# `npm install`, never `npm ci`, so they are not needed. The docs site DOES track
+# website/package-lock.json (its job runs `npm ci`), hence the packages/ scope.
+packages/*/package-lock.json
+# `npm pack` output from the CLI, consumed by the vscode job.
+*.tgz
+
+# Python packaging artifacts (pip wheel / editable installs).
+build/
+*.egg-info/
+
 # Python
 __pycache__/
 *.pyc
