@@ -1,20 +1,47 @@
-:root { --bg:#0f1115; --fg:#e6e8eb; --muted:#9aa3ad; --card:#171a21; --stroke:#262b34; --accent:#5b8cff; }
+/* VibeGuardGate docs site — styled by the @ink-paper design system.
+   The design system is vendored at website/vendor/ink-paper (tokens + components + the
+   self-hosted fonts, whose OFL notices travel with them). Everything below is the site's
+   own layout bound to design-system tokens — no hardcoded colours. */
+@import "../../vendor/ink-paper/tokens/tokens.css";
+@import "../../vendor/ink-paper/components/core.css";
+
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.wrap { max-width:880px; margin:0 auto; padding:24px 20px 64px; }
-header.site { border-bottom:1px solid var(--stroke); }
-header.site .wrap { display:flex; align-items:center; gap:16px; padding-top:16px; padding-bottom:16px; }
-header.site .brand { font-weight:800; color:var(--fg); }
-header.site nav { margin-left:auto; display:flex; gap:16px; font-size:14px; }
-header.site nav a.active { color:var(--fg); font-weight:600; }
-footer.site { border-top:1px solid var(--stroke); color:var(--muted); font-size:13px; }
-pre { background:var(--card); border:1px solid var(--stroke); border-radius:6px; padding:12px; overflow:auto; }
-code { background:var(--card); padding:1px 5px; border-radius:4px; font-size:0.9em; }
-pre code { background:none; padding:0; }
-h1 { font-size:28px; } h2 { font-size:20px; margin-top:32px; } h3 { font-size:17px; }
-.layout { display:grid; grid-template-columns:210px 1fr; gap:32px; }
-.sidebar a { display:block; padding:4px 0; color:var(--muted); font-size:14px; }
-.sidebar a.active { color:var(--fg); font-weight:600; }
-@media (max-width:720px){ .layout { grid-template-columns:1fr; } }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: 16px/1.65 var(--font-primary);
+}
+
+/* Copper link text on paper: the design system documents this pair at 5.16:1 (AA). */
+a { color: var(--brand-700); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+
+footer.site { border-top: 1px solid var(--stroke-default); color: var(--text-muted); font-size: 13px; }
+
+pre {
+  background: var(--surface-inset);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--radius-md, 4px);
+  padding: 12px;
+  overflow: auto;
+}
+code {
+  background: var(--surface-inset);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm, 2px);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+pre code { background: none; padding: 0; }
+
+/* Heading sizes and families come from the design system's tokens.css (h1–h4), so the
+   site does not redefine them — that is the point of the typography layer. */
+
+.layout { display: grid; grid-template-columns: 210px 1fr; gap: 32px; }
+.sidebar a { display: block; padding: 4px 0; color: var(--text-muted); font-size: 14px; }
+.sidebar a.active { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }

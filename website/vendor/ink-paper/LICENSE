@@ -1,0 +1,43 @@
+Totema.de-Ink&Paper — proprietary licence
+======================================
+
+Copyright (c) 2026 Slaveyko Kirilov Nikolov. All rights reserved.
+https://totema.de
+
+This repository and its contents — the design tokens, the `--ip-*` component CSS, the React
+components and their compiled output, the JSON specifications, the Tailwind preset and theme, the
+documentation, the preview pages and the verification scripts (together, "the Software") — is the
+proprietary work of the copyright holder.
+
+1. No licence, express or implied, is granted to use, copy, modify, merge, publish, distribute,
+   sublicense or sell the Software, in whole or in part, outside the applications and services
+   operated under the totema.de name by the copyright holder, except with prior written permission.
+
+   Publishing the source of this repository (for example by making a GitHub repository public) grants no
+   such permission: the code stays the copyright holder's, and reading it is not a licence to use it.
+
+2. The Software is provided "as is", without warranty of any kind, express or implied, including but
+   not limited to the warranties of merchantability, fitness for a particular purpose and
+   non-infringement. In no event shall the copyright holder be liable for any claim, damages or other
+   liability, whether in an action of contract, tort or otherwise, arising from, out of or in
+   connection with the Software or the use or other dealings in the Software.
+
+3. Names and marks. "totema", "totema.de" and "Totema.de-Ink&Paper" identify the copyright holder's
+   products. This licence grants no right to use them, and no trademark rights are transferred.
+
+4. Third-party fonts are NOT covered by clause 1. The woff2 files bundled in `fonts/` are licensed
+   under the SIL Open Font License 1.1, which applies to them independently of this licence:
+
+     Inter            © The Inter Project Authors       SIL OFL 1.1
+     JetBrains Mono   © JetBrains s.r.o.                SIL OFL 1.1
+     Source Serif 4   © Adobe                           SIL OFL 1.1
+
+   The OFL permits use, modification and redistribution of the font files, including bundling them
+   with software; it does not permit selling them on their own, it requires that the licence notice
+   travels with them, and a modified derivative of a family with a Reserved Font Name (the Adobe
+   Source families) must be renamed. Each family's licence text ships in `fonts/`, and
+   `fonts/LICENSES.md` records the provenance.
+
+5. Development-only dependencies (React, TypeScript, jsdom, Playwright and their transitive
+   packages) are not distributed with the Software and remain under their own licences.
+

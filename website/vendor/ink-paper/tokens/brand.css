@@ -1,0 +1,90 @@
+/* ============================================================
+   Totema.de-Ink&Paper — brand layer (see branding.json)
+   Warm copper accent + deep midnight ink on warm paper.
+   Import AFTER tokens.css and BEFORE components/core.css.
+
+   WCAG AA notes (measured):
+   - copper-700 #8B6137 on paper (#FAF9F6): 5.16:1  -> text, links, CTA background
+   - copper-500 #B8864E on paper: 2.8:1  -> decorative/graphic only
+   - ink-500 #1C2D42 on paper: 13.27:1   -> headings, navigation, trust elements
+   - text-muted #6B6560 on paper: 5.46:1  -> secondary text
+   - #E8E4DD is a warm-toned border divider (WCAG 1.4.11 safe).
+   ============================================================ */
+
+:root {
+  /* ── Brand palette ───────────────────────────────────────── */
+  --brand-50:  #F8F1EA;
+  --brand-100: #F0E3D5;
+  --brand-200: #E2C7AA;
+  --brand-300: #D3AB80;
+  --brand-400: #C59055;
+  --brand-500: #B8864E;
+  --brand-600: #A07342;
+  --brand-700: #8B6137;
+  --brand-800: #75502D;
+  --brand-900: #5F3F22;
+
+  --ink-500:  #1C2D42;
+  --ink-600:  #172537;
+  --ink-700:  #121D2C;
+
+  --paper-surface: #FAF9F6;
+  --paper-canvas:  #F3F1ED;
+  --surface-paper: #FAF9F6;
+  --surface-canvas: #F3F1ED;
+
+  --brand-text:       #1A1A1A;
+  --brand-text-muted: #6B6560;
+  --brand-hairline:   #E8E4DD;
+  --border-default:   #E8E4DD;
+  --border-light:     #F0EDE8;
+
+  /* ── Semantic remap (what the components consume) ────────── */
+  --surface-page:    var(--paper-surface);
+  --surface-card:    #FFFFFF;
+  --surface-inset:   var(--paper-canvas);
+  --surface-well:    var(--paper-canvas);
+  --surface-overlay: rgba(18, 29, 44, 0.48);   /* ink-tinted scrim */
+
+  --text-primary:   var(--brand-text);
+  --text-secondary: var(--brand-text-muted);
+  --text-muted:     var(--brand-text-muted);
+  --text-heading:   var(--ink-500);
+
+  /* Actions: copper is the brand accent (700 = AA-safe) */
+  --solid-primary-bg:       var(--brand-700);
+  --solid-primary-bg-hover: var(--brand-800);
+  --solid-primary-text:     #FFFFFF;
+  --text-link:              var(--brand-700);
+
+  /* Status (functional only) */
+  --status-success: #2E7D32;
+  --status-warning: #B45309;
+  --status-error:   #B3261E;
+
+  /* Borders & strokes */
+  --stroke-default:  var(--border-default);
+  --stroke-hairline: var(--border-default);
+  --stroke-light:    var(--border-light);
+  --stroke-strong:   var(--brand-700);
+
+  --focus-ring: var(--ink-500);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+/* Headings carry the brand ink. The family is deliberately left to tokens.css,
+   where h1 is set in the display serif and h2-h6 in Inter. */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink-500);
+}
+
+/* Links default to the copper accent when a page does not style them. */
+a { color: var(--text-link); }
+a:hover { color: var(--brand-800); }
+
+/* Decorative dividers use the warm hairline. */
+hr { border: 0; border-top: 1px solid var(--border-default); }

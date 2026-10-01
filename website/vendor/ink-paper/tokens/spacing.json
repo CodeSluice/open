@@ -1,0 +1,23 @@
+{
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "6": "24px",
+    "8": "32px",
+    "12": "48px",
+    "16": "64px",
+    "24": "96px"
+  },
+  "layout": {
+    "max-width-prose": "68ch",
+    "max-width-text": "42rem",
+    "gutter": "clamp(1rem, 4vw, 3rem)"
+  },
+  "motion": {
+    "ease-paper": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration-1": "150ms",
+    "duration-2": "240ms"
+  }
+}

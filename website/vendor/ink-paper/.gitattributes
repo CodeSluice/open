@@ -1,0 +1,19 @@
+# Line endings, enforced for everyone rather than merely asked for in .editorconfig.
+#
+# The working tree had drifted (27 tracked files were CRLF), which is harmless for a
+# browser but not for the tooling: a per-line regex with `$` cannot match a line that
+# ends in \r, and both checkers silently skipped content because of it.
+#
+# To normalise the files that are already committed:
+#   git add --renormalize .
+* text=auto eol=lf
+
+# Binary assets: never touch, never diff.
+*.woff2 binary
+*.woff  binary
+*.png   binary
+*.jpg   binary
+
+# Generated build output is ignored in .gitignore, but be explicit for anything
+# that does slip through a review of `git status`.
+dist/** -diff

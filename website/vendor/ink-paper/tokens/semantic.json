@@ -1,0 +1,50 @@
+{
+  "surface": {
+    "page": "surface.paper",
+    "card": "#FFFFFF",
+    "inset": "surface.canvas",
+    "overlay": "rgba(18, 29, 44, 0.48)",
+    "well": "surface.canvas"
+  },
+  "text": {
+    "primary": "text.primary",
+    "secondary": "text.muted",
+    "muted": "text.muted",
+    "heading": "ink.500",
+    "placeholder": "text.muted",
+    "disabled": "brand.300",
+    "on-ink": "surface.paper",
+    "link": "brand.700",
+    "link-hover": "brand.800"
+  },
+  "stroke": {
+    "default": "border.default",
+    "strong": "brand.700",
+    "hairline": "border.default",
+    "light": "border.light"
+  },
+  "solid": {
+    "primary-bg": "brand.700",
+    "primary-bg-hover": "brand.800",
+    "primary-text": "#FFFFFF"
+  },
+  "status": {
+    "success": "status.success",
+    "warning": "status.warning",
+    "error": "status.error"
+  },
+  "shadow": {
+    "1": "shadow.1",
+    "2": "shadow.2",
+    "3": "shadow.3"
+  },
+  "radius": {
+    "sm": "2px",
+    "md": "4px"
+  },
+  "focus": {
+    "ring": "focus.ring",
+    "offset": "focus.offset",
+    "width": "focus.width"
+  }
+}

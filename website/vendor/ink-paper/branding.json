@@ -1,0 +1,47 @@
+{
+  "name": "Totema.de-Ink&Paper",
+  "tagline": "Copper ink on tactile paper.",
+  "description": "The unified design system powering every totema.de SaaS application.",
+  "author": "Slaveyko Kirilov Nikolov",
+  "colors": {
+    "brand": {
+      "50": "#F8F1EA",
+      "100": "#F0E3D5",
+      "200": "#E2C7AA",
+      "300": "#D3AB80",
+      "400": "#C59055",
+      "500": "#B8864E",
+      "600": "#A07342",
+      "700": "#8B6137",
+      "800": "#75502D",
+      "900": "#5F3F22",
+      "description": "Warm copper — primary CTA and accent. Refined, warm, distinctive."
+    },
+    "ink": {
+      "500": "#1C2D42",
+      "600": "#172537",
+      "700": "#121D2C",
+      "description": "Deep midnight ink — headers, navbar, trust elements."
+    },
+    "surface": {
+      "paper": "#FAF9F6",
+      "canvas": "#F3F1ED",
+      "description": "Warm off-white paper tones — page backgrounds."
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "muted": "#6B6560",
+      "description": "Soft black + warm stone gray — text hierarchy."
+    },
+    "border": {
+      "default": "#E8E4DD",
+      "light": "#F0EDE8",
+      "description": "Warm-toned borders and dividers."
+    }
+  },
+  "typography": {
+    "fontPrimary": "Inter",
+    "fontMono": "JetBrains Mono",
+    "fontStack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  }
+}

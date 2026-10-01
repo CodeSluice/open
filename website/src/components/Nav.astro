@@ -6,14 +6,22 @@ const links = [
 ];
 const path = Astro.url.pathname;
 ---
-<header class="site">
+<header>
   <div class="wrap">
-    <a class="brand" href={`${base}/`}>VibeGuardGate</a>
-    <nav>
-      {links.map((l) => (
-        <a href={l.href} class={path.startsWith(l.href) ? "active" : ""}>{l.label}</a>
-      ))}
-      <a href="https://github.com/VibeGuardGate/open">GitHub</a>
+    <nav class="ip-nav" aria-label="Main">
+      <a class="ip-nav__brand" href={`${base}/`}>VibeGuardGate</a>
+      <div class="ip-nav__links">
+        {links.map((l) => (
+          <a
+            class="ip-nav__link"
+            href={l.href}
+            aria-current={path.startsWith(l.href) ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        ))}
+        <a class="ip-nav__link" href="https://github.com/VibeGuardGate/open">GitHub</a>
+      </div>
     </nav>
   </div>
 </header>

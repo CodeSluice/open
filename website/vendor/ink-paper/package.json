@@ -1,0 +1,106 @@
+{
+  "name": "@ink-paper/core",
+  "version": "1.0.0",
+  "description": "The unified design system powering every totema.de SaaS application.",
+  "author": {
+    "name": "Slaveyko Kirilov Nikolov",
+    "url": "https://totema.de"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sandvale/ink-paper.git"
+  },
+  "homepage": "https://totema.de",
+  "bugs": {
+    "url": "https://github.com/sandvale/ink-paper/issues"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "packageManager": "npm@11.10.1",
+  "main": "tokens/tokens.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "tokens",
+    "components",
+    "fonts",
+    "preview",
+    "docs",
+    "react",
+    "branding.json",
+    "brand.css",
+    "tailwind.preset.js",
+    "tailwind.v4.css",
+    "dist",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "exports": {
+    "./tokens/tokens.css": "./tokens/tokens.css",
+    "./tokens/*": "./tokens/*",
+    "./tokens": "./tokens/tokens.css",
+    "./components/core.css": "./components/core.css",
+    "./components/*": "./components/*",
+    "./fonts/*": "./fonts/*",
+    "./brand.css": "./brand.css",
+    "./branding.json": "./branding.json",
+    "./tailwind": "./tailwind.preset.js",
+    "./tailwind.preset.js": "./tailwind.preset.js",
+    "./tailwind.v4.css": "./tailwind.v4.css",
+    "./react": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.63.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  },
+  "scripts": {
+    "preview": "python -m http.server 4173 --directory .",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:tokens:strict": "node scripts/check-tokens.mjs --strict",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "check:screen": "node tests/contrast-sweep.mjs",
+    "test": "npm run build && node --test \"tests/**/*.test.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run verify",
+    "verify": "npm run typecheck && npm run check:tokens && npm run check:hygiene && npm run check:contrast && npm test && npm run check:screen"
+  },
+  "keywords": [
+    "design-system",
+    "tokens",
+    "totema",
+    "totema-design-system",
+    "ink-paper",
+    "wcag",
+    "tailwind",
+    "react"
+  ]
+}

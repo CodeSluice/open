@@ -1,0 +1,26 @@
+# Editor settings for Totema.de-Ink&Paper.
+# Keep the repository consistent regardless of the editor a contributor uses.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{css,html,js,mjs,json,ts,tsx,yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.json]
+# the JSON specifications are hand-written and read as documentation
+indent_size = 2
+
+[*.md]
+# two trailing spaces are a hard line break in Markdown
+trim_trailing_whitespace = false
+
+[*.{woff2,woff,ico,png,jpg,svg}]
+insert_final_newline = false
+trim_trailing_whitespace = false
