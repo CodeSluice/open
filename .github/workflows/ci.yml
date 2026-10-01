@@ -13,9 +13,11 @@ jobs:
         working-directory: website
     steps:
       - uses: actions/checkout@v4
+      # Node 24 (current LTS): a transitive dependency of astro — unifont -> undici 8 —
+      # declares engines.node >=22.19, so the previous "20" pin was below the floor.
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
       - run: npm ci
       - run: npm run build
 
@@ -32,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
       # The mcp package depends on the CLI, which is not published to npm yet:
       # install it from the checkout instead of the registry.
       - name: Install the local CLI (dependency of mcp)
@@ -50,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
       # The extension depends on the CLI package, which is not on npm yet — pack it
       # from the checkout and install the tarball (same flow as the private repo).
       - name: Pack the CLI dependency
