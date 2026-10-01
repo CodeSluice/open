@@ -12,7 +12,7 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Node 24 (current LTS): a transitive dependency of astro — unifont -> undici 8 —
       # declares engines.node >=22.19, so the previous "20" pin was below the floor.
       - uses: actions/setup-node@v4
@@ -31,7 +31,7 @@ jobs:
       run:
         working-directory: packages/${{ matrix.pkg }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -49,7 +49,7 @@ jobs:
   vscode:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -74,7 +74,7 @@ jobs:
   python-sdk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The SDK exists in two places: the copy the CLI ships (`packages/cli/python/`) and
       # this repo's installable package. They are mirrors — fail loudly if they drift.
       - name: Guard — SDK mirrors must stay identical
