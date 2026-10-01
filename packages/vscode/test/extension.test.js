@@ -5,13 +5,34 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert");
+const fs = require("node:fs");
 const path = require("node:path");
 
 const { mapToDiagnostics } = require("../out/mapToDiagnostics.js");
 const { scanWorkspace } = require("../out/scan.js");
 
-const DIRTY = path.join(__dirname, "..", "..", "tests", "fixtures", "dirty");
-const CLEAN = path.join(__dirname, "..", "..", "tests", "fixtures", "clean");
+/**
+ * The scan fixtures live at `<repo>/tests/fixtures` in the monorepo, but in the split
+ * `open` repo this package sits under `packages/vscode`, where the same files live at
+ * `<repo>/packages/cli/tests/fixtures`. Resolve whichever layout we are checked out in
+ * so the extension's tests pass in both (they failed the `vscode` CI job in `open` with
+ * ENOENT on `packages/tests/fixtures`).
+ */
+function fixturesRoot() {
+  const candidates = [
+    path.join(__dirname, "..", "..", "tests", "fixtures"),
+    path.join(__dirname, "..", "..", "cli", "tests", "fixtures"),
+    path.join(__dirname, "..", "..", "..", "tests", "fixtures"),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, "dirty"))) return dir;
+  }
+  throw new Error("scan fixtures not found; tried: " + candidates.join(", "));
+}
+
+const FIXTURES = fixturesRoot();
+const DIRTY = path.join(FIXTURES, "dirty");
+const CLEAN = path.join(FIXTURES, "clean");
 
 test("mapToDiagnostics maps severities and lines", () => {
   const out = mapToDiagnostics([
