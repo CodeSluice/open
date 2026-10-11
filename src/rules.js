@@ -308,4 +308,26 @@ const LANGS = new Map([
 const SKIP_DIRS = new Set([".git", "node_modules", "venv", ".venv", "env", "__pycache__", ".pytest_cache", ".ruff_cache", "dist", "build", ".next", "coverage", "tests", ".idea", ".vscode"]);
 const SKIP_FILES = new Set([".env", ".env.example", ".gitignore", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "requirements.txt", "go.sum", "Cargo.lock"]);
 
-module.exports = { RULES, BY_VECTOR, LANGS, SKIP_DIRS, SKIP_FILES, lineOf };
+// Build-output directories matched by PATTERN, not exact name. Bundlers emit
+// `dist-desktop`, `frontend-dist`, ... and a single such tree can otherwise
+// dominate a whole report (mirrors engine/src/engine/classifier.py).
+const SKIP_DIR_PATTERNS = [
+  /^(?:dist|build|out|output|coverage|vendor|third[_-]?party|__generated__)(?:[-_.].*)?$/i,
+  /.*[-_.]dist$/i,
+];
+
+// A minified bundle is a handful of enormous lines; authored source is not.
+const GENERATED_LINE_LENGTH = 2000;
+
+function isSkippedDir(name) {
+  return SKIP_DIRS.has(name) || SKIP_DIR_PATTERNS.some((re) => re.test(name));
+}
+
+function isGeneratedContent(content) {
+  return content.split("\n").some((line) => line.length > GENERATED_LINE_LENGTH);
+}
+
+module.exports = {
+  RULES, BY_VECTOR, LANGS, SKIP_DIRS, SKIP_FILES, SKIP_DIR_PATTERNS,
+  isSkippedDir, isGeneratedContent, lineOf,
+};

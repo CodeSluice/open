@@ -7,7 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { RULES, LANGS, SKIP_DIRS, SKIP_FILES, lineOf } = require("./rules.js");
+const { RULES, LANGS, SKIP_FILES, isSkippedDir, isGeneratedContent, lineOf } = require("./rules.js");
 
 const PENALTIES = { CRITICAL: 25, HIGH: 15, MEDIUM: 8, LOW: 3 };
 const MAX_FILE_BYTES = 1024 * 1024;
@@ -17,7 +17,7 @@ function walk(root) {
   (function rec(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(entry.name)) continue;
+        if (isSkippedDir(entry.name)) continue;
         rec(path.join(dir, entry.name));
       } else if (entry.isFile()) {
         if (SKIP_FILES.has(entry.name)) continue;
@@ -75,6 +75,9 @@ function quickScan(root, { limitVectors } = {}) {
     if (!language) continue;
     const content = readFile(root, rel);
     if (content === null) continue;
+    // Every rule here is regex-based, so a minified bundle only produces noise
+    // (and every match would be reported on "line 1").
+    if (isGeneratedContent(content)) continue;
     for (const finding of scanContent(rel, content, language, { limitVectors })) {
       findings.push(finding);
       (byFile[rel] ||= []).push(finding);
@@ -93,7 +96,8 @@ function quickScanFile(filePath, { limitVectors } = {}) {
   }
   const rel = path.basename(filePath);
   const language = languageOf(rel);
-  const findings = language ? scanContent(rel, content, language, { limitVectors }) : [];
+  const skipGenerated = isGeneratedContent(content);
+  const findings = language && !skipGenerated ? scanContent(rel, content, language, { limitVectors }) : [];
   return { findings, byFile: { [rel]: findings } };
 }
 
