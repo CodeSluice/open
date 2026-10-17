@@ -25,11 +25,24 @@ directly in the editor.
 
 ## Development
 
+The extension imports the CLI engine at runtime (`out/scan.js` →
+`vibeguardgate/src/{scan,gateway}.js`), and `vibeguardgate` is **not published to npm
+yet**. So install the local tarball **first** — the reverse order fails with
+`E404 … 'vibeguardgate@^0.1.0' could not be found` (verified 2026-10-11 on a clean copy):
+
 ```bash
-npm install            # + install cli tgz: npm install ../cli/vibeguardgate-0.1.0.tgz --no-save
-npm run compile        # tsc -> out/
-npm test               # unit tests for scan + diagnostics mapping (no VS Code host needed)
-npx vsce package       # -> vibeguardgate-vscode-0.1.0.vsix (installable locally)
+cd ../cli && npm pack            # -> cli/vibeguardgate-0.1.0.tgz
+cd ../vscode
+npm install --package-lock=false ../cli/vibeguardgate-0.1.0.tgz   # satisfies ^0.1.0 locally
+npm install                      # now resolves the rest; leaves the dep alone
+npm run compile                  # tsc -> out/
+npm test                         # unit tests for scan + diagnostics mapping (no VS Code host needed)
+npx vsce package                 # -> vibeguardgate-vscode-0.1.0.vsix (installable locally)
 ```
+
+`.vscodeignore` deliberately keeps `node_modules/**` excluded **except**
+`node_modules/vibeguardgate/**`: the packaged extension must carry that one package or it
+throws `MODULE_NOT_FOUND` on activation. Never package with `--no-dependencies`. Once the
+CLI is on npm, the two install lines collapse into a plain `npm install`.
 
 Run the extension in VS Code: press `F5` in this folder (Extension Development Host).
