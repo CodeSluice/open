@@ -19,7 +19,7 @@
   "files": [
     "bin/",
     "src/",
-    "python/",
+    "python/*.py",
     "templates/"
   ],
   "engines": {
