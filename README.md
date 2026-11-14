@@ -1,26 +1,38 @@
 # VibeGuardGate — VS Code / Cursor Extension
 
-Scan your vibe-coded workspace against the 140 Vibe-Coding Failure Vectors (100 classic + 27 LLM/agentic & AI-code-smell + 13 classic web-app security)
-(security holes, N+1 loops, hardcoded secrets, missing auth, serverless bill-shocks)
-directly in the editor.
+Scan your vibe-coded workspace against the **140 Vibe-Coding Failure Vectors** — 113 classic
+(categories 1–10) plus 27 LLM/agentic & AI-code-smell vectors (11–12), 44 of them with a deterministic
+detector — for security holes, N+1 loops, hardcoded secrets, missing auth and serverless
+bill-shocks, directly in the editor.
+
+## Commands
+
+| Command | Keybinding | What it does |
+|---|---|---|
+| `VibeGuardGate: Scan Workspace` (`vibeguardgate.scanWorkspace`) | `Ctrl+Shift+V` / `Cmd+Shift+V` | scans the workspace and publishes the findings as diagnostics |
+| `VibeGuardGate: Show Fixes` (`vibeguardgate.showFixes`) | — (Command Palette) | opens the Fix panel beside the editor |
+
+The keybinding only fires when an editor has focus and the language is not Markdown, so it does not
+collide with paste-with-history in prose files.
 
 ## Features
 
-- **`Ctrl+Shift+V` / `Cmd+Shift+V`** — scan the current workspace.
 - Findings appear as **editor diagnostics** (squiggles) with vector ids.
 - The **Fix panel** opens beside the editor: flawed code + prompt-ready blueprint,
   one click to copy and paste into Cursor/Claude.
 - **Two modes:**
-  - *Free*: local quick scan (13 vectors, zero cost, no key).
+  - *Free*: local quick scan (13 rules, zero cost, no key, no network).
   - *Pro (BYOK)*: set `vibeguardgate.apiKey` (+ `apiUrl`) for the full 140-vector
-    3-phase scan through your self-hosted gateway, billed to your own AI key.
+    3-phase scan through your self-hosted gateway, plus the LLM deep audit on your own
+    provider key — what that sends is documented in
+    [`docs/deep-audit.md`](https://github.com/VibeGuardGate/VibeGuardGate/blob/main/docs/deep-audit.md).
 
 ## Settings
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `vibeguardgate.apiKey` | *(empty)* | X-VibeGuard-Key — empty = local quick scan |
-| `vibeguardgate.apiUrl` | `http://localhost:8000` | Your self-hosted gateway URL |
+| `vibeguardgate.apiKey` | *(empty)* | X-VibeGuard-Key — empty means the local quick scan, no network |
+| `vibeguardgate.apiUrl` | *(empty)* | Your self-hosted gateway URL; empty falls back to `http://localhost:8000` (or `$VGG_SERVER`) |
 | `vibeguardgate.minScore` | `60` | BLOCK threshold |
 
 ## Development
