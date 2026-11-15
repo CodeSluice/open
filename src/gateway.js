@@ -30,6 +30,7 @@ function collectFiles(root) {
 async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, minScore }) {
   const base = (server || process.env.VGG_SERVER || "http://localhost:8000").replace(/\/+$/, "");
   const resp = await fetch(`${base}/v1/gateway/scan`, {
+    signal: AbortSignal.timeout(30_000),
     method: "POST",
     headers: { "Content-Type": "application/json", "X-VibeGuard-Key": apiKey },
     body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail, min_score: minScore }),
