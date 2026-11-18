@@ -25,6 +25,8 @@ function parseArgs(argv) {
     "--key": (v) => (opts.apiKey = v),
     "--server": (v) => (opts.server = v),
     "--min-score": (v) => (opts.minScore = parseInt(v, 10) || 60),
+  "--baseline": (v) => (opts.baseline = v),
+  "--write-baseline": (v) => (opts.writeBaseline = v),
     "--json": () => (opts.json = true),
     "--install-hook": () => (opts.installHook = true),
     "--email": (v) => (opts.userEmail = v),
@@ -35,7 +37,7 @@ function parseArgs(argv) {
     if (arg === "--version" || arg === "-v") return { version: true };
     if (flags[arg]) {
       const val = argv[i + 1];
-      const takesValue = ["--key", "--server", "--min-score", "--email"].includes(arg);
+      const takesValue = ["--key", "--server", "--min-score", "--email", "--baseline", "--write-baseline"].includes(arg);
       if (takesValue) {
         if (val === undefined || val.startsWith("--")) return { error: `missing value for ${arg}` };
         flags[arg](val);
@@ -166,6 +168,33 @@ async function runScan(opts, command) {
       process.exitCode = 2;
       return;
     }
+  }
+
+  if (opts.writeBaseline) {
+    const { writeBaseline } = require("./baseline-cli.js");
+    const payload = writeBaseline(report.isolated_findings || report.findings || [], opts.writeBaseline);
+    console.error(`baseline written: ${opts.writeBaseline} (${payload.entries.length} accepted finding(s))`);
+    process.exitCode = 0;
+    return;
+  }
+
+  if (opts.baseline) {
+    const { applyBaseline } = require("./baseline-cli.js");
+    const scanModel = require("./scan.js");
+    try {
+      report = applyBaseline(report, opts.baseline, {
+        score: scanModel.score,
+        decide: scanModel.decide,
+        minScore: opts.minScore || 60,
+      });
+    } catch (err) {
+      console.error(`error: ${err.message}`);
+      process.exitCode = 2;
+      return;
+    }
+    console.error(
+      `baseline: ${report.baseline.suppressed} accepted finding(s) suppressed, ${report.baseline.reported} new`,
+    );
   }
 
   if (opts.json) {
