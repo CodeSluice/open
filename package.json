@@ -8,9 +8,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/VibeGuardGate/open.git",
-    "directory": "packages/vscode"
+    "directory": "vscode"
   },
-  "homepage": "https://vibeguardgate.github.io/open/",
+  "homepage": "https://vibeguardgate.com",
   "bugs": {
     "url": "https://github.com/VibeGuardGate/open/issues"
   },
