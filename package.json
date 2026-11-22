@@ -1,7 +1,8 @@
 {
   "name": "vibeguardgate-mcp",
   "version": "0.1.0",
-  "description": "VibeGuardGate MCP server — lets Claude/Cursor/Windsurf call the vibe-coding gate before writing code.",
+  "mcpName": "io.github.VibeGuardGate/vibeguardgate-mcp",
+  "description": "VibeGuardGate MCP server: gates AI-written code against 140 vectors before it lands.",
   "license": "MIT",
   "type": "commonjs",
   "bin": {
@@ -9,7 +10,8 @@
   },
   "files": [
     "bin/",
-    "src/"
+    "src/",
+    "server.json"
   ],
   "engines": {
     "node": ">=18"
@@ -26,5 +28,14 @@
     "vibe-coding",
     "security",
     "guardrails"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VibeGuardGate/open.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://vibeguardgate.com",
+  "bugs": {
+    "url": "https://github.com/VibeGuardGate/open/issues"
+  }
 }
