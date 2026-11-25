@@ -16,7 +16,17 @@ const { buildReport } = require("vibeguardgate/src/scan.js");
 const { gatewayScanFiles } = require("vibeguardgate/src/gateway.js");
 
 const VERSION = require("../package.json").version;
-const PROTOCOL_VERSION = "2024-11-05";
+
+// Negotiation, not a hardcoded answer. The lifecycle spec says: if the server supports the version the client
+// asked for it MUST answer with that same version; otherwise it MUST answer with a version it does support and
+// SHOULD pick its newest. Hardcoding one revision was the documented bug pattern — a client that speaks only a
+// newer revision receives an older counter-offer and disconnects.
+//
+// The surface here (initialize / tools/list / tools/call / ping) is identical across these revisions, so
+// supporting the whole legacy set is honest rather than optimistic. The modern era (2026-07-28) is a different
+// shape — it removes `initialize`, carries the version in per-request `_meta` and expects `server/discover` —
+// which this server does not implement and therefore does not claim.
+const SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 const TOOL = {
   name: "vibeguard_gate_scan",
@@ -82,10 +92,20 @@ function quickScanFromFiles(files) {
 
 // --- JSON-RPC handling ------------------------------------------------------
 
+function negotiateProtocolVersion(params) {
+  const requested = params && typeof params.protocolVersion === "string" ? params.protocolVersion : "";
+  // Echo what the client asked for when we can speak it; otherwise counter-offer our newest.
+  return SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : SUPPORTED_PROTOCOL_VERSIONS[0];
+}
+
 function handle(method, params) {
   switch (method) {
     case "initialize":
-      return { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: { name: "vibeguardgate-mcp", version: VERSION } };
+      return {
+        protocolVersion: negotiateProtocolVersion(params),
+        capabilities: { tools: {} },
+        serverInfo: { name: "vibeguardgate-mcp", version: VERSION },
+      };
     case "notifications/initialized":
     case "notifications/cancelled":
       return null; // notification — no response

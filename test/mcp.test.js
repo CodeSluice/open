@@ -65,6 +65,43 @@ test("initialize returns protocol + server info", async () => {
   }
 });
 
+// Version negotiation — the lifecycle spec requires echoing a version the server supports and counter-offering
+// otherwise. Hardcoding one revision meant a client that speaks only a newer revision got an older answer and
+// disconnected; today's clients ask for far newer than the oldest revision this server used to advertise.
+test("initialize echoes every supported protocol version", async () => {
+  for (const version of ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]) {
+    const s = spawnServer({});
+    try {
+      const resp = await s.call("initialize", { protocolVersion: version, capabilities: {}, clientInfo: { name: "test", version: "1" } });
+      assert.strictEqual(resp.result.protocolVersion, version, `must echo ${version}`);
+    } finally {
+      s.close();
+    }
+  }
+});
+
+test("initialize counter-offers the newest supported version for an unknown one", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("initialize", { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "test", version: "1" } });
+    // The modern era is stateless (no `initialize` at all); this server is legacy-only, so it answers with its
+    // newest legacy revision and the client decides whether to continue — the spec's counter-offer rule.
+    assert.strictEqual(resp.result.protocolVersion, "2025-11-25");
+  } finally {
+    s.close();
+  }
+});
+
+test("initialize without a version string counter-offers instead of crashing", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("initialize", { capabilities: {} });
+    assert.strictEqual(resp.result.protocolVersion, "2025-11-25");
+  } finally {
+    s.close();
+  }
+});
+
 test("tools/list exposes vibeguard_gate_scan", async () => {
   const s = spawnServer({});
   try {
