@@ -32,3 +32,36 @@ for (const [vector, { lang, content }] of Object.entries(TRIGGERS)) {
       `expected V${vector} to fire on:\n${content}\ngot ${JSON.stringify(findings)}`);
   });
 }
+
+// --- false positives found by the VS Code suite -----------------------------------------------------
+function findingsFor(vector, lang, content) {
+  const rule = BY_VECTOR.get(vector);
+  assert.ok(rule, `rule ${vector} must exist`);
+  return rule.test(L(lang), content);
+}
+
+test("V13 ignores an f-string that merely says 'update'", () => {
+  // The clean fixture was blocked by the English word "update" inside a prompt string.
+  const found = findingsFor(13, "python", 'return f"Write a friendly update about order {order.id}"');
+  assert.deepStrictEqual(found, []);
+});
+
+test("V13 still fires on a real interpolated query", () => {
+  const found = findingsFor(13, "python", 'cur.execute(f"SELECT * FROM users WHERE id = {uid}")');
+  assert.ok(found.length >= 1, "V13 must still fire on a real query");
+});
+
+test("V82 ignores a quote pair that spans lines", () => {
+  // `[^"']` used to cross newlines, pairing a value with an unrelated closing quote three lines later.
+  const found = findingsFor(
+    82,
+    "python",
+    'return send_mail(email, os.environ["PUBLIC_URL"] + "/reset?token=" + reset_token)'
+  );
+  assert.deepStrictEqual(found, []);
+});
+
+test("V82 still fires on a literal secret", () => {
+  const found = findingsFor(82, "python", 'JWT_SECRET = "super_secret_value_2026"');
+  assert.ok(found.length >= 1, "V82 must still fire on a hardcoded secret");
+});

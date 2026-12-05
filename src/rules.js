@@ -26,7 +26,12 @@ function stripSqlComments(content) {
     .replace(/--[^\n]*/g, " ");
 }
 
-const SQL_KEYWORDS = "(?:SELECT|INSERT|UPDATE|DELETE|FROM|WHERE|JOIN|MERGE)";
+// A bare keyword is not SQL: `f"Write a friendly update about order {id}"` matched "update" in prose.
+// These are statement shapes, which is the least a scanner may assume before calling something a query.
+// Note the double backslashes: in a JS string `\b` is a backspace character, not a regex word boundary.
+const SQL_KEYWORDS =
+  "(?:SELECT[^\"'\\n]*\\bFROM|INSERT\\s+INTO|UPDATE\\s+\\w+\\s+SET|DELETE\\s+FROM|MERGE\\s+INTO" +
+  "|INSERT\\s+[^\"'\\n]*\\bVALUES)";
 
 const RULES = [
   // #10 Type Safety Collapse (TypeScript)
@@ -80,13 +85,13 @@ const RULES = [
       const findings = [];
       const patterns = [
         // Python f-string with interpolation
-        [new RegExp(`f["'][^"']*\\b${SQL_KEYWORDS}\\b[^"']*\\{`, "gi"), "f-string SQL with interpolated value", SEV.CRITICAL],
+        [new RegExp(`f["'][^"'\\n]*${SQL_KEYWORDS}[^"'\\n]*\\{`, "gi"), "f-string SQL with interpolated value", SEV.CRITICAL],
         // String concatenation with SQL
-        [new RegExp(`["'][^"']*\\b${SQL_KEYWORDS}\\b[^"']*["']\\s*\\+`, "gi"), "SQL built by string concatenation", SEV.CRITICAL],
+        [new RegExp(`["'][^"'\\n]*${SQL_KEYWORDS}[^"'\\n]*["']\\s*\\+`, "gi"), "SQL built by string concatenation", SEV.CRITICAL],
         // %-formatting with a tuple/dict
-        [new RegExp(`["'][^"']*\\b${SQL_KEYWORDS}\\b[^"']*\\s*%\\s*\\(`, "gi"), "SQL built by %-formatting", SEV.CRITICAL],
+        [new RegExp(`["'][^"'\\n]*${SQL_KEYWORDS}[^"'\\n]*\\s*%\\s*\\(`, "gi"), "SQL built by %-formatting", SEV.CRITICAL],
         // JS template literal interpolation
-        [new RegExp("`[^`]*\\b" + SQL_KEYWORDS + "\\b[^`]*\\$\\{", "gi"), "SQL template literal with interpolation", SEV.CRITICAL],
+        [new RegExp("`[^`\\n]*" + SQL_KEYWORDS + "[^`\\n]*\\$\\{", "gi"), "SQL template literal with interpolation", SEV.CRITICAL],
       ];
       for (const [re, flaw, severity] of patterns) {
         for (const m of content.matchAll(re)) {
@@ -285,12 +290,15 @@ const RULES = [
     languages: ["python", "javascript", "typescript", "go"],
     test(path, content) {
       const findings = [];
-      const re = /\b(?:secret|jwt|signing|token|api[_-]?key|password|auth)[a-z0-9_]*\s*[:=]\s*["'][^"']{6,}["']/gi;
+      // `[^"']` spans newlines, so a value could run across statements and grab an unrelated closing quote.
+      // A credential is a single-line literal, never a concatenation.
+      const re = /\b(?:secret|jwt|signing|token|api[_-]?key|password|auth)[a-z0-9_]*\s*[:=]\s*["'][^"'\n]{6,}["']/gi;
       for (const m of content.matchAll(re)) {
         const name = m[0].split(/[:=]/)[0].trim();
         const value = m[0].split(/[:=]/).slice(1).join("=").trim().replace(/["']/g, "");
         if (/_?(type|name|url)$/i.test(name)) continue; // token_type, base_url … not secrets
         if (/^https?:\/\//i.test(value)) continue; // URLs are not credentials
+        if (/\+/.test(value)) continue; // `"prefix" + generated` is assembled at runtime, not hardcoded
         findings.push({ line: lineOf(content, m.index), severity: SEV.CRITICAL, flaw: `Hardcoded value assigned to \`${name}\` — weak/extractable secret.`, fix: "Load from environment (os.getenv / process.env) with a strong generated value; rotate if exposed." });
       }
       return findings;
