@@ -1,7 +1,7 @@
 {
   "name": "vibeguardgate-vscode",
   "displayName": "VibeGuardGate \u2014 AI Architecture Shield",
-  "description": "Scans your vibe-coded workspace against 140 failure vectors (security, architecture, FinOps) using your own AI API keys (BYOK).",
+  "description": "Scans your vibe-coded workspace against 140 failure vectors (security, architecture, FinOps) with deterministic rules and monthly definition updates.",
   "version": "0.1.0",
   "publisher": "vibeguardgate",
   "license": "MIT",
