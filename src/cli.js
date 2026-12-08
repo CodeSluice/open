@@ -106,6 +106,25 @@ function initGuardrails(targetDir) {
   return true;
 }
 
+// `sca.status` is matched / no-definitions / no-lockfile. "Clean" and "unchecked" must not look alike in a CI log.
+function printScaVerdict(report) {
+  const sca = report && report.sca;
+  if (!sca || !sca.status) return;
+  const components = sca.components ?? 0;
+  const advisories = sca.advisories ?? 0;
+  let line;
+  if (sca.status === "matched") {
+    line = `sca: ${components} component(s) checked against ${advisories} advisory entr(ies)`;
+  } else if (sca.status === "no-definitions") {
+    line = `sca: ${components} component(s) inventoried, but no advisory feed was installed — known vulnerabilities were NOT checked`;
+  } else if (sca.status === "no-lockfile") {
+    line = "sca: no lockfile in the scanned tree — nothing was inventoried";
+  } else {
+    return;
+  }
+  console.error(line);
+}
+
 // The gateway scan response carries the CycloneDX document. Local mode has no lockfile parsers (they live in the
 // Python engine), so it says where to get one instead of writing an empty inventory.
 function writeSbom(report, target) {
@@ -218,6 +237,8 @@ async function runScan(opts, command) {
       `baseline: ${report.baseline.suppressed} accepted finding(s) suppressed, ${report.baseline.reported} new`,
     );
   }
+
+  printScaVerdict(report);
 
   if (opts.sbom) {
     writeSbom(report, opts.sbom);
