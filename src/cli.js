@@ -234,6 +234,9 @@ Options:
   --install-hook      Install the pre-commit gate hook into .git/hooks/
   --json              Machine-readable JSON output
 
+An SBOM (CycloneDX) and offline vulnerability matching need the full engine, which owns the lockfile parsers:
+  python -m engine.vgg_engine scan . --sbom sbom.cdx.json [--osv osv.json]
+
 Exit codes: 0 = ALLOW, 1 = BLOCK, 2 = usage error.`);
     return;
   }
