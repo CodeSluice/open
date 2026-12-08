@@ -25,8 +25,8 @@ npx vibeguardgate --version | --help
 lightweight rules, enough to catch the classics on the way into a commit: hardcoded keys, `except: pass`,
 `innerHTML` with interpolated data, missing authorization, unbounded loops, N+1 queries.
 
-**Gateway mode** — add your API key and gateway URL for the full deterministic catalog plus the optional
-LLM deep audit on **your own** provider key (BYOK):
+**Gateway mode** — add your API key and gateway URL for the full deterministic catalog (140 vectors, 3 phases,
+cross-domain cascades, FinOps estimates). Report detail (file, line, fix) and the CycloneDX SBOM come with it:
 
 ```bash
 npx vibeguardgate scan . --key <apiKey> --server https://your-gateway
