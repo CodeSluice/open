@@ -9,6 +9,35 @@ const { walk, readFile } = require("./scan.js");
 const MAX_FILES = 200;
 const MAX_BYTES_TOTAL = 3 * 1024 * 1024;
 
+// Lockfiles are inventory, not code: `walk()` skips them (they are noise to the rules), but the gateway needs one to
+// build the CycloneDX document and to match advisories. They are appended deliberately, within the same byte budget.
+const LOCKFILES = [
+  "package-lock.json",
+  "npm-shrinkwrap.json",
+  "yarn.lock",
+  "pnpm-lock.yaml",
+  "requirements.txt",
+  "requirements.lock",
+  "poetry.lock",
+  "Pipfile.lock",
+  "go.sum",
+  "Cargo.lock",
+  "composer.lock",
+];
+
+function collectLockfiles(root, files, budget) {
+  for (const name of LOCKFILES) {
+    if (files[name] !== undefined) continue;
+    const content = readFile(root, name);
+    if (content === null) continue;
+    const size = Buffer.byteLength(content);
+    if (budget.used + size > budget.limit) continue; // never blow the payload cap for an inventory
+    files[name] = content;
+    budget.used += size;
+  }
+  return files;
+}
+
 function collectFiles(root) {
   const all = walk(root);
   if (all.length > MAX_FILES) {
@@ -24,6 +53,7 @@ function collectFiles(root) {
     if (total > MAX_BYTES_TOTAL) break;
     files[rel] = content;
   }
+  collectLockfiles(root, files, { used: total, limit: MAX_BYTES_TOTAL });
   return files;
 }
 
@@ -47,6 +77,9 @@ async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, min
     decision: data.gate_decision,
     min_score: data.report && data.report.min_score,
     isolated_findings: (data.report && data.report.isolated_findings) || [],
+    // Kept, not dropped: `--sbom` writes the invoice's own inventory, and `sca` says whether a feed was available.
+    sbom: data.report && data.report.sbom,
+    sca: data.sca || (data.report && data.report.sca),
     summary: {
       total_findings: ((data.report && data.report.summary && data.report.summary.total_findings) || 0),
       mode: "gateway-3-phase",

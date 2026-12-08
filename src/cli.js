@@ -30,6 +30,7 @@ function parseArgs(argv) {
     "--json": () => (opts.json = true),
     "--install-hook": () => (opts.installHook = true),
     "--email": (v) => (opts.userEmail = v),
+    "--sbom": (v) => (opts.sbom = v),
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -37,7 +38,7 @@ function parseArgs(argv) {
     if (arg === "--version" || arg === "-v") return { version: true };
     if (flags[arg]) {
       const val = argv[i + 1];
-      const takesValue = ["--key", "--server", "--min-score", "--email", "--baseline", "--write-baseline"].includes(arg);
+      const takesValue = ["--key", "--server", "--min-score", "--email", "--baseline", "--write-baseline", "--sbom"].includes(arg);
       if (takesValue) {
         if (val === undefined || val.startsWith("--")) return { error: `missing value for ${arg}` };
         flags[arg](val);
@@ -103,6 +104,27 @@ function initGuardrails(targetDir) {
   console.log("  npx vibeguardgate gate --install-hook   # optional local pre-commit gate");
   console.log("  # push — the GitHub Action gate runs on every PR/push");
   return true;
+}
+
+// The gateway scan response carries the CycloneDX document. Local mode has no lockfile parsers (they live in the
+// Python engine), so it says where to get one instead of writing an empty inventory.
+function writeSbom(report, target) {
+  const document = report && report.sbom;
+  if (!document) {
+    console.error(
+      "sbom: not written — no dependency inventory in this report (local scans have no lockfile parsers; " +
+        "use --key for a gateway scan, or `python -m engine.vgg_engine scan . --sbom <path>`)"
+    );
+    process.exitCode = 2;
+    return;
+  }
+  const resolved = path.resolve(target);
+  fs.mkdirSync(path.dirname(resolved), { recursive: true });
+  fs.writeFileSync(resolved, JSON.stringify(document, null, 2) + "\n", "utf8");
+  console.error(
+    `sbom: ${resolved} (${document.components ? document.components.length : 0} component(s), ` +
+      `CycloneDX ${document.specVersion})`
+  );
 }
 
 async function runScan(opts, command) {
@@ -197,12 +219,19 @@ async function runScan(opts, command) {
     );
   }
 
+  if (opts.sbom) {
+    writeSbom(report, opts.sbom);
+  }
+
   if (opts.json) {
     process.stdout.write(JSON.stringify(report, null, 2) + "\n");
   } else {
     printReport(report);
   }
-  process.exitCode = report.decision === "ALLOW" ? 0 : 1;
+  // A failed SBOM write is a usage error (2) and must not be masked by the gate verdict.
+  if (process.exitCode !== 2) {
+    process.exitCode = report.decision === "ALLOW" ? 0 : 1;
+  }
 }
 
 async function main(argv) {
@@ -231,6 +260,7 @@ Options:
   --server <url>      Gateway URL (default: $VGG_SERVER or http://localhost:8000)
   --min-score <n>     BLOCK threshold (default 60)
   --email <addr>      User email (for gateway alerts)
+  --sbom <path>       Write the CycloneDX SBOM (gateway mode; local scans have no lockfile parsers)
   --install-hook      Install the pre-commit gate hook into .git/hooks/
   --json              Machine-readable JSON output
 
