@@ -1,0 +1,206 @@
+{
+  "gitleaks": {
+    "cwe": "CWE-798: Use of Hard-coded Credentials",
+    "vector": 11
+  },
+  "rules": {
+    "dotnet-cookie-append-without-options": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "go-cookie-missing-httponly": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "go-cookie-missing-secure-flag": {
+      "cwe": "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "vector": 141
+    },
+    "go-http-server-without-timeouts": {
+      "cwe": "CWE-400: Uncontrolled Resource Consumption",
+      "vector": 72
+    },
+    "go-sql-string-built-from-input": {
+      "cwe": "CWE-89: SQL Injection",
+      "vector": 13
+    },
+    "go-tls-insecure-skip-verify": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "hardcoded-api-key-assignment": {
+      "cwe": "CWE-798: Use of Hard-coded Credentials",
+      "vector": 11
+    },
+    "hardcoded-password-assignment": {
+      "cwe": "CWE-798: Use of Hard-coded Credentials",
+      "vector": 11
+    },
+    "java-spring-cookie-missing-httponly": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "java-spring-cookie-missing-secure": {
+      "cwe": "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "vector": 141
+    },
+    "java-statement-execute-concat": {
+      "cwe": "CWE-89: SQL Injection",
+      "vector": 13
+    },
+    "java-trust-all-certificates": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "java-weak-hash": {
+      "cwe": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+      "vector": 16
+    },
+    "js-child-process-exec": {
+      "cwe": "CWE-78: OS Command Injection",
+      "vector": 129
+    },
+    "js-cookie-secure-false": {
+      "cwe": "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "vector": 141
+    },
+    "js-cors-allow-all-origin": {
+      "cwe": "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+      "vector": 18
+    },
+    "js-crypto-createcipher-ecb": {
+      "cwe": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+      "vector": 16
+    },
+    "js-eval": {
+      "cwe": "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code",
+      "vector": 131
+    },
+    "js-express-cookie-httponly-false": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "js-express-cookie-no-flags": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "js-helmet-disabled": {
+      "cwe": "CWE-693: Protection Mechanism Failure",
+      "vector": 143
+    },
+    "js-jwt-decode-without-verify": {
+      "cwe": "CWE-347: Improper Verification of Cryptographic Signature",
+      "vector": 144
+    },
+    "js-jwt-verify-ignores-expiry": {
+      "cwe": "CWE-613: Insufficient Session Expiration",
+      "vector": 144
+    },
+    "js-node-tls-env-bypass": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "js-sql-string-built-from-input": {
+      "cwe": "CWE-89: SQL Injection",
+      "vector": 13
+    },
+    "js-tls-reject-unauthorized-false": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "js-weak-hash": {
+      "cwe": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+      "vector": 16
+    },
+    "php-cookie-setcookie-missing-httponly": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "php-cookie-setcookie-missing-secure-flag": {
+      "cwe": "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "vector": 141
+    },
+    "private-key-material-in-source": {
+      "cwe": "CWE-798: Use of Hard-coded Credentials",
+      "vector": 11
+    },
+    "py-django-allowed-hosts-wildcard": {
+      "cwe": "CWE-346: Origin Validation Error",
+      "vector": 143
+    },
+    "py-django-cookie-httponly-disabled": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "py-django-cookie-samesite-none": {
+      "cwe": "CWE-1275: Sensitive Cookie with Improper SameSite Attribute",
+      "vector": 141
+    },
+    "py-django-cookie-secure-disabled": {
+      "cwe": "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute",
+      "vector": 141
+    },
+    "py-django-csrf-exempt": {
+      "cwe": "CWE-352: Cross-Site Request Forgery",
+      "vector": 90
+    },
+    "py-django-debug-true": {
+      "cwe": "CWE-489: Active Debug Code",
+      "vector": 143
+    },
+    "py-eval-or-exec": {
+      "cwe": "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code",
+      "vector": 131
+    },
+    "py-flask-cookie-flags-disabled": {
+      "cwe": "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute",
+      "vector": 141
+    },
+    "py-hardcoded-secret-key": {
+      "cwe": "CWE-798: Use of Hard-coded Credentials",
+      "vector": 11
+    },
+    "py-insecure-random-for-secret": {
+      "cwe": "CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator",
+      "vector": 16
+    },
+    "py-jwt-hardcoded-secret": {
+      "cwe": "CWE-798: Use of Hard-coded Credentials",
+      "vector": 82
+    },
+    "py-jwt-none-algorithm": {
+      "cwe": "CWE-347: Improper Verification of Cryptographic Signature",
+      "vector": 136
+    },
+    "py-requests-verify-disabled": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "py-sql-string-built-from-input": {
+      "cwe": "CWE-89: SQL Injection",
+      "vector": 13
+    },
+    "py-subprocess-shell-true": {
+      "cwe": "CWE-78: OS Command Injection",
+      "vector": 129
+    },
+    "py-unsafe-deserialisation": {
+      "cwe": "CWE-502: Deserialization of Untrusted Data",
+      "vector": 133
+    },
+    "py-urllib-insecure-context": {
+      "cwe": "CWE-295: Improper Certificate Validation",
+      "vector": 142
+    },
+    "py-weak-hash": {
+      "cwe": "CWE-327: Use of a Broken or Risky Cryptographic Algorithm",
+      "vector": 16
+    },
+    "py-weak-password-hash": {
+      "cwe": "CWE-916: Use of Password Hash With Insufficient Computational Effort",
+      "vector": 16
+    }
+  },
+  "schema": 1,
+  "source": "ComplianceKi opengrep-packs"
+}

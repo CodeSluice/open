@@ -1,0 +1,92 @@
+# Transport security — Art. 32 DSGVO (state of the art).
+#
+# OUR OWN work; see cookies.yaml for why this pack exists.
+rules:
+  - id: py-requests-verify-disabled
+    languages: [python]
+    severity: ERROR
+    message: >
+      TLS certificate verification is switched off (verify=False) — the
+      connection can be intercepted or impersonated (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $SESSION.$METHOD($...ARGS, verify=False, $...REST)
+          - pattern: $SESSION.$METHOD($...ARGS, verify=False)
+
+  - id: py-urllib-insecure-context
+    languages: [python]
+    severity: ERROR
+    message: >
+      An unverified SSL context disables certificate checks for every request
+      made with it (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: ssl._create_unverified_context(...)
+          - pattern: ssl.create_default_context(); ...; $CTX.check_hostname = False
+          - pattern: $CTX.verify_mode = ssl.CERT_NONE
+
+  - id: js-tls-reject-unauthorized-false
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      rejectUnauthorized: false disables TLS certificate validation — the
+      connection can be intercepted (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: $OPTS.rejectUnauthorized = false
+      - pattern: "{..., rejectUnauthorized: false, ...}"
+
+  - id: js-node-tls-env-bypass
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      NODE_TLS_REJECT_UNAUTHORIZED=0 disables certificate validation for the
+      whole process (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: $ENV.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+
+  - id: go-tls-insecure-skip-verify
+    languages: [go]
+    severity: ERROR
+    message: >
+      InsecureSkipVerify: true disables certificate validation (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: "tls.Config{..., InsecureSkipVerify: true, ...}"
+
+  - id: java-trust-all-certificates
+    languages: [java]
+    severity: ERROR
+    message: >
+      A TrustManager that accepts every certificate (or a hostname verifier
+      that always returns true) disables TLS validation (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-295: Improper Certificate Validation"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: |
+              new X509TrustManager() {
+                ...
+                public void checkServerTrusted(...) { }
+                ...
+              }
+          - pattern: |
+              new HostnameVerifier() {
+                ...
+                public boolean verify(...) { return true; }
+                ...
+              }

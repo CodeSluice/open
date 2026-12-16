@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  vibeguardgate:
+  codesluice:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -18,14 +18,14 @@ jobs:
           node-version: "20"
 
       # Free tier: local quick scan (13 vectors, zero cost).
-      # Pro tier: uncomment the gateway line and set VGG_API_KEY/VGG_SERVER
+      # Pro tier: uncomment the gateway line and set CODESLUICE_API_KEY/CODESLUICE_SERVER
       # as repository secrets for the full 140-vector 3-phase scan.
-      - name: Run VibeGuardGate gate
-        run: npx --yes vibeguardgate scan . --json
-        # run: npx --yes vibeguardgate scan . --key "${{ secrets.VGG_API_KEY }}" --server "${{ secrets.VGG_SERVER }}"
+      - name: Run CodeSluice gate
+        run: npx --yes codesluice scan . --json
+        # run: npx --yes codesluice scan . --key "${{ secrets.CODESLUICE_API_KEY }}" --server "${{ secrets.CODESLUICE_SERVER }}"
 
       - name: Block on findings
         if: failure()
         run: |
-          echo "🚨 VibeGuardGate BLOCKED this change. Fix the findings and push again."
+          echo "🚨 CodeSluice BLOCKED this change. Fix the findings and push again."
           exit 1

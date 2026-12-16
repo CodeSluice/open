@@ -8,7 +8,7 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { test } = require("node:test");
 
-const BIN = path.join(__dirname, "..", "bin", "vibeguardgate.js");
+const BIN = path.join(__dirname, "..", "bin", "codesluice.js");
 // Scan fixtures live in `cli/tests/fixtures` — outside `test/`, so `node --test` does not collect them.
 const CLEAN = path.join(__dirname, "..", "tests", "fixtures", "clean");
 
@@ -65,7 +65,7 @@ test("gateway mode writes the SBOM the response carries", async () => {
     },
   });
 
-  const target = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "vgg-sbom-")), "nested", "sbom.cdx.json");
+  const target = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "codesluice-sbom-")), "nested", "sbom.cdx.json");
   try {
     const result = await run([
       BIN,
@@ -89,7 +89,7 @@ test("gateway mode writes the SBOM the response carries", async () => {
 });
 
 test("local mode refuses instead of writing an empty inventory", async () => {
-  const target = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "vgg-sbom-")), "sbom.cdx.json");
+  const target = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "codesluice-sbom-")), "sbom.cdx.json");
   const result = await run([BIN, "scan", CLEAN, "--sbom", target]);
   assert.strictEqual(result.status, 2, "a usage error, not a gate verdict");
   assert.match(result.stderr, /no lockfile parsers/i);

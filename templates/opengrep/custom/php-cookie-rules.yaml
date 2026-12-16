@@ -1,0 +1,44 @@
+rules:
+  - id: php-cookie-setcookie-missing-httponly
+    languages: [php]
+    severity: WARNING
+    message: >
+      Found setcookie() without the httponly flag. Session/cookie tokens readable
+      by client-side scripts enable session hijacking (OWASP). Set the 7th
+      argument to true: setcookie($NAME, $VALUE, ..., true). This is a
+      TDDDG-relevant tracking/cookie finding (Art. 32 DSGVO + §25 TDDDG).
+    metadata:
+      cwe:
+        - "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: setcookie($N, $V);
+          - pattern: setcookie($N, $V, $E);
+          - pattern: setcookie($N, $V, $E, $P);
+          - pattern: setcookie($N, $V, $E, $P, $D);
+          - pattern: setcookie($N, $V, $E, $P, $D, $S);
+          - pattern: setcookie($N, $V, $E, $P, $D, $S, $H);
+      - pattern-not: setcookie($N, $V, $E, $P, $D, $S, true);
+
+  - id: php-cookie-setcookie-missing-secure-flag
+    languages: [php]
+    severity: WARNING
+    message: >
+      Found setcookie() without the secure flag. The cookie may be transmitted
+      over plain HTTP. Set the 6th argument to true:
+      setcookie($NAME, $VALUE, $EXPIRES, $PATH, $DOMAIN, true). Tracking/cookie
+      finding (Art. 32 DSGVO + §25 TDDDG).
+    metadata:
+      cwe:
+        - "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: setcookie($N, $V);
+          - pattern: setcookie($N, $V, $E);
+          - pattern: setcookie($N, $V, $E, $P);
+          - pattern: setcookie($N, $V, $E, $P, $D);
+          - pattern: setcookie($N, $V, $E, $P, $D, $S);
+          - pattern: setcookie($N, $V, $E, $P, $D, $S, $H);
+      - pattern-not: setcookie($N, $V, $E, $P, $D, true, $H);

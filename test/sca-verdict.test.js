@@ -6,7 +6,7 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { test } = require("node:test");
 
-const BIN = path.join(__dirname, "..", "bin", "vibeguardgate.js");
+const BIN = path.join(__dirname, "..", "bin", "codesluice.js");
 const CLEAN = path.join(__dirname, "..", "tests", "fixtures", "clean");
 
 function run(args) {

@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run VibeGuard Gate Engine",
+      "label": "Run CodeSluice Engine",
       "type": "shell",
       "command": "bash ${workspaceFolder}/.guardrails/engine.sh ${workspaceFolder}",
       "group": {

@@ -57,7 +57,13 @@ function scanContent(rel, content, language, { limitVectors } = {}) {
       } catch {
         continue; // a rule must never crash the scan
       }
+      const seen = new Set();
       for (const hit of hits) {
+        // One finding per rule/location; two regex branches can describe the same defect
+        // (for example httpOnly and secure both missing on the same cookie line).
+        const key = `${rule.vector}|${rel}|${hit.line}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
         findings.push({ vector: rule.vector, name: rule.name, file: rel, line: hit.line, severity: hit.severity, flaw: hit.flaw, fix: hit.fix });
       }
     }
@@ -86,7 +92,14 @@ function quickScan(root, { limitVectors } = {}) {
   return { findings, byFile };
 }
 
-// R5 — agent-loop guard: scan a single file the agent just wrote (no dir walk).
+// R5 — agent-loop guard: scan one file/content without walking the repository.
+function quickScanContent(rel, content, { limitVectors } = {}) {
+  const language = languageOf(rel);
+  if (!language || isGeneratedContent(content)) return { findings: [], byFile: {} };
+  const findings = scanContent(rel, content, language, { limitVectors });
+  return { findings, byFile: { [rel]: findings } };
+}
+
 function quickScanFile(filePath, { limitVectors } = {}) {
   let content;
   try {
@@ -94,11 +107,7 @@ function quickScanFile(filePath, { limitVectors } = {}) {
   } catch {
     return { findings: [], byFile: {} };
   }
-  const rel = path.basename(filePath);
-  const language = languageOf(rel);
-  const skipGenerated = isGeneratedContent(content);
-  const findings = language && !skipGenerated ? scanContent(rel, content, language, { limitVectors }) : [];
-  return { findings, byFile: { [rel]: findings } };
+  return quickScanContent(path.basename(filePath), content, { limitVectors });
 }
 
 function score(findings) {
@@ -127,4 +136,4 @@ function buildReport(findings, minScore) {
   };
 }
 
-module.exports = { walk, readFile, quickScan, quickScanFile, score, decide, buildReport, languageOf, lineOf };
+module.exports = { walk, readFile, quickScan, quickScanFile, quickScanContent, score, decide, buildReport, languageOf, lineOf };

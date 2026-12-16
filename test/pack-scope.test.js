@@ -30,7 +30,7 @@ function readPack() {
 }
 
 test("guardrails pack holds every vector in the catalog", () => {
-  assert.equal(readPack().length, 140);
+  assert.equal(readPack().length, 144);
 });
 
 test("guardrails pack exposes only the six allowed fields", () => {

@@ -1,4 +1,4 @@
-# DELIBERATELY BAD — dirty fixture for the VibeGuardGate test suite.
+# DELIBERATELY BAD — dirty fixture for the CodeSluice test suite.
 # Every line here exists to trigger a detector. Do not learn from this file.
 import os
 import time

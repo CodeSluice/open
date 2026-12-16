@@ -1,0 +1,61 @@
+# Token handling — Art. 32 DSGVO.
+#
+# OUR OWN work; see cookies.yaml for why this pack exists.
+rules:
+  - id: py-jwt-none-algorithm
+    languages: [python]
+    severity: ERROR
+    message: >
+      JWT is decoded/encoded with the "none" algorithm or with signature
+      verification disabled — anyone can forge a token and impersonate a user
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-347: Improper Verification of Cryptographic Signature"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: jwt.decode($TOKEN, ..., algorithms=["none"], ...)
+          - pattern: jwt.decode($TOKEN, $KEY, verify=False, ...)
+          # Do NOT flag options={"verify_signature": False} alone: reading kid/issuer before
+          # a later RS256-verified jwt.decode() is the standard SSO flow, not a forgery path.
+          - pattern: jwt.encode($PAYLOAD, $KEY, algorithm="none", ...)
+
+  - id: js-jwt-decode-without-verify
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      jwt.decode() only parses the token — it does not verify the signature, so
+      the payload can be forged. Use jwt.verify() with an expected algorithm
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-347: Improper Verification of Cryptographic Signature"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: $JWT.decode($TOKEN, ...)
+      - pattern-not-inside: $JWT.verify($TOKEN, ...)
+
+  - id: js-jwt-verify-ignores-expiry
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      jwt.verify() with ignoreExpiration: true accepts expired tokens, so a
+      leaked token never stops working (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-613: Insufficient Session Expiration"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: '$JWT.verify($TOKEN, $SECRET, {..., ignoreExpiration: true, ...})'
+
+  - id: py-jwt-hardcoded-secret
+    languages: [python]
+    severity: ERROR
+    message: >
+      JWT signing key is a literal in the source — anyone with the repository
+      can mint valid tokens (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-798: Use of Hard-coded Credentials"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: jwt.encode($PAYLOAD, "...", ...)
+          - pattern: jwt.decode($TOKEN, "...", ...)

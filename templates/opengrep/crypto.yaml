@@ -1,0 +1,100 @@
+# Cryptography — Art. 32 DSGVO ("state of the art" encryption).
+#
+# OUR OWN work; see cookies.yaml for why this pack exists.
+rules:
+  - id: py-weak-hash
+    languages: [python]
+    severity: WARNING
+    message: >
+      MD5/SHA-1 are broken for security purposes — passwords and personal data
+      must not be hashed with them (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-327: Use of a Broken or Risky Cryptographic Algorithm"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+          - pattern: hashfunc=hashlib.md5
+          - pattern: hashfunc=hashlib.sha1
+
+  - id: py-weak-password-hash
+    languages: [python]
+    severity: ERROR
+    message: >
+      Passwords hashed with a fast general-purpose digest or without a salt —
+      use argon2/bcrypt/scrypt/PBKDF2 instead (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-916: Use of Password Hash With Insufficient Computational Effort"]
+      license: LicenseRef-Proprietary
+    # Gate on the argument, not just the function: hashlib.sha256(content) and
+    # hashlib.sha256(api_key) are hashes, not password storage. The old rule flagged
+    # both (the AIActContentSigner content/API-key hashes were 17/17 false positives).
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5($PW, ...)
+          - pattern: hashlib.sha1($PW, ...)
+          - pattern: hashlib.sha256($PW, ...)
+      - metavariable-regex:
+          metavariable: $PW
+          regex: (?i).*(password|passwd|pwd|passwort|passphrase).*
+
+  - id: py-insecure-random-for-secret
+    languages: [python]
+    severity: WARNING
+    message: >
+      random.random()/random.randint() is a predictable PRNG — tokens, keys and
+      password resets must use the secrets module (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          # `random.random()` is widely used for retry jitter (the AIActContentSigner webhook
+          # backoff is the concrete case); randint/choice remain the token/key patterns this rule
+          # can distinguish from arithmetic noise.
+          - pattern: random.randint($A, $B)
+          - pattern: random.choice($SEQ)
+
+  - id: js-weak-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      createHash("md5"/"sha1") is broken for security purposes (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-327: Use of a Broken or Risky Cryptographic Algorithm"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $CRYPTO.createHash("md5")
+          - pattern: $CRYPTO.createHash("sha1")
+
+  - id: js-crypto-createcipher-ecb
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      ECB mode encrypts identical plaintext blocks identically, leaking
+      structure in personal data — use an authenticated mode such as GCM
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-327: Use of a Broken or Risky Cryptographic Algorithm"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $CRYPTO.createCipheriv("aes-...-ecb", ...)
+          - pattern: $CRYPTO.createCipher("des-...", ...)
+
+  - id: java-weak-hash
+    languages: [java]
+    severity: WARNING
+    message: >
+      MessageDigest.getInstance("MD5"/"SHA-1") is broken for security purposes
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-327: Use of a Broken or Risky Cryptographic Algorithm"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: MessageDigest.getInstance("MD5")
+          - pattern: MessageDigest.getInstance("SHA-1")
+          - pattern: Cipher.getInstance("AES/ECB/PKCS5Padding")

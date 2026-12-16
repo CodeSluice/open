@@ -1,0 +1,149 @@
+# Injection and unsafe deserialisation — Art. 32 DSGVO (integrity/availability
+# of personal data) and the classic OWASP surface a compliance report must cover.
+#
+# OUR OWN work; see cookies.yaml for why this pack exists.
+rules:
+  - id: py-sql-string-built-from-input
+    languages: [python]
+    severity: ERROR
+    message: >
+      SQL statement is assembled from an f-string/format/concat, so user input
+      reaches the database unescaped — personal data can be read or altered
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-89: SQL Injection"]
+      license: LicenseRef-Proprietary
+    # Alembic migrations interpolate module constants and pg_catalog identifiers; SQL
+    # identifiers cannot be bind parameters. They are not request-controlled input.
+    paths:
+      exclude:
+        - "**/migrations/**"
+        - "**/alembic/**"
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute(f"...", ...)
+          - pattern: $CUR.execute("..." + $X, ...)
+          - pattern: $CUR.execute("...".format(...), ...)
+          - pattern: $CUR.execute("..." % $X, ...)
+          - pattern: $CUR.executemany(f"...", ...)
+
+  - id: py-eval-or-exec
+    languages: [python]
+    severity: ERROR
+    message: >
+      eval()/exec() executes arbitrary code and is almost never needed in a
+      data-processing service (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: exec($X)
+          - pattern: compile($X, ..., "exec")
+
+  - id: py-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >
+      Subprocess runs through a shell (shell=True), so any interpolated value
+      becomes a command — remote code execution (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-78: OS Command Injection"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$FN(..., shell=True, ...)
+          - pattern: os.system(...)
+          - pattern: os.popen(...)
+
+  - id: py-unsafe-deserialisation
+    languages: [python]
+    severity: ERROR
+    message: >
+      Deserialising untrusted data with pickle/yaml.load (without SafeLoader)
+      allows arbitrary code execution (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-502: Deserialization of Untrusted Data"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+          - pattern: yaml.load($DATA)
+          - pattern: yaml.load($DATA, Loader=yaml.Loader)
+          - pattern: yaml.load($DATA, Loader=yaml.FullLoader)
+          - pattern: yaml.load($DATA, Loader=yaml.UnsafeLoader)
+
+  - id: js-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      child_process.exec/spawn with a shell interprets the string as a command
+      line; interpolated values become code (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-78: OS Command Injection"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $CP.exec($CMD, ...)
+          - pattern: $CP.execSync($CMD, ...)
+          - pattern: '$CP.spawn($CMD, $ARGS, {..., shell: true, ...})'
+
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      eval()/new Function() executes arbitrary code (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: new Function(...)
+
+  - id: js-sql-string-built-from-input
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      SQL query is built by template literal or concatenation, so request data
+      reaches the database unescaped (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-89: SQL Injection"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $DB.query(`...${$X}...`, ...)
+          - pattern: $DB.query("..." + $X, ...)
+          - pattern: $DB.execute(`...${$X}...`, ...)
+
+  - id: java-statement-execute-concat
+    languages: [java]
+    severity: ERROR
+    message: >
+      JDBC statement is executed from a concatenated string — SQL injection
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-89: SQL Injection"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $STMT.executeQuery("..." + $X)
+          - pattern: $STMT.execute("..." + $X)
+          - pattern: $STMT.executeUpdate("..." + $X)
+
+  - id: go-sql-string-built-from-input
+    languages: [go]
+    severity: ERROR
+    message: >
+      SQL query is assembled with fmt.Sprintf/concatenation instead of
+      placeholders — SQL injection (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-89: SQL Injection"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $DB.Query(fmt.Sprintf($Q, ...), ...)
+          - pattern: $DB.Query("..." + $X, ...)
+          - pattern: $DB.Exec(fmt.Sprintf($Q, ...), ...)

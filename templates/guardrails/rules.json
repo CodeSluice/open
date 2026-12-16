@@ -1457,5 +1457,46 @@
     "domains": [
       "backend"
     ]
+  },
+  {
+    "id": 141,
+    "name": "Sensitive Cookie Security Flags",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "frontend",
+      "backend"
+    ]
+  },
+  {
+    "id": 142,
+    "name": "TLS Certificate Verification Disabled",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 143,
+    "name": "Insecure Framework Defaults",
+    "category": 2,
+    "category_name": "Security, Vulnerability & Compliance Risks",
+    "severity": "MEDIUM",
+    "domains": [
+      "backend"
+    ]
+  },
+  {
+    "id": 144,
+    "name": "JWT Signature Verification Bypassed",
+    "category": 9,
+    "category_name": "Auth, Session & Identity Vulnerabilities",
+    "severity": "HIGH",
+    "domains": [
+      "backend"
+    ]
   }
 ]

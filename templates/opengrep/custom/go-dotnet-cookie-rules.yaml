@@ -1,0 +1,44 @@
+rules:
+  - id: go-cookie-missing-httponly
+    languages: [go]
+    severity: WARNING
+    message: >
+      http.SetCookie with a http.Cookie that does not set HttpOnly. Cookies
+      readable by client-side scripts enable session hijacking. Set
+      HttpOnly: true. Tracking/cookie finding (Art. 32 DSGVO + §25 TDDDG).
+    metadata:
+      cwe:
+        - "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: "http.SetCookie($W, &http.Cookie{...})"
+      - pattern-not: "http.SetCookie($W, &http.Cookie{..., HttpOnly: true, ...})"
+
+  - id: go-cookie-missing-secure-flag
+    languages: [go]
+    severity: WARNING
+    message: >
+      http.SetCookie with a http.Cookie that does not set Secure. The cookie
+      may be sent over plain HTTP. Set Secure: true. Tracking/cookie finding
+      (Art. 32 DSGVO + §25 TDDDG).
+    metadata:
+      cwe:
+        - "CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: "http.SetCookie($W, &http.Cookie{...})"
+      - pattern-not: "http.SetCookie($W, &http.Cookie{..., Secure: true, ...})"
+
+  - id: dotnet-cookie-append-without-options
+    languages: [csharp]
+    severity: WARNING
+    message: >
+      Response.Cookies.Append without CookieOptions — HttpOnly/Secure not set.
+      Use Append(name, value, new CookieOptions { HttpOnly = true, Secure = true }).
+      Tracking/cookie finding (Art. 32 DSGVO + §25 TDDDG).
+    metadata:
+      cwe:
+        - "CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: "$RESPONSE.Cookies.Append($NAME, $VALUE);"

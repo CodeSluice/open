@@ -1,20 +1,20 @@
 {
-  "name": "vibeguardgate",
+  "name": "codesluice",
   "version": "0.1.0",
-  "description": "VibeGuardGate CLI — scan AI-generated ('vibe-coded') code against 140 failure vectors. Zero dependencies.",
+  "description": "CodeSluice CLI — scan AI-generated ('vibe-coded') code against 144 failure vectors. Zero dependencies.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/VibeGuardGate/open.git",
+    "url": "https://github.com/CodeSluice/open.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://vibeguardgate.github.io/open/",
+  "homepage": "https://codesluice.com",
   "bugs": {
-    "url": "https://github.com/VibeGuardGate/open/issues"
+    "url": "https://github.com/CodeSluice/open/issues"
   },
   "type": "commonjs",
   "bin": {
-    "vibeguardgate": "bin/vibeguardgate.js"
+    "codesluice": "bin/codesluice.js"
   },
   "files": [
     "bin/",
