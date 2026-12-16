@@ -2,12 +2,12 @@
 # Publish the extension to the VS Code Marketplace + Open VSX (from launch.md).
 set -euo pipefail
 
-# The scanner imports the CLI engine at runtime (out/scan.js -> vibeguardgate/src/*.js).
+# The scanner imports the CLI engine at runtime (out/scan.js -> codesluice/src/*.js).
 # Without that package in node_modules the vsix packages fine but throws MODULE_NOT_FOUND
 # on activation, so refuse to build a broken artefact.
-if [ ! -f node_modules/vibeguardgate/src/scan.js ]; then
-  echo "ERROR: node_modules/vibeguardgate is missing — the packaged extension cannot scan." >&2
-  echo "       Install it first: npm install --package-lock=false ../cli/vibeguardgate-0.1.0.tgz" >&2
+if [ ! -f node_modules/codesluice/src/scan.js ]; then
+  echo "ERROR: node_modules/codesluice is missing — the packaged extension cannot scan." >&2
+  echo "       Install it first: npm install --package-lock=false ../cli/codesluice-0.1.0.tgz" >&2
   echo "       (see README 'Development': pack the CLI, install the tgz, then npm install)" >&2
   exit 1
 fi
@@ -22,7 +22,7 @@ npx vsce package
 # NB: `unzip -p <missing path>` exits 0 on some builds, so test the listing with grep,
 # which does discriminate (verified against a deps-less build that must fail this check).
 echo "==> Verifying the vsix ships the engine..."
-if ! unzip -l vibeguardgate-vscode-*.vsix | grep -q "extension/node_modules/vibeguardgate/src/scan.js"; then
+if ! unzip -l codesluice-vscode-*.vsix | grep -q "extension/node_modules/codesluice/src/scan.js"; then
   echo "ERROR: the vsix does not contain the CLI engine — aborting." >&2
   exit 1
 fi
@@ -41,4 +41,4 @@ else
   echo "⚠️  OVSX_TOKEN not set — Open VSX upload skipped."
 fi
 
-echo "✅ Done. Install the .vsix manually with: code --install-extension vibeguardgate-vscode-*.vsix"
+echo "✅ Done. Install the .vsix manually with: code --install-extension codesluice-vscode-*.vsix"

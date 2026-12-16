@@ -1,9 +1,9 @@
 .vscode/**
 node_modules/**
-# The scanner imports the CLI engine at runtime (out/scan.js -> vibeguardgate/src/*.js),
+# The scanner imports the CLI engine at runtime (out/scan.js -> codesluice/src/*.js),
 # so that one package must ship inside the vsix. Without it the extension throws
 # MODULE_NOT_FOUND on activation (verified 2026-10-11 on a packaged artefact).
-!node_modules/vibeguardgate/**
+!node_modules/codesluice/**
 src/**
 test/**
 scripts/**

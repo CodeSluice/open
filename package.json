@@ -1,18 +1,18 @@
 {
-  "name": "vibeguardgate-vscode",
-  "displayName": "VibeGuardGate \u2014 AI Architecture Shield",
-  "description": "Scans your vibe-coded workspace against 140 failure vectors (security, architecture, FinOps) with deterministic rules and monthly definition updates.",
+  "name": "codesluice-vscode",
+  "displayName": "CodeSluice \u2014 AI Architecture Shield",
+  "description": "Scans your vibe-coded workspace against 144 failure vectors (security, architecture, FinOps) with deterministic rules and monthly definition updates.",
   "version": "0.1.0",
-  "publisher": "vibeguardgate",
+  "publisher": "codesluice",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/VibeGuardGate/open.git",
+    "url": "https://github.com/CodeSluice/open.git",
     "directory": "vscode"
   },
-  "homepage": "https://vibeguardgate.com",
+  "homepage": "https://codesluice.com",
   "bugs": {
-    "url": "https://github.com/VibeGuardGate/open/issues"
+    "url": "https://github.com/CodeSluice/open/issues"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -28,41 +28,46 @@
   "contributes": {
     "commands": [
       {
-        "command": "vibeguardgate.scanWorkspace",
-        "title": "VibeGuardGate: Scan workspace for AI flaws",
+        "command": "codesluice.scanWorkspace",
+        "title": "CodeSluice: Scan workspace for AI flaws",
         "category": "Security"
       },
       {
-        "command": "vibeguardgate.showFixes",
-        "title": "VibeGuardGate: Show prompt-ready fixes",
+        "command": "codesluice.showFixes",
+        "title": "CodeSluice: Show prompt-ready fixes",
         "category": "Security"
       }
     ],
     "keybindings": [
       {
-        "command": "vibeguardgate.scanWorkspace",
+        "command": "codesluice.scanWorkspace",
         "key": "ctrl+shift+v",
         "mac": "cmd+shift+v",
         "when": "editorTextFocus && editorLangId != 'markdown'"
       }
     ],
     "configuration": {
-      "title": "VibeGuardGate",
+      "title": "CodeSluice",
       "properties": {
-        "vibeguardgate.apiKey": {
+        "codesluice.apiKey": {
           "type": "string",
           "default": "",
-          "description": "Your X-VibeGuard-Key from the dashboard. Empty = free local quick scan."
+          "description": "Your X-CodeSluice-Key from the dashboard. Empty = free local quick scan."
         },
-        "vibeguardgate.apiUrl": {
+        "codesluice.apiUrl": {
           "type": "string",
           "default": "",
-          "description": "Your self-hosted gateway URL (e.g. https://your-caprover-domain.com). Defaults to http://localhost:8000."
+          "description": "Your private gateway URL (e.g. https://your-caprover-domain.com). Defaults to http://localhost:8000."
         },
-        "vibeguardgate.minScore": {
+        "codesluice.minScore": {
           "type": "number",
           "default": 60,
           "description": "BLOCK threshold (0-100)."
+        },
+        "codesluice.scanners": {
+          "type": "string",
+          "default": "none",
+          "description": "Local-mode optional external scanners: none, auto, or a comma list of opengrep, gitleaks and osv-scanner. Results are scope=workspace, complete_repo=false."
         }
       }
     }
@@ -74,7 +79,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "vibeguardgate": "^0.1.0"
+    "codesluice": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
