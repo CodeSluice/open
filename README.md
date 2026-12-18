@@ -2,7 +2,7 @@
 
 A Model Context Protocol server that lets **Claude Desktop, Cursor and Windsurf** call the vibe-coding gate
 *before* they write code — so the model asks for a check instead of shipping a `eval()` in an Express
-handler. Part of [CodeSluice](https://codesluice.com).
+handler. Part of [CodeSluice](https://codesluice.de).
 
 ```bash
 npx codesluice-mcp

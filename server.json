@@ -26,7 +26,7 @@
         },
         {
           "name": "CODESLUICE_SERVER",
-          "description": "Gateway base URL, e.g. https://api.codesluice.com. Defaults to localhost:8000.",
+          "description": "Gateway base URL, e.g. https://api.codesluice.de. Defaults to localhost:8000.",
           "isRequired": false,
           "isSecret": false
         },
