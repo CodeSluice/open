@@ -60,7 +60,7 @@ function printVectors() {
   const ids = [10, 11, 13, 14, 21, 25, 38, 61, 67, 69, 71, 75, 82, 141, 142, 143, 144];
   console.log("Local quick-scan vectors (free tier):");
   for (const id of ids) console.log(`  V${String(id).padStart(3)}`);
-  console.log("\nFull 144-vector catalog: codesluice.com (or your private gateway).");
+  console.log("\nFull 144-vector catalog: codesluice.de (or your private gateway).");
 }
 
 module.exports = { printReport, printVectors, color };

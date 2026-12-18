@@ -1,7 +1,7 @@
 # codesluice
 
 Scan AI-generated ("vibe-coded") code against **144 failure vectors** — from your terminal, with **zero
-dependencies**. Part of [CodeSluice](https://codesluice.com).
+dependencies**. Part of [CodeSluice](https://codesluice.de).
 
 ```bash
 npx codesluice scan .
