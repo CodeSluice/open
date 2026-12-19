@@ -1,7 +1,7 @@
 # CodeSluice — VS Code / Cursor Extension
 
 Scan your vibe-coded workspace against the **144 Vibe-Coding Failure Vectors** — 117 classic
-(categories 1–10) plus 27 LLM/agentic & AI-code-smell vectors (11–12), 91 of them with a deterministic
+(categories 1–10) plus 27 LLM/agentic & AI-code-smell vectors (11–12), 93 of them with a deterministic
 detector — for security holes, N+1 loops, hardcoded secrets, missing auth and serverless
 bill-shocks, directly in the editor.
 
