@@ -4,7 +4,7 @@
  * CodeSluice MCP server (W5.1/W5.2) — stdio, JSON-RPC 2.0, zero extra deps.
  *
  * Exposes one tool: codesluice_scan
- *   - With CODESLUICE_API_KEY + CODESLUICE_SERVER set -> full 3-phase gateway scan (Pro/BYOK)
+ *   - With CODESLUICE_API_KEY + CODESLUICE_SERVER set -> full deterministic 3-phase gateway scan (Pro)
  *   - Otherwise -> free local quick scan (same rule set as the CLI)
  *
  * Protocol: initialize -> notifications/initialized -> tools/list -> tools/call.
@@ -60,7 +60,7 @@ function scanFiles(files, minScore, scanners) {
     if (configured && configured.toLowerCase() !== "none") {
       throw new Error("scanners is local-mode only; gateway scans use the server's CODESLUICE_EXTERNAL_SCANNERS setting");
     }
-    // Pro/BYOK: full 3-phase scan through the user's gateway.
+    // Pro: full deterministic 3-phase scan through the user's gateway.
     return gatewayScanFiles({
       files,
       apiKey,
