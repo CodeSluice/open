@@ -1,6 +1,6 @@
 /**
  * Scan adapter (W6.2) — same engine as the CLI/MCP:
- *   - apiKey set  -> full 3-phase gateway scan (Pro/BYOK)
+ *   - apiKey set  -> full deterministic 3-phase gateway scan (Pro)
  *   - apiKey empty -> free local quick scan (13 vectors)
  */
 

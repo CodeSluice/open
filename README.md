@@ -22,9 +22,10 @@ collide with paste-with-history in prose files.
   one click to copy and paste into Cursor/Claude.
 - **Two modes:**
   - *Free*: local quick scan (24 rules, zero cost, no key, no network by default).
-  - *Pro (BYOK)*: set `codesluice.apiKey` (+ `apiUrl`) for the full 144-vector
-    3-phase scan through your private gateway, plus the LLM deep audit on your own
-    provider key — what that sends is documented in
+  - *Pro*: set `codesluice.apiKey` (+ `apiUrl`) for the full 144-vector deterministic
+    3-phase scan through your gateway. A partner/Enterprise deployment with BYOK enabled
+    can add the LLM deep audit; it is not part of the public Pro or Team tiers. What it
+    sends is documented in
     [`docs/deep-audit.md`](https://github.com/CodeSluice/open/blob/main/docs/deep-audit.md).
 
 ## Settings
