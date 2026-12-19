@@ -4,8 +4,8 @@ description: How keys, sessions and webhooks are protected.
 order: 9
 ---
 - Passwords: Argon2id. API keys are stored hashed and shown once at registration.
-- BYOK keys: Fernet (AES-256) at rest, decrypted only in-memory.
+- BYOK keys (partner/Enterprise only): Fernet (AES-256) at rest, decrypted only in-memory.
 - Sessions: HttpOnly + SameSite=Lax cookies; OIDC with state + nonce (replay-protected).
-- Gate: deterministic detectors first (no LLM in the hot path); the LLM audit fails closed.
+- Gate: deterministic detectors first (no LLM in the hot path); an enabled partner/Enterprise LLM audit fails closed.
 - Webhooks: Paddle HMAC (and GitHub `X-Hub-Signature-256`) verified with constant-time compare, fail-closed on empty secrets.
 - Dogfood: our own code passes our own audit (100/ALLOW, 0 findings).

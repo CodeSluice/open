@@ -3,18 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vibeguardgate"
+name = "codesluice"
 version = "0.1.0"
-description = "Python client for the VibeGuardGate gateway (BYOK audit gateway for AI-generated code)."
+description = "Python client for the CodeSluice gateway (deterministic AI-generated code audit)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 dependencies = []
 
 [project.urls]
-Homepage = "https://vibeguardgate.github.io/open/"
-Repository = "https://github.com/VibeGuardGate/open"
-Issues = "https://github.com/VibeGuardGate/open/issues"
+Homepage = "https://codesluice.github.io/open/"
+Repository = "https://github.com/CodeSluice/open"
+Issues = "https://github.com/CodeSluice/open/issues"
 
 [tool.setuptools]
-py-modules = ["vibeguardgate_sdk"]
+py-modules = ["codesluice_sdk"]

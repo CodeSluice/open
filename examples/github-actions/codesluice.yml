@@ -1,5 +1,5 @@
-# .github/workflows/vibeguardgate.yml — block PRs with critical findings.
-name: VibeGuardGate gate
+# .github/workflows/codesluice.yml — block PRs with critical findings.
+name: CodeSluice gate
 on:
   pull_request:
 jobs:
@@ -11,4 +11,4 @@ jobs:
         with:
           node-version: "20"
       - name: Run the gate
-        run: npx --yes vibeguardgate gate .
+        run: npx --yes codesluice gate .

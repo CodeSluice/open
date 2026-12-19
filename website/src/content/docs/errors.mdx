@@ -3,10 +3,10 @@ title: Common errors
 description: Status codes and the fail-closed gate.
 order: 8
 ---
-- **401** — bad/missing `X-VibeGuard-Key` (or JWT), or a forged webhook signature.
+- **401** — bad/missing `X-CodeSluice-Key` (or JWT), or a forged webhook signature.
 - **402** — free daily scan quota used up; the response includes the upgrade `checkout_url`.
 - **422** — invalid payload (missing code-like strings, over caps).
 - **429** — rate limit hit (register/login/scan); retry after the window.
 - **BLOCK** (exit 1) — score below `min_score`; CI treats it as a failed check.
 
-The gate is **fail-closed**: an unreachable gateway or a failed LLM audit results in BLOCK, never a silent pass.
+The gate is **fail-closed**: an unreachable gateway or a failed enabled LLM audit results in BLOCK, never a silent pass.

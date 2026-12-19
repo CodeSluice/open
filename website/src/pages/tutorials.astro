@@ -6,32 +6,32 @@ const guides = [
   {
     title: "Scan any project in 5 minutes",
     steps: [
-      { t: "Run the free local scan", c: "npx vibeguardgate scan ." },
+      { t: "Run the free local scan", c: "npx codesluice scan ." },
       { t: "View the finding", c: "Exit code 1 = BLOCK, 0 = ALLOW. Use --json in CI." },
-      { t: "Go deeper (Pro)", c: "npx vibeguardgate scan . --key <K> --server <url>" },
+      { t: "Go deeper (Pro)", c: "npx codesluice scan . --key <K> --server <url>" },
       { t: "Get a fix", c: "Open the dashboard report and copy the prompt-ready fix for Cursor / Claude." },
     ],
   },
   {
     title: "Add the guardrails pack to a repo (CI + pre-commit)",
     steps: [
-      { t: "Initialize", c: "npx vibeguardgate init   # adds .github/workflows, .guardrails/engine.sh, rules.json" },
-      { t: "Enable the pre-commit hook", c: "npx vibeguardgate gate --install-hook" },
+      { t: "Initialize", c: "npx codesluice init   # adds .github/workflows, .guardrails/engine.sh, rules.json" },
+      { t: "Enable the pre-commit hook", c: "npx codesluice gate --install-hook" },
       { t: "Commit a dirty file", c: "Push the fixture branch — the CI gate fails the check (exit 1)." },
     ],
   },
   {
     title: "Connect Claude / Cursor via MCP",
     steps: [
-      { t: "Run the server", c: "npx vibeguardgate-mcp   # free local mode" },
-      { t: "Gateway mode", c: "VGG_API_KEY=... VGG_SERVER=... npx vibeguardgate-mcp" },
-      { t: "Configure the client", c: 'claude_desktop_config.json -> mcpServers -> vibeguardgate -> command "npx", args ["-y","vibeguardgate-mcp"]' },
-      { t: "Use it", c: "The model calls vibeguard_gate_scan before writing; a BLOCK is returned as an error." },
+      { t: "Run the server", c: "npx codesluice-mcp   # free local mode" },
+      { t: "Gateway mode", c: "CODESLUICE_API_KEY=... CODESLUICE_SERVER=... npx codesluice-mcp" },
+      { t: "Configure the client", c: 'claude_desktop_config.json -> mcpServers -> codesluice -> command "npx", args ["-y","codesluice-mcp"]' },
+      { t: "Use it", c: "The model calls codesluice_scan before writing; a BLOCK is returned as an error." },
     ],
   },
 ];
 ---
-<BaseLayout title="Tutorials — VibeGuardGate docs">
+<BaseLayout title="Tutorials — CodeSluice docs">
   <div class="wrap">
     <h1>Tutorials</h1>
     <p>Step-by-step guides to scan, gate, connect and integrate.</p>

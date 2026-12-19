@@ -6,7 +6,7 @@
 
 - [ ] `npm test` passes in every package I touched (`packages/cli`, `packages/mcp`,
       `packages/vscode`); for the docs site, `cd website && npm run build`
-- [ ] `packages/python-sdk` still mirrors `packages/cli/python/vibeguardgate_sdk.py`
+- [ ] `packages/python-sdk` still mirrors `packages/cli/python/codesluice_sdk.py`
       (the `python-sdk` CI job diffs them)
 - [ ] no secrets, tokens, customer code or private-repo content in the diff
 - [ ] docs updated if behaviour changed (`website/src/content/docs/`)

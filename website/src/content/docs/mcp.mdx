@@ -6,8 +6,8 @@ order: 5
 Use the gate as an MCP tool so agents scan before writing code:
 
 ```bash
-npx vibeguardgate-mcp                                  # local mode (free)
-VGG_API_KEY=... VGG_SERVER=... npx vibeguardgate-mcp   # gateway mode
+npx codesluice-mcp                                  # local mode (free)
+CODESLUICE_API_KEY=... CODESLUICE_SERVER=... npx codesluice-mcp   # gateway mode
 ```
 
-In `claude_desktop_config.json` → `mcpServers` → `vibeguardgate`, set `command` to `"npx"` and `args` to `["-y","vibeguardgate-mcp"]`. The tool `vibeguard_gate_scan` returns a BLOCK as an `isError` — the model is expected to fix the code before proceeding.
+In `claude_desktop_config.json` → `mcpServers` → `codesluice`, set `command` to `"npx"` and `args` to `["-y","codesluice-mcp"]`. The tool `codesluice_scan` returns a BLOCK as an `isError` — the model is expected to fix the code before proceeding. Gateway mode is deterministic; a partner/Enterprise deployment with BYOK can add the deep audit.

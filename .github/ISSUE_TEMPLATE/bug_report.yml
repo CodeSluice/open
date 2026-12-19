@@ -14,8 +14,8 @@ body:
     attributes:
       label: Which package?
       options:
-        - packages/cli (npx vibeguardgate)
-        - packages/mcp (vibeguardgate-mcp)
+        - packages/cli (npx codesluice)
+        - packages/mcp (codesluice-mcp)
         - packages/vscode (extension)
         - packages/python-sdk
         - website (docs)

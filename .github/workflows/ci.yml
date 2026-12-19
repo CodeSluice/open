@@ -63,7 +63,7 @@ jobs:
       - name: Install extension deps + local CLI tgz
         working-directory: packages/vscode
         run: |
-          npm install --no-audit --no-fund --package-lock=false ../cli/vibeguardgate-0.1.0.tgz
+          npm install --no-audit --no-fund --package-lock=false ../cli/codesluice-0.1.0.tgz
           npm install --no-audit --no-fund
       - name: Compile (tsc) + unit tests
         working-directory: packages/vscode
@@ -79,8 +79,8 @@ jobs:
       # this repo's installable package. They are mirrors — fail loudly if they drift.
       - name: Guard — SDK mirrors must stay identical
         run: |
-          diff -u packages/cli/python/vibeguardgate_sdk.py packages/python-sdk/vibeguardgate_sdk.py
+          diff -u packages/cli/python/codesluice_sdk.py packages/python-sdk/codesluice_sdk.py
       - name: Install the package
         run: pip install ./packages/python-sdk
       - name: Import smoke test
-        run: python -c "import vibeguardgate_sdk; print('ok:', vibeguardgate_sdk.__name__)"
+        run: python -c "import codesluice_sdk; print('ok:', codesluice_sdk.__name__)"

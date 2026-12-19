@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://vibeguardgate.github.io/open/
+    url: https://codesluice.github.io/open/
     about: CLI, MCP, VS Code extension and gateway API documentation.
   - name: Security vulnerability
-    url: https://github.com/VibeGuardGate/open/security/advisories/new
+    url: https://github.com/CodeSluice/open/security/advisories/new
     about: Report privately — please do not open a public issue.

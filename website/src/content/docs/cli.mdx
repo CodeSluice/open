@@ -3,12 +3,16 @@ title: CLI
 description: Commands, flags and exit codes.
 order: 2
 ---
-- `scan [path]` — local quick scan (free, no server needed).
-- `scan [path] --key <K> --server <url>` — full gateway scan (Pro): 3 phases over your own BYOK key.
+- `scan [path]` — local quick scan (24 rules; free, no server needed).
+- `scan [path] --full` — full 95-detector local engine. Requires Python 3.11+ and `codesluice-engine`.
+- `scan [path] --key <K> --server <url>` — full 144-vector deterministic 3-phase scan through your gateway.
 - `--min-score <n>` — BLOCK threshold (default `60`).
 - `--json` — machine-readable output for CI.
 - `init` — drop the guardrails pack into a repo (CI gate + pre-commit + IDE task).
 - `gate --install-hook` — fail-closed pre-commit hook.
+- `hooks install claude|cursor|copilot` — automatic agent-loop gate.
 - `vectors --list` / `vectors --implemented` — inspect the catalog.
 
-Exit codes: `0` = ALLOW, `1` = BLOCK, `2` = usage error. The gate is **fail-closed**: if the CLI or the gateway can't be reached, the scan blocks rather than silently passing. CI/CD treats exit 1 as a failed check.
+Exit codes: `0` = ALLOW, `1` = BLOCK, `2` = usage error. The agent-hook runtime uses `2` for a blocked write. The gate is **fail-closed**: if the CLI or the gateway can't be reached, the scan blocks rather than silently passing. CI/CD treats exit 1 as a failed check.
+
+The public product is deterministic. A partner/Enterprise deployment with BYOK enabled can add the optional deep audit; it is not part of the public Pro or Team tiers.

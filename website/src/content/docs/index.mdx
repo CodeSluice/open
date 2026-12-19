@@ -1,15 +1,15 @@
 ---
 title: Getting started
-description: What VibeGuardGate is and how to run your first scan.
+description: What CodeSluice is and how to run your first scan.
 order: 1
 ---
-VibeGuardGate audits AI-generated ("vibe-coded") code against 140 failure vectors — security holes, hardcoded secrets, N+1 loops, missing auth, bill-shock loops and LLM/agentic risks — and **blocks unsafe code before it ships**. It runs as a gateway with thin clients (CLI, MCP, VS Code, GitHub gate, generic webhook) and a web dashboard.
+CodeSluice audits AI-generated ("vibe-coded") code against 144 failure vectors — 95 of them with deterministic detectors — covering security holes, hardcoded secrets, N+1 loops, missing auth, bill-shock loops and LLM/agentic risks. Run it locally, inside Claude/Cursor/Copilot via MCP and automatic agent hooks, or through a gateway.
 
 ## Three steps to your first scan
 
-1. **Install nothing:** `npx vibeguardgate scan .` — free, local, no account.
-2. **Create an account** — the Register page shows your `X-VibeGuard-Key` exactly once. Store it (it's hashed server-side).
-3. **Run the full 3-phase scan through your gateway:** `npx vibeguardgate scan . --key <K> --server <url>`.
+1. **Install nothing:** `npx codesluice scan .` — free, local, 24 rules, no account.
+2. **Run the full local engine (optional):** install `codesluice-engine` and run `npx codesluice scan . --full` for 95 deterministic detectors.
+3. **Go through a gateway:** create an account, then run `npx codesluice scan . --key <K> --server <url>` for the full 144-vector 3-phase scan. The key is shown exactly once at registration and stored hashed server-side.
 
 ## The 3 phases
 

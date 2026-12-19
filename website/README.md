@@ -1,6 +1,6 @@
-# VibeGuardGate — developer docs site
+# CodeSluice — developer docs site
 
-Astro docs site for the VibeGuardGate developer ecosystem (CLI, MCP, VS Code, gateway API).
+Astro docs site for the CodeSluice developer ecosystem (CLI, MCP, VS Code, gateway API).
 
 ```bash
 npm install

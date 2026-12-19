@@ -3,8 +3,8 @@
 repos:
   - repo: local
     hooks:
-      - id: vibeguardgate
-        name: VibeGuardGate gate
-        entry: npx --yes vibeguardgate gate
+      - id: codesluice
+        name: CodeSluice gate
+        entry: npx --yes codesluice gate
         language: system
         pass_filenames: false

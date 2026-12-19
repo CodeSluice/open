@@ -1,11 +1,11 @@
 # Contributing
 
-Thanks for helping improve the VibeGuardGate developer tools.
+Thanks for helping improve the CodeSluice developer tools.
 
 ## Packages
 
-- `packages/cli` — npm `vibeguardgate` (Node).
-- `packages/mcp` — npm `vibeguardgate-mcp` (Node).
+- `packages/cli` — npm `codesluice` (Node).
+- `packages/mcp` — npm `codesluice-mcp` (Node).
 - `packages/vscode` — VS Code extension (TypeScript).
 - `packages/python-sdk` — Python client.
 
