@@ -36,8 +36,9 @@ cross-domain cascades, FinOps estimates). Report detail (file, line, fix) and th
 npx codesluice scan . --key <apiKey> --server https://your-gateway
 ```
 
-The gateway keeps its own record of every scan, and the deep audit runs whenever a provider key is stored
-there — what it sends is documented in
+The gateway keeps its own record of every scan. The LLM deep audit exists only where the deployment
+operator enables partner/Enterprise BYOK (`CODESLUICE_PARTNER_FEATURES=byok`); the public tiers are
+deterministic-only. What it sends is documented in
 [`docs/deep-audit.md`](https://github.com/CodeSluice/open/blob/main/docs/deep-audit.md).
 
 ## Optional external scanners (local mode)
