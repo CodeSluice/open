@@ -1,0 +1,112 @@
+# Web-framework defaults that leak data — Art. 25/32 DSGVO.
+#
+# OUR OWN work; see cookies.yaml for why this pack exists.
+rules:
+  - id: py-django-debug-true
+    languages: [python]
+    severity: ERROR
+    message: >
+      DEBUG = True renders tracebacks with settings, SQL and personal data to
+      any visitor (Art. 32 DSGVO; a personal-data breach under Art. 33).
+    metadata:
+      cwe: ["CWE-489: Active Debug Code"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: DEBUG = True
+      - pattern-not-inside: |
+          if $COND:
+              ...
+              DEBUG = True
+          ...
+          else:
+              ...
+
+  - id: py-django-csrf-exempt
+    languages: [python]
+    severity: WARNING
+    message: >
+      @csrf_exempt removes CSRF protection from a state-changing endpoint, so
+      another site can act as the logged-in user (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-352: Cross-Site Request Forgery"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: "@csrf_exempt"
+
+  - id: py-django-allowed-hosts-wildcard
+    languages: [python]
+    severity: WARNING
+    message: >
+      ALLOWED_HOSTS = ["*"] disables Host-header validation; combined with
+      password-reset mails this leaks tokens to an attacker-controlled host
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-346: Origin Validation Error"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: ALLOWED_HOSTS = ["*"]
+
+  - id: py-hardcoded-secret-key
+    languages: [python]
+    severity: ERROR
+    message: >
+      Application secret key is a literal in the source — sessions, password
+      reset tokens and encrypted fields can be forged by anyone with repository
+      access (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-798: Use of Hard-coded Credentials"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: SECRET_KEY = "..."
+          - pattern: app.secret_key = "..."
+          - pattern: app.config["SECRET_KEY"] = "..."
+
+  - id: js-cors-allow-all-origin
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      CORS is opened to every origin (origin: "*"/true). If credentials are
+      allowed, any site can read authenticated responses containing personal
+      data (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-942: Permissive Cross-domain Policy with Untrusted Domains"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $APP.use(cors())
+          - pattern: '$CORS({..., origin: "*", ...})'
+          - pattern: '$CORS({..., origin: true, ...})'
+          - pattern: '$APP.use(cors({..., origin: true, ...}))'
+
+  - id: js-helmet-disabled
+    languages: [javascript, typescript]
+    severity: INFO
+    message: >
+      Security headers (helmet) are explicitly disabled or not mounted; missing
+      HSTS/X-Content-Type-Options/CSP weakens transport and injection
+      protection (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-693: Protection Mechanism Failure"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: $APP.disable("x-powered-by")
+          - pattern: 'helmet({..., contentSecurityPolicy: false, ...})'
+
+  - id: go-http-server-without-timeouts
+    languages: [go]
+    severity: WARNING
+    message: >
+      http.Server / http.ListenAndServe without Read/Write timeouts allows
+      slowloris exhaustion of the service that stores personal data
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-400: Uncontrolled Resource Consumption"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: "http.Server{..., Handler: $H, ...}"
+          - pattern: http.ListenAndServe($ADDR, $H)
+      - pattern-not-inside: |
+          http.Server{..., ReadHeaderTimeout: $T, ...}

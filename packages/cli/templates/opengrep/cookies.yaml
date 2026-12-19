@@ -1,0 +1,136 @@
+# Cookie flags — § 25 TDDDG (formerly § 15 TMG) + Art. 32 DSGVO.
+#
+# These rules are OUR OWN work. They deliberately replace the third-party rule
+# packs that used to be bundled (semgrep/semgrep-rules — Semgrep Rules License
+# v1.0, which forbids redistribution), so nothing here is copied from a registry.
+rules:
+  - id: py-django-cookie-httponly-disabled
+    languages: [python]
+    severity: WARNING
+    message: >
+      SESSION_COOKIE_HTTPONLY / CSRF_COOKIE_HTTPONLY is disabled, so session
+      tokens are readable by client-side script. Session hijacking risk
+      (Art. 32 DSGVO); the cookie itself needs § 25 TDDDG consent if it is not
+      strictly necessary.
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: SESSION_COOKIE_HTTPONLY = False
+          - pattern: CSRF_COOKIE_HTTPONLY = False
+
+  - id: py-django-cookie-secure-disabled
+    languages: [python]
+    severity: WARNING
+    message: >
+      SESSION_COOKIE_SECURE / CSRF_COOKIE_SECURE is disabled: the session
+      cookie travels over plain HTTP where it can be intercepted (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: SESSION_COOKIE_SECURE = False
+          - pattern: CSRF_COOKIE_SECURE = False
+
+  - id: py-django-cookie-samesite-none
+    languages: [python]
+    severity: WARNING
+    message: >
+      Cookie SameSite is "None", which sends the cookie on cross-site requests
+      and defeats CSRF protection (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-1275: Sensitive Cookie with Improper SameSite Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: SESSION_COOKIE_SAMESITE = "None"
+          - pattern: CSRF_COOKIE_SAMESITE = "None"
+
+  - id: py-flask-cookie-flags-disabled
+    languages: [python]
+    severity: WARNING
+    message: >
+      Flask session cookie configured without HttpOnly/Secure/SameSite —
+      session tokens become readable or interceptable (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $APP.config["SESSION_COOKIE_HTTPONLY"] = False
+          - pattern: |
+              $APP.config["SESSION_COOKIE_SECURE"] = False
+          - pattern: |
+              $APP.config.update(..., SESSION_COOKIE_HTTPONLY=False, ...)
+
+  - id: js-express-cookie-no-flags
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      res.cookie() sets no httpOnly/secure flag — the cookie is script-readable
+      and travels over plain HTTP (Art. 32 DSGVO; § 25 TDDDG if not strictly
+      necessary).
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: $RES.cookie($NAME, $VALUE)
+      - pattern-not: $RES.cookie($NAME, $VALUE, $OPTS)
+      - pattern-not: '$RES.cookie($NAME, $VALUE, {..., httpOnly: true, ...})'
+
+  - id: js-express-cookie-httponly-false
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Cookie set with httpOnly: false — client-side script can read the session
+      token (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: '$RES.cookie($NAME, $VALUE, {..., httpOnly: false, ...})'
+
+  - id: js-cookie-secure-false
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >
+      Cookie set with secure: false — it is sent over plain HTTP
+      (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern-either:
+          - pattern: '$RES.cookie($NAME, $VALUE, {..., secure: false, ...})'
+          - pattern: '$JAR.set($NAME, $VALUE, {..., secure: false, ...})'
+
+  - id: java-spring-cookie-missing-httponly
+    languages: [java]
+    severity: WARNING
+    message: >
+      Spring Cookie is built without setHttpOnly(true) — the session token is
+      readable by client-side script (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: new Cookie($NAME, $VALUE)
+      - pattern-not-inside: |
+          $COOKIE.setHttpOnly(true);
+
+  - id: java-spring-cookie-missing-secure
+    languages: [java]
+    severity: WARNING
+    message: >
+      Spring Cookie is built without setSecure(true) — it travels over plain
+      HTTP (Art. 32 DSGVO).
+    metadata:
+      cwe: ["CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"]
+      license: LicenseRef-Proprietary
+    patterns:
+      - pattern: new Cookie($NAME, $VALUE)
+      - pattern-not-inside: |
+          $COOKIE.setSecure(true);

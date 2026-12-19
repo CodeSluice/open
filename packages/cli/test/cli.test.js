@@ -5,7 +5,7 @@ const assert = require("node:assert");
 const path = require("path");
 const { execFileSync } = require("node:child_process");
 
-const CLI = path.join(__dirname, "..", "bin", "vibeguardgate.js");
+const CLI = path.join(__dirname, "..", "bin", "codesluice.js");
 // Fixtures live INSIDE the package (under tests/, which `node --test` ignores)
 // so the subtree split keeps them for the open repo. The `tests/` prefix also
 // keeps our own engine from scanning intentionally-dirty fixtures (dogfood).
@@ -91,7 +91,7 @@ test("single-file scan works (R5 agent-loop guard)", () => {
 test("init installs the guardrails pack into a target dir", () => {
   const fs = require("node:fs");
   const os = require("node:os");
-  const target = fs.mkdtempSync(path.join(os.tmpdir(), "vgg-init-"));
+  const target = fs.mkdtempSync(path.join(os.tmpdir(), "codesluice-init-"));
   const { code, stdout } = run(["init", target]);
   assert.strictEqual(code, 0);
   for (const rel of [
@@ -104,7 +104,7 @@ test("init installs the guardrails pack into a target dir", () => {
     assert.ok(fs.existsSync(path.join(target, rel)), `missing ${rel}`);
   }
   const rules = JSON.parse(fs.readFileSync(path.join(target, ".guardrails/rules.json"), "utf8"));
-  assert.strictEqual(rules.length, 140); // full vector catalog — matches engine/src/engine/vectors/vectors.json
+  assert.strictEqual(rules.length, 144); // full vector catalog — matches engine/src/engine/vectors/vectors.json
   assert.ok(stdout.includes("guardrails installed"));
   fs.rmSync(target, { recursive: true, force: true });
 });

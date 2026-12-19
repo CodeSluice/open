@@ -7,7 +7,7 @@ const assert = require("node:assert");
 const { spawn } = require("node:child_process");
 const path = require("path");
 
-const SERVER = path.join(__dirname, "..", "bin", "vibeguardgate-mcp.js");
+const SERVER = path.join(__dirname, "..", "bin", "codesluice-mcp.js");
 
 function spawnServer(env) {
   const child = spawn(process.execPath, [SERVER], {
@@ -57,7 +57,7 @@ test("initialize returns protocol + server info", async () => {
     const resp = await s.call("initialize", { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "test", version: "1" } });
     assert.strictEqual(resp.jsonrpc, "2.0");
     assert.ok(resp.id);
-    assert.strictEqual(resp.result.serverInfo.name, "vibeguardgate-mcp");
+    assert.strictEqual(resp.result.serverInfo.name, "codesluice-mcp");
     assert.strictEqual(resp.result.protocolVersion, "2024-11-05");
     assert.ok(resp.result.capabilities.tools);
   } finally {
@@ -65,14 +65,52 @@ test("initialize returns protocol + server info", async () => {
   }
 });
 
-test("tools/list exposes vibeguard_gate_scan", async () => {
+// Version negotiation — the lifecycle spec requires echoing a version the server supports and counter-offering
+// otherwise. Hardcoding one revision meant a client that speaks only a newer revision got an older answer and
+// disconnected; today's clients ask for far newer than the oldest revision this server used to advertise.
+test("initialize echoes every supported protocol version", async () => {
+  for (const version of ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]) {
+    const s = spawnServer({});
+    try {
+      const resp = await s.call("initialize", { protocolVersion: version, capabilities: {}, clientInfo: { name: "test", version: "1" } });
+      assert.strictEqual(resp.result.protocolVersion, version, `must echo ${version}`);
+    } finally {
+      s.close();
+    }
+  }
+});
+
+test("initialize counter-offers the newest supported version for an unknown one", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("initialize", { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "test", version: "1" } });
+    // The modern era is stateless (no `initialize` at all); this server is legacy-only, so it answers with its
+    // newest legacy revision and the client decides whether to continue — the spec's counter-offer rule.
+    assert.strictEqual(resp.result.protocolVersion, "2025-11-25");
+  } finally {
+    s.close();
+  }
+});
+
+test("initialize without a version string counter-offers instead of crashing", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("initialize", { capabilities: {} });
+    assert.strictEqual(resp.result.protocolVersion, "2025-11-25");
+  } finally {
+    s.close();
+  }
+});
+
+test("tools/list exposes codesluice_scan", async () => {
   const s = spawnServer({});
   try {
     const resp = await s.call("tools/list", {});
     const tools = resp.result.tools;
     assert.strictEqual(tools.length, 1);
-    assert.strictEqual(tools[0].name, "vibeguard_gate_scan");
+    assert.strictEqual(tools[0].name, "codesluice_scan");
     assert.ok(tools[0].inputSchema.properties.files);
+    assert.ok(tools[0].inputSchema.properties.scanners);
   } finally {
     s.close();
   }
@@ -81,7 +119,7 @@ test("tools/list exposes vibeguard_gate_scan", async () => {
 test("tools/call BLOCKs dirty files locally (free tier, isError true)", async () => {
   const s = spawnServer({});
   try {
-    const resp = await s.call("tools/call", { name: "vibeguard_gate_scan", arguments: { files: DIRTY } });
+    const resp = await s.call("tools/call", { name: "codesluice_scan", arguments: { files: DIRTY } });
     assert.strictEqual(resp.result.isError, true);
     const report = JSON.parse(resp.result.content[0].text);
     assert.strictEqual(report.decision, "BLOCK");
@@ -95,7 +133,7 @@ test("tools/call BLOCKs dirty files locally (free tier, isError true)", async ()
 test("tools/call ALLOWs clean files locally", async () => {
   const s = spawnServer({});
   try {
-    const resp = await s.call("tools/call", { name: "vibeguard_gate_scan", arguments: { files: CLEAN } });
+    const resp = await s.call("tools/call", { name: "codesluice_scan", arguments: { files: CLEAN } });
     assert.strictEqual(resp.result.isError, false);
     const report = JSON.parse(resp.result.content[0].text);
     assert.strictEqual(report.decision, "ALLOW");
@@ -104,10 +142,57 @@ test("tools/call ALLOWs clean files locally", async () => {
   }
 });
 
+test("local scanner mode labels the payload and reports invalid tool names", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("tools/call", {
+      name: "codesluice_scan",
+      arguments: { files: CLEAN, scanners: "not-a-scanner" },
+    });
+    const report = JSON.parse(resp.result.content[0].text);
+    assert.strictEqual(report.scanner.scope, "file-payload");
+    assert.strictEqual(report.scanner.complete_repo, false);
+    assert.strictEqual(report.scanner.files_written, 1);
+    assert.strictEqual(report.scanner.files_skipped, 0);
+    assert.match(report.scanner.error, /unsupported scanner/);
+  } finally {
+    s.close();
+  }
+});
+
+test("local scanner mode refuses an escaping payload path", async () => {
+  const s = spawnServer({});
+  try {
+    const resp = await s.call("tools/call", {
+      name: "codesluice_scan",
+      arguments: { files: { "../escape.py": "x = 1\n", "good.py": "x = 1\n" }, scanners: "not-a-scanner" },
+    });
+    const report = JSON.parse(resp.result.content[0].text);
+    assert.strictEqual(report.scanner.files_written, 1);
+    assert.strictEqual(report.scanner.files_skipped, 1);
+  } finally {
+    s.close();
+  }
+});
+
+test("local scanners are rejected in gateway mode", async () => {
+  const s = spawnServer({ CODESLUICE_API_KEY: "vg_test_key", CODESLUICE_SERVER: "http://127.0.0.1:9" });
+  try {
+    const resp = await s.call("tools/call", {
+      name: "codesluice_scan",
+      arguments: { files: { "a.py": "x = 1\n" }, scanners: "opengrep" },
+    });
+    assert.strictEqual(resp.result.isError, true);
+    assert.match(resp.result.content[0].text, /local-mode only/);
+  } finally {
+    s.close();
+  }
+});
+
 test("tools/call with missing files returns a tool error", async () => {
   const s = spawnServer({});
   try {
-    const resp = await s.call("tools/call", { name: "vibeguard_gate_scan", arguments: {} });
+    const resp = await s.call("tools/call", { name: "codesluice_scan", arguments: {} });
     assert.strictEqual(resp.result.isError, true);
   } finally {
     s.close();
@@ -155,13 +240,13 @@ test("gateway mode calls the remote API with the user's key (W5.2)", async () =>
   const port = httpServer.address().port;
 
   try {
-    const s = spawnServer({ VGG_API_KEY: "vg_test_key", VGG_SERVER: `http://127.0.0.1:${port}` });
+    const s = spawnServer({ CODESLUICE_API_KEY: "vg_test_key", CODESLUICE_SERVER: `http://127.0.0.1:${port}` });
     try {
-      const resp = await s.call("tools/call", { name: "vibeguard_gate_scan", arguments: { files: { "a.py": "x" } } });
+      const resp = await s.call("tools/call", { name: "codesluice_scan", arguments: { files: { "a.py": "x" } } });
       assert.strictEqual(resp.result.isError, true); // BLOCK surfaced
       assert.strictEqual(captured.length, 1);
       assert.strictEqual(captured[0].url, "/v1/gateway/scan");
-      assert.strictEqual(captured[0].headers["x-vibeguard-key"], "vg_test_key");
+      assert.strictEqual(captured[0].headers["x-codesluice-key"], "vg_test_key");
       assert.strictEqual(captured[0].body.channel, "mcp");
     } finally {
       s.close();

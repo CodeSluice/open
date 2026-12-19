@@ -10,26 +10,27 @@ import { showFixesPanel } from "./panel.js";
 import { scanWorkspace } from "./scan.js";
 
 let lastReport: Awaited<ReturnType<typeof scanWorkspace>> | null = null;
-const diagnostics = vscode.languages.createDiagnosticCollection("vibeguardgate");
+const diagnostics = vscode.languages.createDiagnosticCollection("codesluice");
 
 function configValue<T>(key: string, fallback: T): T {
-  return vscode.workspace.getConfiguration("vibeguardgate").get<T>(key, fallback);
+  return vscode.workspace.getConfiguration("codesluice").get<T>(key, fallback);
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-  const scanCmd = vscode.commands.registerCommand("vibeguardgate.scanWorkspace", async () => {
+  const scanCmd = vscode.commands.registerCommand("codesluice.scanWorkspace", async () => {
     const folder = vscode.workspace.workspaceFolders?.[0];
     if (!folder) {
-      void vscode.window.showWarningMessage("VibeGuardGate: open a workspace folder first.");
+      void vscode.window.showWarningMessage("CodeSluice: open a workspace folder first.");
       return;
     }
     const root = folder.uri.fsPath;
     const apiKey = configValue("apiKey", "");
     const server = configValue("apiUrl", "http://localhost:8000");
     const minScore = configValue("minScore", 60);
+    const scanners = configValue("scanners", "none");
 
-    void vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "VibeGuardGate: scanning workspace…" }, async () => {
-      const report = await scanWorkspace(root, { apiKey, server, minScore });
+    void vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: "CodeSluice: scanning workspace…" }, async () => {
+      const report = await scanWorkspace(root, { apiKey, server, minScore, scanners });
       lastReport = report;
 
       // W6.3 — editor diagnostics (squiggles)
@@ -45,7 +46,7 @@ export function activate(context: vscode.ExtensionContext): void {
             : vscode.DiagnosticSeverity.Information
         );
         diag.code = `V${d.vector}`;
-        diag.source = "vibeguardgate";
+        diag.source = "codesluice";
         const bucket = byFile.get(d.file) || [];
         bucket.push(diag);
         byFile.set(d.file, bucket);
@@ -57,17 +58,17 @@ export function activate(context: vscode.ExtensionContext): void {
 
       const mode = report.summary.mode || "local-quick-scan";
       if (report.decision === "BLOCK") {
-        void vscode.window.showErrorMessage(`VibeGuardGate: BLOCKED — ${report.summary.total_findings} finding(s), score ${report.code_health_score}% (${mode}).`);
+        void vscode.window.showErrorMessage(`CodeSluice: BLOCKED — ${report.summary.total_findings} finding(s), score ${report.code_health_score}% (${mode}).`);
       } else {
-        void vscode.window.showInformationMessage(`VibeGuardGate: ALLOW — score ${report.code_health_score}% (${mode}).`);
+        void vscode.window.showInformationMessage(`CodeSluice: ALLOW — score ${report.code_health_score}% (${mode}).`);
       }
-      void vscode.commands.executeCommand("vibeguardgate.showFixes");
+      void vscode.commands.executeCommand("codesluice.showFixes");
     });
   });
 
-  const fixesCmd = vscode.commands.registerCommand("vibeguardgate.showFixes", () => {
+  const fixesCmd = vscode.commands.registerCommand("codesluice.showFixes", () => {
     if (!lastReport) {
-      void vscode.window.showInformationMessage("VibeGuardGate: run a scan first (Ctrl+Shift+V).");
+      void vscode.window.showInformationMessage("CodeSluice: run a scan first (Ctrl+Shift+V).");
       return;
     }
     showFixesPanel(lastReport);

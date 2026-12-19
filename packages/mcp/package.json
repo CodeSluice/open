@@ -1,21 +1,23 @@
 {
-  "name": "vibeguardgate-mcp",
+  "name": "codesluice-mcp",
   "version": "0.1.0",
-  "description": "VibeGuardGate MCP server — lets Claude/Cursor/Windsurf call the vibe-coding gate before writing code.",
+  "mcpName": "io.github.CodeSluice/codesluice-mcp",
+  "description": "CodeSluice MCP server: gates AI-written code against 144 vectors before it lands.",
   "license": "MIT",
   "type": "commonjs",
   "bin": {
-    "vibeguardgate-mcp": "bin/vibeguardgate-mcp.js"
+    "codesluice-mcp": "bin/codesluice-mcp.js"
   },
   "files": [
     "bin/",
-    "src/"
+    "src/",
+    "server.json"
   ],
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "vibeguardgate": "^0.1.0"
+    "codesluice": "^0.1.0"
   },
   "scripts": {
     "test": "node --test"
@@ -26,5 +28,14 @@
     "vibe-coding",
     "security",
     "guardrails"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeSluice/open.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://codesluice.de",
+  "bugs": {
+    "url": "https://github.com/CodeSluice/open/issues"
+  }
 }

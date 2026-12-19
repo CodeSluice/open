@@ -1,5 +1,5 @@
 /**
- * "Fix with VibeGuard" webview (W6.4) — flawed finding + prompt-ready blueprint,
+ * "Fix with CodeSluice" webview (W6.4) — flawed finding + prompt-ready blueprint,
  * copy-to-clipboard via the extension host (vscode.env.clipboard).
  */
 
@@ -52,7 +52,7 @@ function renderHtml(report: { code_health_score: number; decision: string; isola
 </style>
 </head>
 <body>
-  <h1>VibeGuardGate — <span class="score">${report.code_health_score}%</span> · ${report.decision}</h1>
+  <h1>CodeSluice — <span class="score">${report.code_health_score}%</span> · ${report.decision}</h1>
   <p>${findings.length} finding(s). Copy a fix and paste it into your AI assistant.</p>
   ${cards}
 <script>
@@ -75,8 +75,8 @@ function escapeHtml(s: string): string {
 
 export function showFixesPanel(report: { code_health_score: number; decision: string; isolated_findings: Finding[] }): void {
   const panel = vscode.window.createWebviewPanel(
-    "vibeguardgate.fixes",
-    "VibeGuardGate — Fixes",
+    "codesluice.fixes",
+    "CodeSluice — Fixes",
     vscode.ViewColumn.Beside,
     { enableScripts: true }
   );

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CodeSluice/codesluice-mcp",
+  "description": "Gate AI-written code against 144 vibe-coding failure vectors before it lands.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/CodeSluice/open.git",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "codesluice-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "npx",
+      "environmentVariables": [
+        {
+          "name": "CODESLUICE_API_KEY",
+          "description": "CodeSluice API key (codesluice_…). Optional: without it the server runs local-only scans.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CODESLUICE_SERVER",
+          "description": "Gateway base URL, e.g. https://api.codesluice.de. Defaults to localhost:8000.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "CODESLUICE_EMAIL",
+          "description": "Account email used for gateway quota accounting.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

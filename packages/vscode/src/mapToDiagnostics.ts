@@ -26,7 +26,7 @@ export function mapToDiagnostics(findings: Finding[]): MappedDiagnostic[] {
       file: f.file,
       line: f.line ?? 1,
       severity,
-      message: `[VibeGuardGate V${f.vector}] ${f.flaw}`,
+      message: `[CodeSluice V${f.vector}] ${f.flaw}`,
       vector: f.vector,
       fix: f.fix,
     };

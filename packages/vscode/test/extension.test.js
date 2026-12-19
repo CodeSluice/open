@@ -70,6 +70,20 @@ test("scanWorkspace allows clean fixture locally", async () => {
   assert.strictEqual(report.code_health_score, 100);
 });
 
+test("scanWorkspace local scanner mode labels the workspace and reports invalid tools", async () => {
+  const report = await scanWorkspace(CLEAN, { apiKey: "", server: "", minScore: 60, scanners: "not-a-scanner" });
+  assert.strictEqual(report.scanner.scope, "workspace");
+  assert.strictEqual(report.scanner.complete_repo, false);
+  assert.match(report.scanner.error, /unsupported scanner/);
+});
+
+test("scanWorkspace rejects local scanners in gateway mode", async () => {
+  await assert.rejects(
+    () => scanWorkspace(CLEAN, { apiKey: "vg_test_key", server: "http://127.0.0.1:9", minScore: 60, scanners: "opengrep" }),
+    /local-mode only/,
+  );
+});
+
 test("scanWorkspace gateway mode calls the gateway with the key", async () => {
   const http = require("node:http");
   const captured = [];
@@ -98,7 +112,7 @@ test("scanWorkspace gateway mode calls the gateway with the key", async () => {
     assert.strictEqual(report.decision, "ALLOW");
     assert.strictEqual(captured.length, 1);
     assert.strictEqual(captured[0].url, "/v1/gateway/scan");
-    assert.strictEqual(captured[0].headers["x-vibeguard-key"], "vg_test_key");
+    assert.strictEqual(captured[0].headers["x-codesluice-key"], "vg_test_key");
     assert.strictEqual(captured[0].body.channel, "vscode");
     assert.strictEqual(captured[0].body.min_score, 60); // gate threshold forwarded
   } finally {

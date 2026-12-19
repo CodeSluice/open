@@ -22,7 +22,7 @@ function printReport(report) {
   const { decision, code_health_score: score, isolated_findings: findings } = report;
   console.log("=".repeat(64));
   console.log(
-    ` VibeGuardGate — code health score: ${color(`${score}%`, decision === "ALLOW" ? C.green : C.red)}`
+    ` CodeSluice — code health score: ${color(`${score}%`, decision === "ALLOW" ? C.green : C.red)}`
   );
   console.log(` Gate decision: ${color(decision, decision === "ALLOW" ? C.green : C.red)}`);
   console.log("=".repeat(64));
@@ -34,6 +34,14 @@ function printReport(report) {
     console.log(color(`  [${f.severity.padEnd(8)}] V${String(f.vector).padStart(3)} ${loc}`, SEV_COLOR[f.severity] || C.reset));
     console.log(`     ${f.flaw}`);
     if (f.fix) console.log(`     fix: ${f.fix}`);
+  }
+  const scanner = report.scanner || {};
+  const scannerTools = Object.entries(scanner.tools || {});
+  if (scanner.mode && scanner.mode !== "none" && scannerTools.length) {
+    console.log(color(" External scanners:", C.yellow));
+    for (const [name, state] of scannerTools) {
+      console.log(`  ${name}: ${state.status} — ${state.findings ?? 0} finding(s)${state.error ? ` (${state.error})` : ""}`);
+    }
   }
   const { by_severity: bySeverity, mode } = report.summary;
   console.log(color(`\n ${mode} · ${report.summary.total_findings} finding(s)`, C.reset));
@@ -49,10 +57,10 @@ function printReport(report) {
 
 function printVectors() {
   // The CLI ships the vector id list; full descriptions live on the dashboard.
-  const ids = [10, 11, 13, 14, 21, 25, 38, 61, 67, 69, 71, 75, 82];
+  const ids = [10, 11, 13, 14, 21, 25, 38, 61, 67, 69, 71, 75, 82, 141, 142, 143, 144];
   console.log("Local quick-scan vectors (free tier):");
   for (const id of ids) console.log(`  V${String(id).padStart(3)}`);
-  console.log("\nFull 140-vector catalog: vibeguardgate.com (or your self-hosted gateway).");
+  console.log("\nFull 144-vector catalog: codesluice.de (or your private gateway).");
 }
 
 module.exports = { printReport, printVectors, color };

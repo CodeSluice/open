@@ -7,7 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { RULES, LANGS, SKIP_DIRS, SKIP_FILES, lineOf } = require("./rules.js");
+const { RULES, LANGS, SKIP_FILES, isSkippedDir, isGeneratedContent, lineOf } = require("./rules.js");
 
 const PENALTIES = { CRITICAL: 25, HIGH: 15, MEDIUM: 8, LOW: 3 };
 const MAX_FILE_BYTES = 1024 * 1024;
@@ -17,7 +17,7 @@ function walk(root) {
   (function rec(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        if (SKIP_DIRS.has(entry.name)) continue;
+        if (isSkippedDir(entry.name)) continue;
         rec(path.join(dir, entry.name));
       } else if (entry.isFile()) {
         if (SKIP_FILES.has(entry.name)) continue;
@@ -57,7 +57,13 @@ function scanContent(rel, content, language, { limitVectors } = {}) {
       } catch {
         continue; // a rule must never crash the scan
       }
+      const seen = new Set();
       for (const hit of hits) {
+        // One finding per rule/location; two regex branches can describe the same defect
+        // (for example httpOnly and secure both missing on the same cookie line).
+        const key = `${rule.vector}|${rel}|${hit.line}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
         findings.push({ vector: rule.vector, name: rule.name, file: rel, line: hit.line, severity: hit.severity, flaw: hit.flaw, fix: hit.fix });
       }
     }
@@ -75,6 +81,9 @@ function quickScan(root, { limitVectors } = {}) {
     if (!language) continue;
     const content = readFile(root, rel);
     if (content === null) continue;
+    // Every rule here is regex-based, so a minified bundle only produces noise
+    // (and every match would be reported on "line 1").
+    if (isGeneratedContent(content)) continue;
     for (const finding of scanContent(rel, content, language, { limitVectors })) {
       findings.push(finding);
       (byFile[rel] ||= []).push(finding);
@@ -83,7 +92,14 @@ function quickScan(root, { limitVectors } = {}) {
   return { findings, byFile };
 }
 
-// R5 — agent-loop guard: scan a single file the agent just wrote (no dir walk).
+// R5 — agent-loop guard: scan one file/content without walking the repository.
+function quickScanContent(rel, content, { limitVectors } = {}) {
+  const language = languageOf(rel);
+  if (!language || isGeneratedContent(content)) return { findings: [], byFile: {} };
+  const findings = scanContent(rel, content, language, { limitVectors });
+  return { findings, byFile: { [rel]: findings } };
+}
+
 function quickScanFile(filePath, { limitVectors } = {}) {
   let content;
   try {
@@ -91,10 +107,7 @@ function quickScanFile(filePath, { limitVectors } = {}) {
   } catch {
     return { findings: [], byFile: {} };
   }
-  const rel = path.basename(filePath);
-  const language = languageOf(rel);
-  const findings = language ? scanContent(rel, content, language, { limitVectors }) : [];
-  return { findings, byFile: { [rel]: findings } };
+  return quickScanContent(path.basename(filePath), content, { limitVectors });
 }
 
 function score(findings) {
@@ -123,4 +136,4 @@ function buildReport(findings, minScore) {
   };
 }
 
-module.exports = { walk, readFile, quickScan, quickScanFile, score, decide, buildReport, languageOf, lineOf };
+module.exports = { walk, readFile, quickScan, quickScanFile, quickScanContent, score, decide, buildReport, languageOf, lineOf };

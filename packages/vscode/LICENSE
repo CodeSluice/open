@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 VibeGuardGate
+Copyright (c) 2026 CodeSluice
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,5 +25,5 @@ SOFTWARE.
 NOTE: The open-source parts of this repository (the scan `engine/` and the
 `cli/` package) are released under the MIT license above. The commercial
 platform components (`backend/`, `dashboard/`, `mcp/`, `vscode/`) are
-self-hosted SaaS software; their licensing will be finalized before public
+privately deployed SaaS software; their licensing will be finalized before public
 release (see docs/internal/adr/).
