@@ -22,7 +22,7 @@ npx vsce package
 # NB: `unzip -p <missing path>` exits 0 on some builds, so test the listing with grep,
 # which does discriminate (verified against a deps-less build that must fail this check).
 echo "==> Verifying the vsix ships the engine..."
-if ! unzip -l codesluice-vscode-*.vsix | grep -q "extension/node_modules/codesluice/src/scan.js"; then
+if ! unzip -l codesluice-vscode-*.vsix | grep "extension/node_modules/codesluice/src/scan.js" >/dev/null; then
   echo "ERROR: the vsix does not contain the CLI engine — aborting." >&2
   exit 1
 fi
