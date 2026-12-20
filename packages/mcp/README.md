@@ -58,7 +58,7 @@ argument is rejected in gateway mode — enable `CODESLUICE_EXTERNAL_SCANNERS` o
 
 A `BLOCK` should stop the agent and make it fix the finding before continuing — that is the point of the
 integration. The partner/Enterprise deep audit's selection and failure behaviour are documented in
-[`docs/deep-audit.md`](https://github.com/CodeSluice/open/blob/main/docs/deep-audit.md).
+the [deep-audit guide](https://codesluice.github.io/open/docs/byok/).
 
 ## Config
 
