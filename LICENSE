@@ -25,4 +25,7 @@ SOFTWARE.
 NOTE: The packages in this repository (CLI, MCP server, VS Code extension and
 Python SDK) are released under the MIT license above. The scan engine, detector
 implementations and platform backend are proprietary and live in a separate
-private repository.
+private repository. The vendored Ink & Paper design system under
+`website/vendor/ink-paper/` is first-party proprietary software with its own
+LICENSE (all rights reserved) and is excluded from this MIT grant; it is not
+offered for reuse by third parties.

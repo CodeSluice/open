@@ -65,7 +65,9 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © CodeSluice
+[MIT](LICENSE) © CodeSluice for the packages, examples and developer docs. The vendored Ink & Paper design
+system under `website/vendor/ink-paper/` has its own proprietary [LICENSE](website/vendor/ink-paper/LICENSE)
+and is excluded from the MIT grant.
 
 ## Documentation
 
