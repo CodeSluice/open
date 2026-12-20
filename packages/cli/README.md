@@ -38,8 +38,8 @@ npx codesluice scan . --key <apiKey> --server https://your-gateway
 
 The gateway keeps its own record of every scan. The LLM deep audit exists only where the deployment
 operator enables partner/Enterprise BYOK (`CODESLUICE_PARTNER_FEATURES=byok`); the public tiers are
-deterministic-only. What it sends is documented in
-[`docs/deep-audit.md`](https://github.com/CodeSluice/open/blob/main/docs/deep-audit.md).
+deterministic-only. What it sends is documented in the
+[deep-audit guide](https://codesluice.github.io/open/docs/byok/).
 
 ## Optional external scanners (local mode)
 
@@ -83,7 +83,7 @@ The installer merges with existing hook entries and is idempotent. Restart the a
 A blocked write exits `2` with the finding and fix on stderr; the hook's default BLOCK threshold is 90 (one
 HIGH/CRITICAL finding blocks). The runtime is `npx codesluice hook --agent claude`, which accepts agent
 JSON on stdin or a file path. Claude Write/Edit/MultiEdit content is scanned before it lands; Cursor scans
-the file already on disk. See [`docs/cli.md`](https://github.com/CodeSluice/open/blob/main/docs/cli.md)
+the file already on disk. See the [CLI docs](https://codesluice.github.io/open/docs/cli/)
 for exact config shapes.
 
 ## Config
