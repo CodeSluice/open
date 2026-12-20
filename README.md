@@ -11,7 +11,7 @@ free-tier quick-scan rules. The per-vector descriptions, detection strategies an
 detectors themselves stay private.
 
 The public product is deterministic. The optional partner/Enterprise BYOK deep audit is a
-separate capability and is not part of the public Pro or Team tiers.
+separate capability and is not part of the public Pro, Team or Evidence tiers.
 
 ## Packages
 
@@ -69,7 +69,7 @@ See [SECURITY.md](SECURITY.md).
 
 ## Documentation
 
-Developer docs (CLI, MCP, VS Code extension, gateway API) live under [`website/`](website)
-and are published to GitHub Pages:
+Developer docs (CLI, MCP, VS Code extension, gateway API, account lifecycle, security and plans) live under
+[`website/`](website) and are published to GitHub Pages:
 
 **https://codesluice.github.io/open/**

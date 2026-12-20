@@ -1,0 +1,15 @@
+---
+title: Account lifecycle
+description: Email verification, password reset, logout, API-key rotation and account deletion.
+order: 8
+---
+The gateway keeps account control self-service.
+
+- **Email verification:** when the deployment has SMTP configured, new password accounts start unverified and receive a verification link. Login and API-key use return `403 email_not_verified` until `/verify-email` completes. Resend from Login or Settings. Deployments without SMTP auto-verify new accounts so they cannot lock users out; existing accounts are grandfathered verified.
+- **Password reset:** `/forgot-password` always returns `202` and sends a single-use, 30-minute link only when the account exists and SMTP is configured. Reset changes the password, marks the email verified, and invalidates every existing JWT.
+- **Logout:** Settings → Account security calls `POST /v1/auth/logout`, clears the HttpOnly cookies, and increments the account token version, invalidating every outstanding JWT. API keys are independent credentials and remain valid until rotated.
+- **API-key rotation:** Settings → Account security calls `POST /v1/auth/api-key/rotate`; the new `X-CodeSluice-Key` is shown once and the old one stops working immediately.
+- **Account deletion:** Settings → Account security confirms the account email and current password (or a recent OIDC sign-in), then erases user-owned data. It is blocked while an active subscription exists or while the account owns a team with other members. Paddle remains the merchant of record for invoices.
+- **OIDC accounts:** SSO requires an existing Team, Evidence or Enterprise account. There is no auto-provisioning and no automatic free-account upgrade. Email ownership is verified by the provider.
+
+Action tokens (verification/reset) are purpose-scoped and never authenticate normal API requests. Email verification, password reset and account deletion are rate-limited; account deletion also requires re-authentication.

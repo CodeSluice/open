@@ -9,6 +9,13 @@ Clients talk to the gateway over HTTP. All routes are under `/v1`.
 - `POST /v1/mcp/rpc` — MCP JSON-RPC over HTTP (gateway mode).
 - `POST /v1/gate/generic` — universal webhook gate (n8n / Make / Zapier / Replit / Supabase) — fault-tolerant on messy payloads.
 - `GET /v1/health` — readiness (DB connectivity).
+- `POST /v1/auth/register` · `/login` · `/logout` · `/api-key/rotate` — account and session control.
+- `POST /v1/auth/password/forgot` · `/password/reset` — single-use password recovery.
+- `POST /v1/auth/email/verify/request` · `/email/verify` — email verification.
+- `DELETE /v1/auth/account` — confirmed permanent account deletion.
+- `GET /v1/auth/me` — current account, plan and feature flags.
 - `GET /v1/billing/pricing` · `/plan` · `/checkout` · `/catalog` — billing + Paddle.js config.
 
-Auth: gateway scans use `X-CodeSluice-Key`; dashboard routes use a JWT bearer token (HttpOnly cookie). Key/default headers are never logged. Rate limits: scan 60/min, register 10/min, login 5/min, public billing 120/min; the free tier caps at 5 gateway scans/day, Pro includes 2,000 gateway scans/month and Team includes 5,000 scans per member/month.
+Auth: gateway scans use `X-CodeSluice-Key`; dashboard routes use a JWT bearer token (HttpOnly cookie). Access tokens carry a version claim, so logout and password reset invalidate older sessions. Verification and reset emails carry purpose-scoped action tokens that cannot authenticate API requests. OIDC SSO accepts only an existing Team, Evidence or Enterprise account and never auto-provisions. API-key rotation replaces the stored key immediately. Key/default headers are never logged. Rate limits: scan 60/min, register 10/min, login 5/min, public billing 120/min. Quotas: free 5 gateway scans/day; Pro 2,000/month; Team/Evidence 5,000/month per member; GitHub webhook scans consume the attributed account's quota.
+
+Plan gates: PDF reports and CSV audit export require Evidence; audit JSON requires Team+. The IP allowlist, Slack/Discord notifications and global white-label configuration are deployment features, not plan entitlements.

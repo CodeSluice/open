@@ -1,10 +1,12 @@
 ---
 title: Common errors
 description: Status codes and the fail-closed gate.
-order: 8
+order: 9
 ---
-- **401** — bad/missing `X-CodeSluice-Key` (or JWT), or a forged webhook signature.
-- **402** — free daily scan quota used up; the response includes the upgrade `checkout_url`.
+- **401** — bad/missing `X-CodeSluice-Key` (or JWT), a JWT invalidated by logout/reset, invalid login credentials, or a forged webhook signature.
+- **402** — gateway scan quota used up (free 5/day, Pro 2,000/month, Team/Evidence 5,000/month per member); the response includes the upgrade `checkout_url` where configured. GitHub webhook scans consume the same quota and return `status: skipped`.
+- **403** — `email_not_verified`, `plan_too_low` (PDF and CSV audit export require Evidence; audit JSON requires Team+), OIDC plan/account denial, or account-deletion re-authentication failure.
+- **409** — account deletion blocked by an active subscription or an owned team with other members.
 - **422** — invalid payload (missing code-like strings, over caps).
 - **429** — rate limit hit (register/login/scan); retry after the window.
 - **BLOCK** (exit 1) — score below `min_score`; CI treats it as a failed check.
