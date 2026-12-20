@@ -1,0 +1,43 @@
+# Secret scanning for the public developer repository.
+#
+# Run with:
+#   docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.30.1 \
+#     detect --source /repo --config /repo/.gitleaks.toml --redact -v
+#
+# The repository ships a detector rule template and deliberate test fixtures that
+# contain fake PEM headers/keys. The subtree history also contains the private
+# package-split commits at their original `test/` and `templates/` paths. The
+# allowlist keeps those expected samples out of the scan without muting the rule
+# for production code.
+
+title = "CodeSluice open"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Deliberate samples, package test fixtures and build output"
+
+paths = [
+  '''node_modules/''',
+  '''website/dist/''',
+  '''website/node_modules/''',
+  '''\.venv/''',
+  # Package test fixtures and detector templates: fake values are the input the
+  # detectors are supposed to find. Both current package paths and the older
+  # subtree-split history paths are represented.
+  '''packages/cli/test/''',
+  '''packages/cli/tests/''',
+  '''packages/cli/templates/opengrep/''',
+  '''test/''',
+  '''tests/''',
+  '''templates/opengrep/''',
+]
+
+regexes = [
+  '''CHANGE_ME''',
+  '''sup3r-secure-pw''',
+  '''test-ci-secret''',
+  '''sk-ant-test''',
+  '''sk-test-''',
+]
