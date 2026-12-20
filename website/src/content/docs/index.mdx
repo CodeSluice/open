@@ -11,6 +11,10 @@ CodeSluice audits AI-generated ("vibe-coded") code against 144 failure vectors �
 2. **Run the full local engine (optional):** install `codesluice-engine` and run `npx codesluice scan . --full` for 95 deterministic detectors.
 3. **Go through a gateway:** create an account, then run `npx codesluice scan . --key <K> --server <url>` for the full 144-vector 3-phase scan. The key is shown exactly once at registration and stored hashed server-side.
 
+Free-plan gateway reports and stored snapshots omit file, line, snippet and fix details; paid plans retain
+them. A later upgrade applies to new scans and does not reconstruct old redacted scans. Team, Evidence and
+Enterprise gates, quotas and account controls are covered in [Teams](./teams/) and [Account lifecycle](./account/).
+
 ## The 3 phases
 
 Isolated domain scans (frontend · backend · database & migrations) → cross-domain recheck (cascading risks) → a consolidated report with a health score (0–100), a prioritized matrix and prompt-ready fixes for Cursor/Claude.

@@ -1,8 +1,10 @@
 ---
-title: Teams
-description: Multi-seat workspaces, SSO and IP allowlist.
+title: Teams and plans
+description: Multi-seat workspaces, SSO, audit access and the enforced plan gates.
 order: 7
 ---
-The Team workspace (**Dashboard → Team**) adds invite links (single-use, 7-day), roles (owner/admin/member), a team-level quota (members inherit the owner's active plan) and white-label PDF branding for every member's reports.
+The Team workspace (**Dashboard → Team**) adds invite links (single-use, 7-day), roles (owner/admin/member), and owner-inherited plan and quota. A member inherits the owner's effective plan only when the owner is on **Team, Evidence or Enterprise**; a Pro owner does not confer Team.
 
-SSO (OIDC) and an IP allowlist are available on Team/Enterprise deployments; OIDC verifies the ID token (issuer/audience/exp/nonce) and requires `email_verified`.
+Team includes the multi-seat workspace, SSO (OIDC) and the audit-log API. Evidence adds AI-BOM/LLM attestation, CSV audit export and a PDF report per scan. The IP allowlist, Slack/Discord notifications and global white-label configuration are deployment features, not plan entitlements.
+
+SSO (OIDC) accepts only an existing Team, Evidence or Enterprise account and does not auto-provision or upgrade users. The ID token is verified (issuer/audience/exp/nonce) and requires `email_verified`.

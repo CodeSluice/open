@@ -1,11 +1,13 @@
 ---
 title: Security model
-description: How keys, sessions and webhooks are protected.
-order: 9
+description: How keys, sessions, account control and webhooks are protected.
+order: 10
 ---
-- Passwords: Argon2id. API keys are stored hashed and shown once at registration.
-- BYOK keys (partner/Enterprise only): Fernet (AES-256) at rest, decrypted only in-memory.
-- Sessions: HttpOnly + SameSite=Lax cookies; OIDC with state + nonce (replay-protected).
+- Passwords: Argon2id. API keys are stored hashed and shown once at registration; rotation invalidates the old key immediately.
+- BYOK keys (partner/Enterprise only): Fernet (AES-128-CBC + HMAC-SHA256) at rest, decrypted only in-memory.
+- Sessions: HttpOnly + SameSite=Lax cookies; OIDC with state + nonce (replay-protected). Access tokens carry a version checked against `users.token_version`, so logout and password reset invalidate older JWTs.
+- Account control: email verification is enforced when SMTP is configured; reset and verification links are single-use and purpose-scoped. Account deletion requires the confirmation email plus the current password (or a recent OIDC sign-in), and is blocked by active subscriptions or an owned team with other members.
+- Plan gates: OIDC requires an existing Team, Evidence or Enterprise account; PDF and CSV audit export require Evidence; audit JSON requires Team+; attributed GitHub webhook scans consume the account's quota.
 - Gate: deterministic detectors first (no LLM in the hot path); an enabled partner/Enterprise LLM audit fails closed.
 - Webhooks: Paddle HMAC (and GitHub `X-Hub-Signature-256`) verified with constant-time compare, fail-closed on empty secrets.
 - Dogfood: our own code passes our own audit (100/ALLOW, 0 findings).
