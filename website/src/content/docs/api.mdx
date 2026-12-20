@@ -14,7 +14,7 @@ Clients talk to the gateway over HTTP. All routes are under `/v1`.
 - `POST /v1/auth/email/verify/request` · `/email/verify` — email verification.
 - `DELETE /v1/auth/account` — confirmed permanent account deletion.
 - `GET /v1/auth/me` — current account, plan and feature flags.
-- `GET /v1/billing/pricing` · `/plan` · `/checkout` · `/catalog` — billing + Paddle.js config.
+- `GET /v1/billing/pricing` · `/plan` · `POST /checkout` · `POST /portal` — Stripe Billing + Managed Payments Checkout and Customer Portal.
 
 Auth: gateway scans use `X-CodeSluice-Key`; dashboard routes use a JWT bearer token (HttpOnly cookie). Access tokens carry a version claim, so logout and password reset invalidate older sessions. Verification and reset emails carry purpose-scoped action tokens that cannot authenticate API requests. OIDC SSO accepts only an existing Team, Evidence or Enterprise account and never auto-provisions. API-key rotation replaces the stored key immediately. Key/default headers are never logged. Rate limits: scan 60/min, register 10/min, login 5/min, public billing 120/min. Quotas: free 5 gateway scans/day; Pro 2,000/month; Team/Evidence 5,000/month per member; GitHub webhook scans consume the attributed account's quota.
 
