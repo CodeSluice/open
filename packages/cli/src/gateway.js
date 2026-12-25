@@ -4,6 +4,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const { walk, readFile } = require("./scan.js");
 
 const MAX_FILES = 200;
@@ -57,13 +58,26 @@ function collectFiles(root) {
   return files;
 }
 
-async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, minScore }) {
+/** `owner/name` of the `origin` remote, or undefined. The gateway keeps exceptions per repository. */
+function repositoryName(root) {
+  const git = (...args) => {
+    const result = spawnSync("git", args, { cwd: root, encoding: "utf8", timeout: 5000 });
+    return result.status === 0 ? result.stdout.trim() : "";
+  };
+  // Only at the top of the checkout: from a subfolder the file paths would not match the repository's.
+  if (git("rev-parse", "--show-prefix") !== "") return undefined;
+  // Take the last two path segments only, so a token inside the URL never leaves this machine.
+  const match = /[/:]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/.exec(git("remote", "get-url", "origin"));
+  return match ? match[1].toLowerCase() : undefined;
+}
+
+async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, minScore, repository }) {
   const base = (server || process.env.CODESLUICE_SERVER || "http://localhost:8000").replace(/\/+$/, "");
   const resp = await fetch(`${base}/v1/gateway/scan`, {
     signal: AbortSignal.timeout(30_000),
     method: "POST",
     headers: { "Content-Type": "application/json", "X-CodeSluice-Key": apiKey },
-    body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail, min_score: minScore }),
+    body: JSON.stringify({ channel: channel || "cli", files, user_email: userEmail, min_score: minScore, repository }),
   });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) {
@@ -80,6 +94,7 @@ async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, min
     // Kept, not dropped: `--sbom` writes the invoice's own inventory, and `sca` says whether a feed was available.
     sbom: data.report && data.report.sbom,
     sca: data.sca || (data.report && data.report.sca),
+    exceptions: data.report && data.report.exceptions,
     summary: {
       total_findings: ((data.report && data.report.summary && data.report.summary.total_findings) || 0),
       mode: "gateway-3-phase",
@@ -91,6 +106,7 @@ async function gatewayScanFiles({ files, apiKey, server, userEmail, channel, min
 async function gatewayScan({ root, apiKey, server, minScore, userEmail, channel }) {
   return gatewayScanFiles({
     files: collectFiles(root),
+    repository: repositoryName(root),
     apiKey,
     server,
     minScore,
@@ -99,4 +115,4 @@ async function gatewayScan({ root, apiKey, server, minScore, userEmail, channel 
   });
 }
 
-module.exports = { gatewayScan, gatewayScanFiles };
+module.exports = { gatewayScan, gatewayScanFiles, repositoryName };

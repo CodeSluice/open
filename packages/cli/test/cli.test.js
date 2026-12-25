@@ -2,6 +2,7 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert");
+const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("node:child_process");
 
@@ -130,11 +131,35 @@ test("gateway scan forwards min_score in the payload", async () => {
   try {
     const { gatewayScanFiles } = require("../src/gateway.js");
     const report = await gatewayScanFiles({
-      files: { "a.py": "x = 1" }, apiKey: "k", server: `http://127.0.0.1:${port}`, minScore: 75,
+      files: { "a.py": "x = 1" }, apiKey: "k", server: `http://127.0.0.1:${port}`, minScore: 75, repository: "acme/shop",
     });
     assert.strictEqual(captured.min_score, 75);
+    assert.strictEqual(captured.repository, "acme/shop");
     assert.strictEqual(report.min_score, 75);
   } finally {
     server.close();
+  }
+});
+
+test("the repository name comes from the origin remote, without credentials", () => {
+  const { repositoryName } = require("../src/gateway.js");
+  const { spawnSync } = require("node:child_process");
+  const os = require("node:os");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "codesluice-repo-"));
+  const git = (...args) => spawnSync("git", args, { cwd: root });
+  try {
+    assert.strictEqual(repositoryName(root), undefined); // not a checkout
+    git("init", "-q");
+    assert.strictEqual(repositoryName(root), undefined); // no remote
+    git("remote", "add", "origin", "git@github.com:Acme/Shop.git");
+    assert.strictEqual(repositoryName(root), "acme/shop");
+    git("remote", "set-url", "origin", "https://user:s3cret-token@github.com/acme/web.app.git");
+    assert.strictEqual(repositoryName(root), "acme/web.app");
+    git("remote", "set-url", "origin", "https://s3cret-token@github.com/");
+    assert.ok(!String(repositoryName(root)).includes("s3cret"));
+    fs.mkdirSync(path.join(root, "sub"));
+    assert.strictEqual(repositoryName(path.join(root, "sub")), undefined); // paths would not match
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });

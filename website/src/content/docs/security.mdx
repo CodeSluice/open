@@ -9,5 +9,5 @@ order: 10
 - Account control: email verification is enforced when SMTP is configured; reset and verification links are single-use and purpose-scoped. Account deletion requires the confirmation email plus the current password (or a recent OIDC sign-in), and is blocked by active subscriptions or an owned team with other members.
 - Plan gates: OIDC requires an existing Team, Evidence or Enterprise account; PDF and CSV audit export require Evidence; audit JSON requires Team+; attributed GitHub webhook scans consume the account's quota.
 - Gate: deterministic detectors first (no LLM in the hot path); an enabled partner/Enterprise LLM audit fails closed.
-- Webhooks: Paddle HMAC (and GitHub `X-Hub-Signature-256`) verified with constant-time compare, fail-closed on empty secrets.
+- Webhooks: Stripe `Stripe-Signature` (verified through the Stripe SDK) and GitHub `X-Hub-Signature-256`; fail-closed on empty secrets.
 - Dogfood: our own code passes our own audit (100/ALLOW, 0 findings).
