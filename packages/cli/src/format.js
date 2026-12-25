@@ -35,6 +35,15 @@ function printReport(report) {
     console.log(`     ${f.flaw}`);
     if (f.fix) console.log(`     fix: ${f.fix}`);
   }
+  const exempt = report.exceptions;
+  if (exempt && exempt.count) {
+    console.log(
+      color(
+        ` ${exempt.count} reviewed exception(s) not counted. Without them: ${exempt.score_without}% · ${exempt.decision_without}`,
+        C.yellow
+      )
+    );
+  }
   const scanner = report.scanner || {};
   const scannerTools = Object.entries(scanner.tools || {});
   if (scanner.mode && scanner.mode !== "none" && scannerTools.length) {
